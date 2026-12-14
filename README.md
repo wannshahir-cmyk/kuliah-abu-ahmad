@@ -10,7 +10,7 @@ Laman web arkib rakaman kuliah Abu Ahmad: https://kuliahabuahmad.halaqah.space
    - memampatkan audio kepada MP3 mono 64 kbps (sekitar 20 MB untuk 45 minit),
    - memuat naik ke Archive.org (item `kuliahabuahmad-<nombor post>`),
    - membaca kapsyen (🎙 📎 📕 🖋 📍 🗓 dan hashtag) dan menambah kuliah ke `site/data/kuliah.json`.
-3. Cloudflare Pages memaparkan folder `site/` dan dikemas kini sendiri setiap kali ada perubahan.
+3. GitHub Pages memaparkan folder `site/` (aliran kerja `pages.yml`) dan dikemas kini sendiri selepas setiap larian.
 
 ## Fail yang boleh diubah
 
