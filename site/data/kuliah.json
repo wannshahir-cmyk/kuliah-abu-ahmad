@@ -1,5 +1,53 @@
 [
  {
+  "id": 35,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 49",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-02-07",
+  "s": "baqarah",
+  "minit": 42,
+  "audio": "https://archive.org/download/kuliahabuahmad-35/2025-02-07-surah-al-baqarah-ayat-49.mp3",
+  "tg": "https://t.me/kuliahabuahmad/35"
+ },
+ {
+  "id": 34,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 47-48",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-01-31",
+  "s": "baqarah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-34/2025-01-31-surah-al-baqarah-ayat-47-48.mp3",
+  "tg": "https://t.me/kuliahabuahmad/34"
+ },
+ {
+  "id": 33,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 45-47",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-01-24",
+  "s": "baqarah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-33/2025-01-24-surah-al-baqarah-ayat-45-47.mp3",
+  "tg": "https://t.me/kuliahabuahmad/33"
+ },
+ {
   "id": 32,
   "bidang": "Tadabbur al-Quran",
   "tags": [
