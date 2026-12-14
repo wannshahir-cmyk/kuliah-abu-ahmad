@@ -1,1 +1,194 @@
-[]
+[
+ {
+  "id": 22,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 34-35",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-12-13",
+  "s": "baqarah",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-22/2024-12-13-surah-al-baqarah-ayat-34-35.mp3",
+  "tg": "https://t.me/kuliahabuahmad/22"
+ },
+ {
+  "id": 20,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 30-33",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-11-29",
+  "s": "baqarah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-20/2024-11-29-surah-al-baqarah-ayat-30-33.mp3",
+  "tg": "https://t.me/kuliahabuahmad/20"
+ },
+ {
+  "id": 19,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 28-29",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-11-22",
+  "s": "baqarah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-19/2024-11-22-surah-al-baqarah-ayat-28-29.mp3",
+  "tg": "https://t.me/kuliahabuahmad/19"
+ },
+ {
+  "id": 17,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 27",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-11-08",
+  "s": "baqarah",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-17/2024-11-08-surah-al-baqarah-ayat-27.mp3",
+  "tg": "https://t.me/kuliahabuahmad/17"
+ },
+ {
+  "id": 16,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 26",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-10-25",
+  "s": "baqarah",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-16/2024-10-25-surah-al-baqarah-ayat-26.mp3",
+  "tg": "https://t.me/kuliahabuahmad/16"
+ },
+ {
+  "id": 13,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 25",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-10-11",
+  "s": "baqarah",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-13/2024-10-11-surah-al-baqarah-ayat-25.mp3",
+  "tg": "https://t.me/kuliahabuahmad/13"
+ },
+ {
+  "id": 12,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 23-24",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-09-27",
+  "s": "baqarah",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-12/2024-09-27-surah-al-baqarah-ayat-23-24.mp3",
+  "tg": "https://t.me/kuliahabuahmad/12"
+ },
+ {
+  "id": 11,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 20-22",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-09-13",
+  "s": "baqarah",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-11/2024-09-13-surah-al-baqarah-ayat-20-22.mp3",
+  "tg": "https://t.me/kuliahabuahmad/11"
+ },
+ {
+  "id": 10,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 17-19",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-08-30",
+  "s": "baqarah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-10/2024-08-30-surah-al-baqarah-ayat-17-19.mp3",
+  "tg": "https://t.me/kuliahabuahmad/10"
+ },
+ {
+  "id": 8,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 11-16",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-08-23",
+  "s": "baqarah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-8/2024-08-23-surah-al-baqarah-ayat-11-16.mp3",
+  "tg": "https://t.me/kuliahabuahmad/8"
+ },
+ {
+  "id": 7,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 6-10",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-07-26",
+  "s": "baqarah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-7/2024-07-26-surah-al-baqarah-ayat-6-10.mp3",
+  "tg": "https://t.me/kuliahabuahmad/7"
+ },
+ {
+  "id": 6,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 1–5",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-07-12",
+  "s": "baqarah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-6/2024-07-12-surah-al-baqarah-ayat-15.mp3",
+  "tg": "https://t.me/kuliahabuahmad/6"
+ }
+]
