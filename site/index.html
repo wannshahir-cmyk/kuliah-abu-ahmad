@@ -253,7 +253,7 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
 <script>
 {
 const CH='https://t.me/kuliahabuahmad';
-const SITE='https://kuliahabuahmad.halaqah.space';
+const SITE=(location.origin+location.pathname).replace(/index\.html$/,'').replace(/\/$/,'');
 /* Jadual mingguan. d: 0=Ahad … 6=Sabtu. w13: minggu pertama dan ketiga sahaja. */
 const W=[
  {d:0,k:"Riyadh as-Salihin",p:"Masjid Al-Mubarak, Tasoh"},
