@@ -28,7 +28,8 @@ STATE = ROOT / "scripts" / "state.json"
 
 CHANNEL = os.environ.get("TG_CHANNEL", "kuliahabuahmad")
 IA_PREFIX = os.environ.get("IA_PREFIX", "kuliahabuahmad")
-MAX_ITEMS = int(os.environ.get("MAX_ITEMS") or 20)
+MAX_ITEMS = int(os.environ.get("MAX_ITEMS") or 3)
+PAUSE = int(os.environ.get("PAUSE") or 240)  # saat antara muat naik (Archive.org menyekat jika terlalu laju)
 REFRESH = int(os.environ.get("REFRESH") or 40)  # semak semula kapsyen N kuliah terakhir
 BITRATE = os.environ.get("BITRATE", "64k")
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
@@ -163,10 +164,26 @@ def upload(ident, path, fname, info, msg_link):
         secret_key=os.environ["IA_SECRET"],
         retries=8,
         retries_sleep=30,
-        verbose=True,
+        verbose=False,
     )
     for resp in r:
         resp.raise_for_status()
+
+
+class SlowDown(Exception):
+    pass
+
+
+def safe_upload(*a):
+    """Muat naik; jika Archive.org minta perlahan, berhenti dengan baik untuk larian ini."""
+    try:
+        upload(*a)
+    except Exception as e:  # noqa: BLE001
+        msg = str(e)
+        if "Slow Down" in msg or "reduce your request rate" in msg or "spam" in msg.lower():
+            raise SlowDown() from None
+        # jangan cetak mesej penuh (boleh mengandungi emel akaun)
+        raise RuntimeError(f"Muat naik gagal: {type(e).__name__}") from None
 
 
 async def main():
@@ -202,6 +219,9 @@ async def main():
     async for m in client.iter_messages(CHANNEL, min_id=state["last_id"], reverse=True):
         if done >= MAX_ITEMS:
             break
+        if done:
+            print(f"   rehat {PAUSE} saat…", flush=True)
+            await asyncio.sleep(PAUSE)
         if not is_audio(m) or m.id in by_id:
             state["last_id"] = m.id
             continue
@@ -217,7 +237,11 @@ async def main():
             mb = out.stat().st_size / 1e6
             print(f"   {minit} min, {mb:.1f} MB", flush=True)
             if not DRY_RUN:
-                upload(ident, out, fname, info, link)
+                try:
+                    safe_upload(ident, out, fname, info, link)
+                except SlowDown:
+                    print("Archive.org minta perlahan. Berhenti dahulu; sambung pada larian seterusnya.", flush=True)
+                    break
         by_id[m.id] = {
             "id": m.id,
             **info,

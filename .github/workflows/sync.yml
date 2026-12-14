@@ -7,7 +7,7 @@ on:
     inputs:
       max_items:
         description: "Berapa rakaman paling banyak untuk satu larian"
-        default: "20"
+        default: "3"
 
 permissions:
   contents: write
@@ -42,7 +42,7 @@ jobs:
           TG_SESSION: ${{ secrets.TG_SESSION }}
           IA_ACCESS: ${{ secrets.IA_ACCESS }}
           IA_SECRET: ${{ secrets.IA_SECRET }}
-          MAX_ITEMS: ${{ github.event.inputs.max_items || '20' }}
+          MAX_ITEMS: ${{ github.event.inputs.max_items || '3' }}
         run: python scripts/sync.py
 
       - name: Simpan senarai kuliah
