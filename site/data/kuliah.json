@@ -1,5 +1,21 @@
 [
  {
+  "id": 23,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 36-39",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2024-12-27",
+  "s": "baqarah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-23/2024-12-27-surah-al-baqarah-ayat-36-39.mp3",
+  "tg": "https://t.me/kuliahabuahmad/23"
+ },
+ {
   "id": 22,
   "bidang": "Tadabbur al-Quran",
   "tags": [
