@@ -1,0 +1,50 @@
+[
+  {
+    "k": "umdah",
+    "n": "Misk al-Khitam",
+    "ar": "مسك الختام",
+    "by": "Syarh 'Umdat al-Ahkam · Syeikh Zayid bin Hasan al-Wusabi · Fiqah",
+    "tags": ["miskul_khitam", "umdatul_ahkam"],
+    "kata": ["misk al-khitam", "umdat al-ahkam", "umdatul ahkam"]
+  },
+  {
+    "k": "riyadh",
+    "n": "Riyadh as-Salihin",
+    "ar": "رياض الصالحين",
+    "by": "Imam Yahya bin Syaraf an-Nawawi · Hadis",
+    "tags": ["riyadh_assalihin", "riyadhus_salihin", "riyadh_as_salihin"],
+    "kata": ["riyadh", "riyadhus"]
+  },
+  {
+    "k": "baqarah",
+    "n": "Tadabbur Surah al-Baqarah",
+    "ar": "سورة البقرة",
+    "by": "Tadabbur al-Quran",
+    "tags": ["surah_albaqarah", "tadabbur_baqarah"],
+    "kata": ["baqarah"]
+  },
+  {
+    "k": "hadid",
+    "n": "Tafsir Surah al-Hadid",
+    "ar": "سورة الحديد",
+    "by": "Tafsir al-Quran · Juzuk 27",
+    "tags": ["surah_alhadid"],
+    "kata": ["hadid"]
+  },
+  {
+    "k": "fatihah",
+    "n": "Tafsir Surah al-Fatihah",
+    "ar": "سورة الفاتحة",
+    "by": "Ustaz Zulhizam bin Mohd Hashim · Tafsir",
+    "tags": ["surah_alfatihah", "tafsir_fatihah"],
+    "kata": ["fatihah"]
+  },
+  {
+    "k": "lain",
+    "n": "Kuliah lain",
+    "ar": "",
+    "by": "Kuliah yang belum dimasukkan ke dalam mana-mana siri",
+    "tags": [],
+    "kata": []
+  }
+]
