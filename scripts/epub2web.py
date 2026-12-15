@@ -387,7 +387,12 @@ def main(epub, slug, melayu=False, nota_dalam=False):
     k = next((i for i, b in enumerate(out[:12]) if re.match(r"(©|cetakan|hak cipta)", plain0(b), re.I)), 0)
     if k and not any(x.startswith("<h") for x in out[:k]):
         out = out[k:]
-    out = [b for b in out if not re.fullmatch(r"ISBN\s*:?", plain0(b))]  # ISBN kosong
+    books = json.loads((ROOT / "site" / "data" / "buku.json").read_text("utf-8"))
+    b = next((x for x in books if x["k"] == slug), {"t": slug})
+    # baris "ISBN:" kosong dalam EPUB: isi daripada buku.json, atau buang
+    out = [(f'<p><b>ISBN</b>: {esc(b["isbn"])}</p>' if b.get("isbn") else "")
+           if re.fullmatch(r"ISBN\s*:?", plain0(x)) else x for x in out]
+    out = [x for x in out if x]
     out = buang_taqdim(out)
     if nota_dalam:
         out = sisip_nota(out, conv.notes)
@@ -411,8 +416,6 @@ def main(epub, slug, melayu=False, nota_dalam=False):
         im = Image.open(io.BytesIO(z.read(cover))).convert("RGB")
         im.thumbnail((600, 900))
         im.save(dest / "kulit.jpg", quality=84)
-    books = json.loads((ROOT / "site" / "data" / "buku.json").read_text("utf-8"))
-    b = next((x for x in books if x["k"] == slug), {"t": slug})
     meta = "".join(f"<dt>{lbl}</dt><dd>{esc(str(b[k]))}</dd>" for k, lbl in
                    (("pengarang", "Pengarang"), ("penterjemah", "Terjemahan"), ("tahun", "Terbit"), ("isbn", "ISBN")) if b.get(k))
     toc = "".join(f'<li class="{h}"><a href="#{i}">{esc(t)}</a></li>' for h, i, t in conv.toc)
