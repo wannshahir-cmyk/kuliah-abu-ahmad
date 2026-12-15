@@ -38,6 +38,9 @@ SYM = {
     "": "تَعَالَى",  # tekaan (selepas "Allah"), belum disahkan
     "": "تَعَالَى",  # tekaan (selepas "Allah"), belum disahkan
     "": "عَلَيهِ السَّلَامُ",  # selepas nama nabi (Ibrahim, Daud, 'Isa)
+    "": "عَلَيهِمَا السَّلَامُ",  # tekaan (selepas "al-Hasan dan al-Husain"), belum disahkan
+    "": "رَحِمَهُمُ اللَّهُ",  # tekaan (selepas senarai beberapa ulama), belum disahkan
+    "": " ",  # ruang dalam fon simbol
 }
 
 BLOCK = {
@@ -47,6 +50,8 @@ BLOCK = {
     "sub-sub-sub-tajuk": "h5",
     "heading-toc": "h2",
     "heading": "h3",
+    "Main-Heading-": "h2",
+    "doc_Heading": "h3",
 }
 PCLASS = {
     "Ayat--Arab-": "ar ayat",
@@ -63,6 +68,12 @@ PCLASS = {
     "hadith-arab": "ar hadis",
     "ayat---hadith-translation": "tr",
     "sumber-ayat-hadith": "ref",
+    "doc_Body": "",
+    "doc_Teks-Arab": "ar hadis",
+    "doc_arab-tajuk": "ar",
+    "doc_Terjemahan-Arab": "tr",
+    "doc_Nota-Kaki": "fn",
+    "Document_Tulisan-Biasa": "",
 }
 
 # Taqdim/kata pengantar Syeikh Abu Fairuz: ada dalam PDF & buku cetak, TIDAK dipaparkan di laman web.
@@ -139,6 +150,8 @@ class Conv:
             else:
                 k = None
             self.span_kind[name] = k
+        self.center = {n for n, body in re.findall(r"p\.(ParaOverride-\d+)\s*\{([^}]*)\}", css)
+                       if re.search(r"text-align(-last)?:center", body.replace(" ", ""))}
         self.toc = []
         self.ids = set()
         self.images = []
@@ -202,14 +215,17 @@ class Conv:
             if c.get("{http://www.idpf.org/2007/ops}type") == "toc":
                 continue
             if tag == "p":
-                if first.startswith("TOC_"):
+                if first.lower().startswith("toc_"):
                     continue
                 body = self.inline(c)
-                if not body:
+                if not body or re.fullmatch(r"[-–—\s]*", re.sub(r"<[^>]+>", "", body)):
                     continue
-                center = " c" if "ParaOverride-1" in cls else ""
+                if first in BLOCK and re.sub(r"<[^>]+>", "", body).strip().lower() == "isi kandungan":
+                    continue  # isi kandungan cetak; laman web ada senarai sendiri
+                center = " c" if "ParaOverride-1" in cls or any(x in self.center for x in cls.split()) else ""
                 if first in BLOCK:
                     h = BLOCK[first]
+                    body = re.sub(r"\s{2,}", " ", body)
                     plain = re.sub(r"<[^>]+>", "", body)
                     hid = slugify(plain)
                     n = 2
@@ -302,7 +318,9 @@ def main(epub, slug):
         "{TITLE}": esc(b["t"]),
         "{DESC}": esc(b.get("sinopsis") or f"Baca {b['t']} secara percuma."),
         "{AR}": f'<div class="ar">{esc(b["asal"])}</div>' if b.get("asal") else "",
-        "{META}": meta, "{TOC}": toc, "{BODY}": "\n".join(out),
+        "{META}": meta, "{TOC}": toc,
+        # fon KFGQPC Hafs tiada glif koma/koma bertitik/tanda soal Arab yang betul (keluar bulatan)
+        "{BODY}": re.sub("([\u060C\u061B\u061F])", r'<span class="pk">\1</span>', "\n".join(out)),
     }.items():
         page = page.replace(k, v)
     (dest / "index.html").write_text(page, "utf-8")
