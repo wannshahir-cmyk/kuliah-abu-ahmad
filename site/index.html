@@ -115,6 +115,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .teach{columns:2 260px;column-gap:24px;margin:0 0 14px;padding:0;list-style:none}
 .teach li{break-inside:avoid;padding:4px 0;font-size:.9375rem}
 .teach span{color:var(--mut);font-size:.8125rem}
+.teach a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.teach a.gl{color:var(--accInk);font-weight:600;text-decoration:none;white-space:nowrap}
 blockquote{margin:40px auto 0;text-align:center;max-width:44em;padding:28px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 blockquote .ar{font-size:1.75rem;line-height:2;color:var(--accInk)}
 blockquote p{margin:12px 0 6px;font-size:1.0625rem}
@@ -264,7 +266,25 @@ const W=[
  {d:5,k:"Tadabbur Surah al-Baqarah",p:"Masjid Ali bin Abi Talib, Tok Kayaman"},
  {d:6,k:"Tafsir Surah al-Hadid",p:"Masjid Al-Mustaghfirin, Bukit Chabang"}
 ];
-const GURU=[["Yahya bin 'Ali al-Hajuri","Umum"],["Muhammad bin Mani' al-'Ansi","Umum"],["Abu Ishaq Muhammad al-Qaisi","Umum"],["Abu Musa 'Adil al-'Udaini","Umum"],["Abu 'Amru 'Abd al-Karim al-Hajuri","Tauhid"],["Zayid bin Hasan al-Wusabi","Fiqah"],["Fath bin 'Abd al-Hafiz al-Qadasi","Akidah, Sorof, Imlak"],["Turki bin Musfir al-'Abdini","Mustalah al-Hadith"],["'Abd Allah bin Lamh al-Khaulani","Usul al-Fiqh"],["'Abd al-Wahhab al-Syamiri","Usul al-Fiqh"],["Ahmad Mufarrih al-Yamani","Akidah"],["'Abd al-Malik al-Yamani","Akidah"],["Ibrahim bin Muhammad Mani'","Akidah"],["Nabil al-Yamani","Nahu"],["Abu al-Husain al-Indunisi","Tajwid"],["Imam Hanafi al-Indunisi","Qawaid Fiqhiyyah"],["Abu Ahmad Zaki al-Indunisi","Khat"]];
+const GURU=[
+ ["Yahya bin 'Ali al-Hajuri","Umum","https://www.sh-yahia.net/"],
+ ["Muhammad bin Mani' al-'Ansi","Umum","https://t.me/sheikhmuhammadbinmani"],
+ ["Abu Ishaq Muhammad al-Qaisi","Umum","https://sh-abueshaq.com/"],
+ ["Abu Musa 'Adil al-'Udaini","Umum","https://t.me/Aladini1440"],
+ ["Abu 'Amru 'Abd al-Karim al-Hajuri","Tauhid","https://t.me/sh_aboamr"],
+ ["Zayid bin Hasan al-Wusabi","Fiqah","https://zayid-alwisabi.com/"],
+ ["Fath bin 'Abd al-Hafiz al-Qadasi","Akidah, Sorof, Imlak","https://sh-fath.com/"],
+ ["Turki bin Musfir al-'Abdini","Mustalah al-Hadith","https://t.me/turkymusfer"],
+ ["'Abd Allah bin Lamh al-Khaulani","Usul al-Fiqh","https://www.sh-lamh.com/"],
+ ["'Abd al-Wahhab al-Syamiri","Usul al-Fiqh","https://t.me/atgasjkl"],
+ ["Ahmad Mufarrih al-Yamani","Akidah"],
+ ["'Abd al-Malik al-Yamani","Akidah"],
+ ["Ibrahim bin Muhammad Mani'","Akidah"],
+ ["Nabil al-Yamani","Nahu"],
+ ["Abu al-Husain al-Indunisi","Tajwid"],
+ ["Imam Hanafi al-Indunisi","Qawaid Fiqhiyyah","https://t.me/kampungsunnah_duri13"],
+ ["Abu Ahmad Zaki al-Indunisi","Khat","https://t.me/zakiabuahmad"]
+];
 const HARI=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"];
 const BLN=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -274,7 +294,7 @@ const hij=d=>{try{return hf?hf.format(d).replace(/\s*H$/,'')+' H':''}catch(e){re
 const md=d=>`${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}`;
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 
-document.getElementById('teach').innerHTML=GURU.map(([n,s])=>`<li>${esc(n)} <span>· ${esc(s)}</span></li>`).join('');
+document.getElementById('teach').innerHTML=GURU.map(([n,s,u])=>`<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)} <span>· ${esc(s)}${u?` · <a class="gl" href="${esc(u)}" target="_blank" rel="noopener">${u.includes('t.me/')?'Telegram':'Laman web'} ↗</a>`:''}</span></li>`).join('');
 
 /* Kuliah seterusnya */
 const runs=(w,dt)=>!w.w13||[1,3].includes(Math.ceil(dt.getDate()/7));
