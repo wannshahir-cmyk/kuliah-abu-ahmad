@@ -400,6 +400,70 @@
   "tg": "https://t.me/kuliahabuahmad/6"
  },
  {
+  "id": 56,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_4_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 27-32",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-06-05",
+  "s": "umdah",
+  "minit": 51,
+  "audio": "https://archive.org/download/kuliahabuahmad-56/2024-06-05-misk-al-khitam-syarh-umdat-al-ahkam-hal-27-32.mp3",
+  "tg": "https://t.me/kuliahabuahmad/56"
+ },
+ {
+  "id": 51,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_2_ua",
+   "hadis_3_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 21-26",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-05-29",
+  "s": "umdah",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-51/2024-05-29-misk-al-khitam-syarh-umdat-al-ahkam-hal-21-26.mp3",
+  "tg": "https://t.me/kuliahabuahmad/51"
+ },
+ {
+  "id": 49,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_1_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 10-14",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-05-01",
+  "s": "umdah",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-49/2024-05-01-misk-al-khitam-syarh-umdat-al-ahkam-hal-10-14.mp3",
+  "tg": "https://t.me/kuliahabuahmad/49"
+ },
+ {
   "id": 47,
   "bidang": "Fiqah",
   "tags": [
