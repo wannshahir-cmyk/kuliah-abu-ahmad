@@ -400,6 +400,67 @@
   "tg": "https://t.me/kuliahabuahmad/6"
  },
  {
+  "id": 68,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_5_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 37-40",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-07-03",
+  "s": "umdah",
+  "minit": 53,
+  "audio": "https://archive.org/download/kuliahabuahmad-68/2024-07-03-misk-al-khitam-syarh-umdat-al-ahkam-hal-37-40.mp3",
+  "tg": "https://t.me/kuliahabuahmad/68"
+ },
+ {
+  "id": 60,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_4_ua",
+   "hadis_5_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 32-37",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-06-26",
+  "s": "umdah",
+  "minit": 51,
+  "audio": "https://archive.org/download/kuliahabuahmad-60/2024-06-26-misk-al-khitam-syarh-umdat-al-ahkam-hal-32-37.mp3",
+  "tg": "https://t.me/kuliahabuahmad/60"
+ },
+ {
+  "id": 58,
+  "bidang": "Ceramah Tentang Ibadah Korban",
+  "tags": [
+   "ceramah",
+   "fiqah",
+   "kok_kelang",
+   "korban"
+  ],
+  "tajuk": "Kutipan Daripada Kitab “50 Soalan Tentang Hukum-Hakam Korban”",
+  "pengarang": "Syeikh Abu ‘Ammar Yasir al-‘Adeni",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-06-12",
+  "s": "lain",
+  "minit": 54,
+  "audio": "https://archive.org/download/kuliahabuahmad-58/2024-06-12-kutipan-daripada-kitab-50-soalan-tentang-hukum-hakam-korban.mp3",
+  "tg": "https://t.me/kuliahabuahmad/58"
+ },
+ {
   "id": 56,
   "bidang": "Fiqah",
   "tags": [
