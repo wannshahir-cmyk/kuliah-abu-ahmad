@@ -60,6 +60,16 @@ ol.notes{list-style:none;margin:1em 0 2em;padding:12px 0 0;border-top:1px solid 
 ol.notes li{margin:0 0 .5em}
 ol.notes .bk{font:700 .75rem Montserrat,sans-serif;text-decoration:none;margin-right:6px}
 ol.notes li:target{background:light-dark(#f2e6c4,#1d3a2e);border-radius:6px}
+aside.nota{margin:-.3em 0 1.5em;border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--card);border-radius:4px 12px 12px 4px;padding:10px 16px 12px;font-size:.9375rem;line-height:1.7}
+aside.nota:target{box-shadow:0 0 0 3px light-dark(#f2e6c4,#1d3a2e)}
+.nota .nh{display:flex;align-items:center;gap:8px;font:700 .6875rem Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.nota .no{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-size:.6875rem;letter-spacing:0}
+.nota .nb p{margin:0 0 .7em}.nota .nb p:last-child{margin:0}
+.nota.pdk{background:none;border:0;border-radius:0;padding:0;display:flex;gap:8px;align-items:baseline;font:.8125rem/1.5 Montserrat,sans-serif;color:var(--mut)}
+.nota.pdk .nh{margin:0}.nota.pdk .no{background:var(--line);color:var(--ink)}
+.nota.lipat .nb{max-height:12.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.nota.lipat.buka .nb{max-height:none;-webkit-mask-image:none;mask-image:none}
+.nota .bp{margin-top:8px;font:600 .8125rem Montserrat,sans-serif;color:var(--accInk);background:none;border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
 figure{margin:1.5em 0;text-align:center}figure img{max-width:100%;height:auto;border-radius:6px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;margin:1em 0}td{border:1px solid var(--line);padding:6px 10px;vertical-align:top}
 .ov{position:fixed;inset:0;z-index:20;background:#04140ecc;display:none;align-items:center;justify-content:center;font-family:Montserrat,sans-serif}
@@ -93,6 +103,7 @@ const draw=()=>{document.getElementById('fs').innerHTML=[['16px','Biasa'],['18px
 document.getElementById('pp').onclick=()=>{draw();ov.classList.add('on')};
 document.getElementById('cl').onclick=()=>ov.classList.remove('on');
 ov.onclick=e=>{const t=e.target;if(t===ov)return ov.classList.remove('on');if(t.dataset.fs){pref.fs=t.dataset.fs;ap();draw()}if(t.dataset.th){pref.th=t.dataset.th;ap();draw()}};
+document.addEventListener('click',e=>{const b=e.target.closest('.nota .bp');if(!b)return;const n=b.closest('.nota');const o=n.classList.toggle('buka');b.textContent=o?'Lipat semula':'Baca penuh';b.setAttribute('aria-expanded',o);if(!o)n.scrollIntoView({block:'nearest'})});
 document.getElementById('up').onclick=()=>window.scrollTo({top:0});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ov.classList.remove('on')});
 }
