@@ -240,6 +240,28 @@
   "tg": "https://t.me/kuliahabuahmad/20"
  },
  {
+  "id": 118,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_13_ua",
+   "hadis_14_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 108-111",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-11-27",
+  "s": "umdah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-118/2024-11-27-misk-al-khitam-syarh-umdat-al-ahkam-hal-108-111.mp3",
+  "tg": "https://t.me/kuliahabuahmad/118"
+ },
+ {
   "id": 19,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -254,6 +276,29 @@
   "minit": 46,
   "audio": "https://archive.org/download/kuliahabuahmad-19/2024-11-22-surah-al-baqarah-ayat-28-29.mp3",
   "tg": "https://t.me/kuliahabuahmad/19"
+ },
+ {
+  "id": 116,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_12_ua",
+   "hadis_13_ua",
+   "hadis_14_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 104-108",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-11-20",
+  "s": "umdah",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-116/2024-11-20-misk-al-khitam-syarh-umdat-al-ahkam-hal-104-108.mp3",
+  "tg": "https://t.me/kuliahabuahmad/116"
  },
  {
   "id": 17,
@@ -352,6 +397,28 @@
   "minit": 45,
   "audio": "https://archive.org/download/kuliahabuahmad-99/2024-10-16-misk-al-khitam-syarh-umdat-al-ahkam-hal-88-92.mp3",
   "tg": "https://t.me/kuliahabuahmad/99"
+ },
+ {
+  "id": 109,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_11_ua",
+   "hadis_12_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 98-103",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-10-13",
+  "s": "umdah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-109/2024-10-13-misk-al-khitam-syarh-umdat-al-ahkam-hal-98-103.mp3",
+  "tg": "https://t.me/kuliahabuahmad/109"
  },
  {
   "id": 13,
