@@ -1,6 +1,9 @@
 """Tukar EPUB (export InDesign) kepada halaman bacaan web.
 
-    python scripts/epub2web.py BUKU.epub SLUG
+    python scripts/epub2web.py BUKU.epub SLUG [--melayu]
+
+--melayu: buku dwibahasa (teks Melayu dan Arab dalam bingkai berasingan, cth. Nasihatku
+kepada Ahli Sunnah): buang semua perenggan Arab penuh, papar terjemahan Melayu sahaja.
 
 Hasil: site/buku/SLUG/index.html (+ kulit.jpg, gambar lain).
 Gaya perenggan InDesign yang dikenali: Tajuk, sub-tajuk, sub-sub-tajuk, sub-sub-sub-tajuk,
@@ -40,6 +43,7 @@ SYM = {
     "": "عَلَيهِ السَّلَامُ",  # selepas nama nabi (Ibrahim, Daud, 'Isa)
     "": "عَلَيهِمَا السَّلَامُ",  # tekaan (selepas "al-Hasan dan al-Husain"), belum disahkan
     "": "رَحِمَهُمُ اللَّهُ",  # tekaan (selepas senarai beberapa ulama), belum disahkan
+    "": "عَلَيهِمُ السَّلَامُ",  # selepas "para malaikat" (disahkan oleh teks Arab buku 6)
     "": " ",  # ruang dalam fon simbol
 }
 
@@ -130,8 +134,12 @@ def slugify(s):
     return s or "bab"
 
 
+AR_ONLY = {"arabic-text", "body-arab", "hadith-arab", "ayat-arab"}
+
+
 class Conv:
-    def __init__(self, css):
+    def __init__(self, css, melayu=False):
+        self.melayu = melayu
         self.span_kind = {}
         for name, body in re.findall(r"span\.(CharOverride-\d+)\s*\{([^}]*)\}", css):
             b = body.lower()
@@ -218,6 +226,10 @@ class Conv:
                 if first.lower().startswith("toc_"):
                     continue
                 body = self.inline(c)
+                if self.melayu and first in AR_ONLY:
+                    continue
+                if self.melayu and re.search(r"[\u0600-\u06FF]", body) and not re.search(r"[A-Za-z]", re.sub(r"<[^>]+>", "", body)):
+                    continue
                 if not body or re.fullmatch(r"[-–—\s]*", re.sub(r"<[^>]+>", "", body)):
                     continue
                 if first in BLOCK and re.sub(r"<[^>]+>", "", body).strip().lower() == "isi kandungan":
@@ -247,6 +259,8 @@ class Conv:
             elif tag == "section" and "_idFootnotes" in cls:
                 items = []
                 for li in c.iter("{%s}li" % NS["x"]):
+                    if self.melayu and not re.search(r"[A-Za-z]", "".join(li.itertext())):
+                        continue
                     inner = "".join(self.inline(p) for p in li if etree.QName(p).localname == "p")
                     items.append(f'<li id="{esc(li.get("id",""))}">{inner}</li>')
                 if items:
@@ -271,7 +285,7 @@ class Conv:
                 self.walk(c, out)
 
 
-def main(epub, slug):
+def main(epub, slug, melayu=False):
     z = zipfile.ZipFile(epub)
     names = z.namelist()
     opf_name = next(n for n in names if n.endswith(".opf"))
@@ -281,7 +295,7 @@ def main(epub, slug):
     manifest = {i.get("id"): i.get("href") for i in opf.findall(".//o:manifest/o:item", ons)}
     spine = [unquote(manifest[i.get("idref")]) for i in opf.findall(".//o:spine/o:itemref", ons)]
     css = "".join(z.read(n).decode("utf-8", "ignore") for n in names if n.endswith(".css"))
-    conv = Conv(css)
+    conv = Conv(css, melayu)
     out = []
     for href in spine:
         if "cover" in href.lower() or "toc" in href.lower():
@@ -328,4 +342,4 @@ def main(epub, slug):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], "--melayu" in sys.argv[3:])
