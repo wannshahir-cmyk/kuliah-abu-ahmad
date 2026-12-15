@@ -1,0 +1,251 @@
+"""Tukar EPUB (export InDesign) kepada halaman bacaan web.
+
+    python scripts/epub2web.py BUKU.epub SLUG
+
+Hasil: site/buku/SLUG/index.html (+ kulit.jpg, gambar lain).
+Gaya perenggan InDesign yang dikenali: Tajuk, sub-tajuk, sub-sub-tajuk, sub-sub-sub-tajuk,
+Body, drop-cap, Ayat--Arab-, Hadith--Arab-, Ayat---Hadis--Melayu-, nombor-ayat, nota-kaki.
+"""
+
+import html
+import io
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+from lxml import etree
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+NS = {"x": "http://www.w3.org/1999/xhtml"}
+
+# Fon "KFGQPC Arabic Symbols 01" (PUA) -> teks Arab biasa
+SYM = {
+    "": "عَزَّ وَجَلَّ",
+    "": "سُبحَانَهُ وَتَعَالَى",
+    "": "صَلَّى اللَّهُ عَلَيهِ وَسَلَّمَ",
+    "": "صَلَّى اللَّهُ عَلَيهِ وَسَلَّمَ",
+    "": "رَضِيَ اللَّهُ عَنهُ",
+    "": "رَضِيَ اللَّهُ عَنهَا",
+    "": "رَضِيَ اللَّهُ عَنهُمَا",
+    "": "رَضِيَ اللَّهُ عَنهُم",
+    "": "عَلَيهِ الصَّلَاةُ وَالسَّلَامُ",
+    "": "عَلَيهَا السَّلَامُ",
+    "": "رَحِمَهُ اللَّهُ",
+}
+
+BLOCK = {
+    "Tajuk": "h2",
+    "sub-tajuk": "h3",
+    "sub-sub-tajuk": "h4",
+    "sub-sub-sub-tajuk": "h5",
+}
+PCLASS = {
+    "Ayat--Arab-": "ar ayat",
+    "Hadith--Arab-": "ar hadis",
+    "Ayat---Hadis--Melayu-": "tr",
+    "nombor-ayat": "ref",
+    "nota-kaki": "fn",
+    "drop-cap": "",
+    "Body": "",
+}
+SPAN = {  # CharOverride -> tag
+    "bold": "b",
+    "italic": "i",
+    "bolditalic": "b",
+    "sup": "sup",
+    "ar": "span",
+}
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def slugify(s):
+    s = re.sub(r"[^A-Za-z0-9]+", "-", s).strip("-").lower()
+    return s or "bab"
+
+
+class Conv:
+    def __init__(self, css):
+        self.span_kind = {}
+        for name, body in re.findall(r"span\.(CharOverride-\d+)\s*\{([^}]*)\}", css):
+            b = body.lower()
+            if "vertical-align:super" in b:
+                k = "sup"
+            elif "arabic symbols" in b:
+                k = "sym"
+            elif "uthmanic" in b or "arab" in b:
+                k = "ar"
+            elif "bold" in b.split("font-weight:")[-1][:6] and "italic" in b:
+                k = "bolditalic"
+            elif "font-weight:bold" in b:
+                k = "bold"
+            elif "font-style:italic" in b:
+                k = "italic"
+            else:
+                k = None
+            self.span_kind[name] = k
+        self.toc = []
+        self.ids = set()
+        self.images = []
+
+    def text(self, s):
+        out = []
+        for ch in s or "":
+            if ch in SYM:
+                out.append(f'<span class="sym">{SYM[ch]}</span>')
+            elif "" <= ch <= "":
+                continue
+            elif ch == "\t":
+                out.append(" ")
+            else:
+                out.append(esc(ch))
+        return re.sub(r" {2,}", " ", "".join(out))
+
+    def inline(self, el):
+        """Kandungan dalam satu perenggan."""
+        parts = [self.text(el.text)]
+        for c in el:
+            tag = etree.QName(c).localname
+            cls = c.get("class", "")
+            if tag == "span":
+                kinds = [self.span_kind.get(x) for x in cls.split()]
+                k = next((x for x in kinds if x), None)
+                inner = self.inline(c)
+                if k == "sym":
+                    parts.append(inner)
+                elif k == "ar":
+                    parts.append(f'<span class="ari">{inner}</span>')
+                elif k in ("bold", "bolditalic"):
+                    parts.append(f"<b>{inner}</b>")
+                elif k == "italic":
+                    parts.append(f"<i>{inner}</i>")
+                elif k == "sup":
+                    parts.append(inner)
+                else:
+                    parts.append(inner)
+            elif tag == "a" and "_idFootnoteLink" in cls:
+                fid = c.get("href", "").split("#")[-1]
+                parts.append(f'<sup class="nr"><a id="{esc(c.get("id",""))}" href="#{esc(fid)}">{esc("".join(c.itertext()))}</a></sup>')
+            elif tag == "a" and "_idFootnoteAnchor" in cls:
+                back = c.get("href", "").split("#")[-1]
+                parts.append(f'<a class="bk" href="#{esc(back)}">{esc("".join(c.itertext()))}</a>')
+            elif tag == "br":
+                parts.append("<br>")
+            else:
+                parts.append(self.inline(c))
+            parts.append(self.text(c.tail))
+        s = "".join(parts)
+        s = s.replace("()", "")  # sisa kurungan nota kaki InDesign
+        s = re.sub(r"\((<sup class=\"nr\">.*?</sup>)\)", r"\1", s)
+        return s.strip()
+
+    def walk(self, el, out):
+        for c in el:
+            tag = etree.QName(c).localname
+            cls = c.get("class", "")
+            first = cls.split()[0] if cls else ""
+            if c.get("{http://www.idpf.org/2007/ops}type") == "toc":
+                continue
+            if tag == "p":
+                if first.startswith("TOC_"):
+                    continue
+                body = self.inline(c)
+                if not body:
+                    continue
+                center = " c" if "ParaOverride-1" in cls else ""
+                if first in BLOCK:
+                    h = BLOCK[first]
+                    plain = re.sub(r"<[^>]+>", "", body)
+                    hid = slugify(plain)
+                    n = 2
+                    base = hid
+                    while hid in self.ids:
+                        hid = f"{base}-{n}"
+                        n += 1
+                    self.ids.add(hid)
+                    if h in ("h2", "h3"):
+                        self.toc.append((h, hid, html.unescape(plain)))
+                    out.append(f'<{h} id="{hid}">{body}</{h}>')
+                else:
+                    k = PCLASS.get(first, "")
+                    klass = (k + center).strip()
+                    out.append(f'<p{f" class=\"{klass}\"" if klass else ""}>{body}</p>')
+            elif tag == "section" and "_idFootnotes" in cls:
+                items = []
+                for li in c.iter("{%s}li" % NS["x"]):
+                    inner = "".join(self.inline(p) for p in li if etree.QName(p).localname == "p")
+                    items.append(f'<li id="{esc(li.get("id",""))}">{inner}</li>')
+                if items:
+                    out.append('<ol class="notes">' + "".join(items) + "</ol>")
+            elif tag == "img":
+                self.images.append(c.get("src"))
+                name = Path(c.get("src")).stem
+                out.append(f'<figure><img src="{esc("g-" + str(len(self.images)) + ".jpg")}" alt="" loading="lazy"></figure>')
+            elif tag == "table":
+                rows = []
+                for tr in c.iter("{%s}tr" % NS["x"]):
+                    cells = "".join(f"<td>{''.join(self.inline(p) for p in td)}</td>" for td in tr if etree.QName(td).localname in ("td", "th"))
+                    rows.append(f"<tr>{cells}</tr>")
+                out.append('<div class="scroll"><table>' + "".join(rows) + "</table></div>")
+            elif tag == "hr":
+                continue
+            else:
+                self.walk(c, out)
+
+
+def main(epub, slug):
+    z = zipfile.ZipFile(epub)
+    names = z.namelist()
+    opf_name = next(n for n in names if n.endswith(".opf"))
+    opf = etree.fromstring(z.read(opf_name))
+    base = str(Path(opf_name).parent)
+    ons = {"o": "http://www.idpf.org/2007/opf"}
+    manifest = {i.get("id"): i.get("href") for i in opf.findall(".//o:manifest/o:item", ons)}
+    spine = [manifest[i.get("idref")] for i in opf.findall(".//o:spine/o:itemref", ons)]
+    css = "".join(z.read(n).decode("utf-8", "ignore") for n in names if n.endswith(".css"))
+    conv = Conv(css)
+    out = []
+    for href in spine:
+        if "cover" in href.lower() or "toc" in href.lower():
+            continue
+        doc = etree.fromstring(z.read(f"{base}/{href}"))
+        body = doc.find(".//x:body", NS)
+        conv.walk(body, out)
+
+    dest = ROOT / "site" / "buku" / slug
+    dest.mkdir(parents=True, exist_ok=True)
+    for i, src in enumerate(conv.images, 1):
+        p = str(Path(f"{base}/{href}").parent / src)
+        p = str(Path(p))
+        im = Image.open(io.BytesIO(z.read(p))).convert("RGB")
+        im.thumbnail((1000, 1600))
+        im.save(dest / f"g-{i}.jpg", quality=82)
+    cover = next((n for n in names if re.search(r"cover.*\.(jpe?g|png)$", n, re.I)), None)
+    if cover:
+        im = Image.open(io.BytesIO(z.read(cover))).convert("RGB")
+        im.thumbnail((600, 900))
+        im.save(dest / "kulit.jpg", quality=84)
+    books = json.loads((ROOT / "site" / "data" / "buku.json").read_text("utf-8"))
+    b = next((x for x in books if x["k"] == slug), {"t": slug})
+    meta = "".join(f"<dt>{lbl}</dt><dd>{esc(str(b[k]))}</dd>" for k, lbl in
+                   (("pengarang", "Pengarang"), ("penterjemah", "Terjemahan"), ("tahun", "Terbit"), ("isbn", "ISBN")) if b.get(k))
+    toc = "".join(f'<li class="{h}"><a href="#{i}">{esc(t)}</a></li>' for h, i, t in conv.toc)
+    page = (ROOT / "scripts" / "book_template.html").read_text("utf-8")
+    for k, v in {
+        "{TITLE}": esc(b["t"]),
+        "{DESC}": esc(b.get("sinopsis") or f"Baca {b['t']} secara percuma."),
+        "{AR}": f'<div class="ar">{esc(b["asal"])}</div>' if b.get("asal") else "",
+        "{META}": meta, "{TOC}": toc, "{BODY}": "\n".join(out),
+    }.items():
+        page = page.replace(k, v)
+    (dest / "index.html").write_text(page, "utf-8")
+    print(f"{len(out)} blok, {len(conv.toc)} tajuk, {len(conv.images)} gambar → {dest}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

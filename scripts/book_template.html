@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{TITLE} · Kuliah Abu Ahmad</title>
+<meta name="description" content="{DESC}">
+<meta property="og:title" content="{TITLE}">
+<meta property="og:description" content="{DESC}">
+<meta property="og:image" content="kulit.jpg">
+<meta name="theme-color" content="#083d2d">
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'KFGQPC Hafs';src:url(../../fonts/hafs.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f8f2e4,#0b1813);--ink:light-dark(#1d2a23,#ece5d3);--mut:light-dark(#5b685f,#a9b8ae);--deep:#0e5c44;--deep2:#083d2d;--line:light-dark(#e2d6ba,#21392f);--card:light-dark(#fffcf4,#12241c);--acc:#c99a2e;--accInk:light-dark(#0e5c44,#6fd3a9);--fs:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs);scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.8 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--accInk)}
+.top{position:sticky;top:0;z-index:5;background:var(--deep2);color:#f8f2e4;font-family:Montserrat,sans-serif}
+.top div{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
+.top a{color:#f8f2e4;text-decoration:none;font-weight:600;font-size:.875rem;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.top img{width:32px;height:32px;border-radius:7px;background:#fff}
+.top .sp{margin-left:auto}
+.top button{font:600 .875rem Montserrat,sans-serif;color:#f8f2e4;background:none;border:1px solid #ffffff40;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:28px 18px 80px}
+.hd{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start;font-family:Montserrat,sans-serif}
+.hd img{width:150px;border-radius:4px 8px 8px 4px;box-shadow:0 10px 24px -10px #0007}
+.hd h1{font-size:clamp(1.5rem,4.5vw,2rem);line-height:1.15;margin:0 0 6px;font-family:Literata,serif}
+.hd .ar{font-size:1.4rem;color:var(--accInk);text-align:start}
+.hd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:.875rem;margin:10px 0 0}
+.hd dt{color:var(--mut)}.hd dd{margin:0}
+@media(max-width:520px){.hd{grid-template-columns:1fr}.hd img{width:130px}}
+.notice{font:.8125rem/1.5 Montserrat,sans-serif;color:var(--mut);border-left:3px solid var(--acc);padding:6px 12px;margin:22px 0}
+details.toc{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:4px 16px;margin:18px 0 30px;font-family:Montserrat,sans-serif}
+details.toc summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details.toc ol{list-style:none;margin:0 0 12px;padding:0}
+details.toc li a{display:block;padding:7px 0;text-decoration:none;color:var(--ink);font-size:.9375rem;line-height:1.4;border-top:1px solid var(--line)}
+details.toc li.h3 a{padding-left:16px;font-size:.875rem;color:var(--mut)}
+article h2{font-size:1.6rem;line-height:1.2;margin:2.4em 0 .6em;color:var(--accInk)}
+article h3{font-size:1.25rem;line-height:1.3;margin:1.8em 0 .5em}
+article h4{font-size:1.0625rem;margin:1.5em 0 .4em}
+article h5{font-size:1rem;margin:1.3em 0 .3em;color:var(--mut)}
+article p{margin:0 0 1em}
+article p.c{text-align:center}
+.ar,.ari,.sym{font-family:'KFGQPC Hafs',serif}
+article p.ar{direction:rtl;text-align:center;font-size:1.5rem;line-height:2.1;margin:1em 0 .4em;color:var(--accInk)}
+article p.tr{font-style:italic;text-align:center;margin:0 1em .3em}
+article p.ref{text-align:center;font:600 .8125rem Montserrat,sans-serif;color:var(--mut)}
+.ari{font-size:1.25em;line-height:1}
+.sym{font-size:1.05em;color:var(--accInk);margin-inline:.15em;white-space:nowrap}
+sup.nr{font:700 .7em Montserrat,sans-serif;line-height:0}
+sup.nr a{text-decoration:none;padding:0 2px}
+ol.notes{list-style:none;margin:1em 0 2em;padding:12px 0 0;border-top:1px solid var(--line);font-size:.875rem;line-height:1.6;color:var(--mut)}
+ol.notes li{margin:0 0 .5em}
+ol.notes .bk{font:700 .75rem Montserrat,sans-serif;text-decoration:none;margin-right:6px}
+ol.notes li:target{background:light-dark(#f2e6c4,#1d3a2e);border-radius:6px}
+figure{margin:1.5em 0;text-align:center}figure img{max-width:100%;height:auto;border-radius:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;margin:1em 0}td{border:1px solid var(--line);padding:6px 10px;vertical-align:top}
+.ov{position:fixed;inset:0;z-index:20;background:#04140ecc;display:none;align-items:center;justify-content:center;font-family:Montserrat,sans-serif}
+.ov.on{display:flex}.sheet{background:var(--bg);border-radius:18px;padding:20px;width:min(420px,92vw)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 16px}.seg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font:inherit;color:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.up{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:1.2rem;box-shadow:0 6px 16px #0004;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media print{body>*{display:none!important}body::after{content:"Edaran percuma. Buku ini tidak boleh dicetak tanpa izin bertulis Maktabah Ahmad Publisher.";display:block;font:16px/1.6 sans-serif;padding:40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div><a href="../../#terjemahan"><img src="../../logo.jpg" alt="">‹ Buku terjemahan</a><span class="sp"></span><button id="pp" type="button">Aa</button></div></header>
+<main>
+<div class="hd"><img src="kulit.jpg" alt="Kulit buku {TITLE}"><div><h1>{TITLE}</h1>{AR}<dl>{META}<dt>Penerbit</dt><dd>Maktabah Ahmad Publisher</dd></dl></div></div>
+<p class="notice">Edaran percuma untuk bacaan. Dilarang mencetak atau menjual tanpa izin bertulis Maktabah Ahmad Publisher.</p>
+<details class="toc"><summary>Isi kandungan</summary><ol>{TOC}</ol></details>
+<article>
+{BODY}
+</article>
+</main>
+<button class="up" id="up" aria-label="Kembali ke atas">↑</button>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Paparan"><div class="sheet"><b>Saiz teks</b><div class="seg" id="fs"></div><b>Warna</b><div class="seg" id="th"></div><button class="seg" style="border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:44px" id="cl">Tutup</button></div></div>
+<script>
+{
+let pref={fs:'16px',th:''};try{pref=Object.assign(pref,JSON.parse(localStorage.getItem('kaa-pref')||'{}'))}catch(e){}
+const ap=()=>{document.documentElement.style.setProperty('--fs',pref.fs);if(pref.th)document.documentElement.dataset.theme=pref.th;try{localStorage.setItem('kaa-pref',JSON.stringify(pref))}catch(e){}};ap();
+const ov=document.getElementById('ov');
+const draw=()=>{document.getElementById('fs').innerHTML=[['16px','Biasa'],['18px','Besar'],['20px','Lebih besar']].map(([v,l])=>`<button data-fs="${v}" aria-pressed="${pref.fs===v}">${l}</button>`).join('');document.getElementById('th').innerHTML=[['light','Cerah'],['dark','Gelap']].map(([v,l])=>`<button data-th="${v}" aria-pressed="${(pref.th||'light')===v}">${l}</button>`).join('')};
+document.getElementById('pp').onclick=()=>{draw();ov.classList.add('on')};
+document.getElementById('cl').onclick=()=>ov.classList.remove('on');
+ov.onclick=e=>{const t=e.target;if(t===ov)return ov.classList.remove('on');if(t.dataset.fs){pref.fs=t.dataset.fs;ap();draw()}if(t.dataset.th){pref.th=t.dataset.th;ap();draw()}};
+document.getElementById('up').onclick=()=>window.scrollTo({top:0});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ov.classList.remove('on')});
+}
+</script>
+</body>
+</html>
