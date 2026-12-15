@@ -59,6 +59,8 @@ BLOCK = {
     "Main-Heading-": "h2",
     "doc_Heading": "h3",
     "Document_Tajuk": "h2",
+    "isi-dalam_Khutbah": "h2",
+    "isi-dalam_subtajuk": "h3",
 }
 PCLASS = {
     "Ayat--Arab-": "ar ayat",
@@ -85,7 +87,12 @@ PCLASS = {
     "Document_Terjemahan-Arab": "tr",
     "Document_QS": "ref",
     "Document_Nota-Kaki": "fn",
+    "isi-dalam_Paragraph-Style-1": "",
+    "isi-dalam_ayat---hadis-arab": "ar hadis",
+    "isi-dalam_ayat---hadis-malay": "tr",
+    "isi-dalam_surah": "ref",
 }
+SERUAN = {"isi-dalam_seruan"}  # baris seruan khutbah ("Wahai para perokok!"): tebal condong
 
 # Fon "AGA Arabesque" (PUA, huruf Latin + F000) -> teks Arab biasa
 ARABESQUE = {
@@ -161,6 +168,8 @@ class Conv:
                 k = "sup"
             elif "arabic symbols" in b:
                 k = "sym"
+            elif "separator" in b:
+                k = "orn"  # fon hiasan pemisah (cth. "s" = bunga), dibuang
             elif "arabesque" in b:
                 k = "arabesque"
             elif "uthmanic" in b or "arab" in b:
@@ -203,7 +212,9 @@ class Conv:
                 kinds = [self.span_kind.get(x) for x in cls.split()]
                 k = next((x for x in kinds if x), None)
                 inner = self.inline(c, strip=False)
-                if k == "sym":
+                if k == "orn":
+                    pass
+                elif k == "sym":
                     parts.append(inner)
                 elif k == "arabesque":
                     t = "".join(c.itertext())
@@ -256,7 +267,7 @@ class Conv:
                     continue
                 if self.melayu and re.search(r"[\u0600-\u06FF]", body) and not re.search(r"[A-Za-z]", re.sub(r"<[^>]+>", "", body)):
                     continue
-                if not body or re.fullmatch(r"[-–—\s]*", re.sub(r"<[^>]+>", "", body)):
+                if not body or re.fullmatch(r"[-–—\s():.]*", re.sub(r"<[^>]+>", "", body)):
                     continue
                 if first in BLOCK and re.sub(r"<[^>]+>", "", body).strip().lower() == "isi kandungan":
                     continue  # isi kandungan cetak; laman web ada senarai sendiri
@@ -280,6 +291,8 @@ class Conv:
                     txt = re.sub(r"<[^>]+>", "", body)
                     if not k and re.search(r"[\u0600-\u06FF]", txt) and not re.search(r"[A-Za-z]", txt):
                         k = "ar"
+                    if first in SERUAN:
+                        body = f"<b><i>{body}</i></b>"
                     klass = (k + center).strip()
                     out.append(f'<p{f" class=\"{klass}\"" if klass else ""}>{body}</p>')
             elif tag == "section" and "_idFootnotes" in cls:
@@ -369,6 +382,12 @@ def main(epub, slug, melayu=False, nota_dalam=False):
         conv.walk(body, out)
     while out and out[0].startswith("<figure"):  # kulit hitam-putih di awal teks (kulit sudah ada di kepala halaman)
         out.pop(0)
+    # halaman judul (tajuk, "Oleh:", nama) sebelum halaman hak cipta: sudah ada di kepala halaman
+    plain0 = lambda b: html.unescape(re.sub(r"<[^>]+>", "", b)).strip()
+    k = next((i for i, b in enumerate(out[:12]) if re.match(r"(©|cetakan|hak cipta)", plain0(b), re.I)), 0)
+    if k and not any(x.startswith("<h") for x in out[:k]):
+        out = out[k:]
+    out = [b for b in out if not re.fullmatch(r"ISBN\s*:?", plain0(b))]  # ISBN kosong
     out = buang_taqdim(out)
     if nota_dalam:
         out = sisip_nota(out, conv.notes)
