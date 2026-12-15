@@ -272,6 +272,28 @@
   "tg": "https://t.me/kuliahabuahmad/17"
  },
  {
+  "id": 107,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_10_ua",
+   "hadis_11_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 95-97",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-10-30",
+  "s": "umdah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-107/2024-10-30-misk-al-khitam-syarh-umdat-al-ahkam-hal-95-97.mp3",
+  "tg": "https://t.me/kuliahabuahmad/107"
+ },
+ {
   "id": 16,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -286,6 +308,50 @@
   "minit": 45,
   "audio": "https://archive.org/download/kuliahabuahmad-16/2024-10-25-surah-al-baqarah-ayat-26.mp3",
   "tg": "https://t.me/kuliahabuahmad/16"
+ },
+ {
+  "id": 103,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_8_ua",
+   "hadis_9_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 93-94",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-10-23",
+  "s": "umdah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-103/2024-10-23-misk-al-khitam-syarh-umdat-al-ahkam-hal-93-94.mp3",
+  "tg": "https://t.me/kuliahabuahmad/103"
+ },
+ {
+  "id": 99,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_8_ua",
+   "hadis_9_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 88-92",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-10-16",
+  "s": "umdah",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-99/2024-10-16-misk-al-khitam-syarh-umdat-al-ahkam-hal-88-92.mp3",
+  "tg": "https://t.me/kuliahabuahmad/99"
  },
  {
   "id": 13,
