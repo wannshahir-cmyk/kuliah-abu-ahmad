@@ -102,7 +102,25 @@ button{font:inherit;cursor:pointer;color:inherit}
 .swipe button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:1.1rem}
 .empty{padding:24px 0;color:var(--mut)}
 
-#hubung{background:var(--soft)}
+#terjemahan{background:var(--soft)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42%,150px),1fr));gap:22px 16px;margin-top:24px}
+.bk{background:none;border:0;padding:0;text-align:left;display:grid;gap:8px;align-content:start}
+.cv{aspect-ratio:2/3;border-radius:6px 10px 10px 6px;overflow:hidden;box-shadow:0 1px 2px #0002,0 8px 18px -8px #0005;background:var(--deep);transition:transform .15s}
+.bk:hover .cv{transform:translateY(-3px)}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{height:100%;margin:0;padding:14% 12%;display:flex;flex-direction:column;justify-content:space-between;color:#f8f2e4;background:linear-gradient(90deg,#0000 0 5%,#ffffff14 5% 6%,#0000 6%),var(--deep);border:0;outline:1px solid #c99a2e99;outline-offset:-8px}
+.ph b{font-size:1rem;line-height:1.25;font-weight:700}
+.ph small{font-size:.625rem;letter-spacing:.02em;color:#e3c77f}
+.bk .tt{font-weight:600;font-size:.9375rem;line-height:1.3}
+.bk .st{font-size:.75rem;color:var(--mut)}
+.soon{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px}
+.soon li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9375rem}
+.soon em{font-style:normal;font-size:.75rem;font-weight:600;color:var(--mut);white-space:nowrap}
+.soon em.h{color:#1b1404;background:var(--acc);border-radius:999px;padding:1px 8px;align-self:center}
+.bkp{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
+.bkp .cv{width:120px}
+@media(max-width:420px){.bkp{grid-template-columns:1fr}.bkp .cv{width:140px}}
+#hubung{background:var(--bg)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:22px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .box h3{font-size:1.125rem;margin-bottom:6px}
@@ -155,7 +173,7 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
 <header class="top">
   <div class="r1">
     <a class="brand" href="#utama"><img src="logo.jpg" alt="Logo Kuliah Abu Ahmad" width="38" height="38"><span>Kuliah Abu Ahmad</span></a>
-    <nav><a href="#kuliah">Kuliah</a><button data-open="paparan">Paparan</button><button data-open="jemput">Kongsi</button></nav>
+    <nav><a href="#kuliah">Kuliah</a><a href="#terjemahan">Buku</a><button data-open="paparan">Paparan</button><button data-open="jemput">Kongsi</button></nav>
   </div>
   <div class="r2">
     <div class="nx" id="nxTop"></div>
@@ -202,6 +220,17 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
   </div>
 </section>
 
+<section class="band" id="terjemahan">
+  <div class="wrap">
+    <h2>Buku terjemahan</h2>
+    <p class="muted" style="margin:8px 0 0">Karya terjemahan Abu Ahmad terbitan Maktabah Ahmad Publisher. Boleh dibaca secara percuma.</p>
+    <div class="books" id="books"></div>
+    <h3 style="margin-top:44px;font-size:1.25rem">Akan datang</h3>
+    <ul class="soon" id="soon"></ul>
+    <p class="note" style="margin-top:20px">Edaran percuma. Dilarang mencetak atau menjual tanpa izin bertulis Maktabah Ahmad Publisher.</p>
+  </div>
+</section>
+
 <section class="band" id="hubung">
   <div class="wrap">
     <h2>Kekal berhubung</h2>
@@ -216,7 +245,7 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
 <section class="band bio" id="ustaz">
   <div class="wrap">
     <h2>Tentang Ustaz</h2>
-    <p style="margin-top:14px"><b>Abu Ahmad Wan Shahir bin Wan Perwira</b> lahir di Kuala Lumpur pada tahun 1992. Beliau menuntut ilmu di Pondok Pesantren Bin Baz, Yogyakarta, kemudian di Dar al-Hadith, Dammaj dan Masjid al-Fath, Sanaa, Yaman (2009–2013), dan berguru dengan 17 orang guru. Beliau telah menterjemah 12 buah karya Arab ke Bahasa Melayu dan kini mengajar kitab di masjid dan surau sekitar Perlis.</p>
+    <p style="margin-top:14px"><b>Abu Ahmad Wan Shahir bin Wan Perwira</b> lahir di Kuala Lumpur pada tahun 1992. Beliau menuntut ilmu di Pondok Pesantren Bin Baz, Yogyakarta, kemudian di Dar al-Hadith, Dammaj dan Masjid al-Fath, Sanaa, Yaman (2009–2013), dan berguru dengan 17 orang guru. Beliau telah menterjemah 14 buah karya Arab ke Bahasa Melayu dan kini mengajar kitab di masjid dan surau sekitar Perlis.</p>
     <details>
       <summary>Pendidikan</summary>
       <ul>
@@ -233,7 +262,7 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
     </details>
     <details>
       <summary>Terjemahan</summary>
-      <p class="muted">12 karya telah diterbitkan. Sedang diterjemah: <b>Al-Wasail al-Khafiyyah</b> (Yahya al-Hajuri, dengan nota Adnan al-Masqari) dan <b>Fadhail al-Hijab</b> ('Abd Allah al-Iryani).</p>
+      <p class="muted">14 karya telah diterbitkan dan beberapa lagi sedang diusahakan. <a href="#terjemahan">Lihat senarai buku terjemahan</a>.</p>
     </details>
     <blockquote>
       <div class="ar">إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ</div>
@@ -322,6 +351,21 @@ const jemput=(text)=>{open('Jemput rakan',`<label for="im" class="note">Mesej (b
 const syncLinks=()=>{const v=encodeURIComponent((document.getElementById('im')||{}).value||'');const wa=document.getElementById('wa'),tg=document.getElementById('tg');if(wa)wa.href='https://wa.me/?text='+v;if(tg)tg.href='https://t.me/share/url?url=&text='+v};
 const paparan=()=>open('Paparan',`<div class="note">Saiz teks</div><div class="seg">${[['16px','Biasa'],['18px','Besar'],['20px','Lebih besar']].map(([v,l])=>`<button data-fs="${v}" aria-pressed="${pref.fs===v}">${l}</button>`).join('')}</div><div class="note">Warna</div><div class="seg">${[['light','Cerah'],['dark','Gelap']].map(([v,l])=>`<button data-th="${v}" aria-pressed="${(pref.th||'light')===v}">${l}</button>`).join('')}</div>`);
 
+/* Buku */
+let B=[];
+const bOf=k=>B.find(b=>b.k===k);
+const cover=b=>`<div class="cv">${safeUrl(b.kulit)||/^buku\//.test(b.kulit||'')?`<img src="${esc(b.kulit)}" alt="Kulit buku ${esc(b.t)}" loading="lazy">`:`<div class="ph"><b>${esc(b.t)}</b><small>Maktabah Ahmad Publisher</small></div>`}</div>`;
+const pdfUrl=b=>safeUrl(b.pdf)||(/^buku\//.test(b.pdf||'')?b.pdf:'');
+const drawBooks=()=>{
+ document.getElementById('books').innerHTML=B.filter(b=>b.st==='terbit').map(b=>`<button class="bk" data-bk="${esc(b.k)}">${cover(b)}<span class="tt">${esc(b.t)}</span><span class="st">${pdfUrl(b)?'Baca percuma':'PDF akan datang'}</span></button>`).join('');
+ document.getElementById('soon').innerHTML=B.filter(b=>b.st!=='terbit').map(b=>`<li><span>${esc(b.t)}</span><em class="${b.st==='hampir'?'h':''}">${b.st==='hampir'?'Hampir siap':'Dalam proses'}</em></li>`).join('')};
+const buku=b=>{if(!b)return;const u=pdfUrl(b);
+ open('Buku terjemahan',`<div class="bkp">${cover(b)}<div><div style="font-weight:700;font-size:1.25rem;line-height:1.25">${esc(b.t)}</div>
+ <dl class="meta" style="margin-top:12px">${b.asal?`<dt>Tajuk asal</dt><dd class="ar" style="text-align:start;font-size:1.25rem">${esc(b.asal)}</dd>`:''}${b.pengarang?`<dt>Pengarang</dt><dd>${esc(b.pengarang)}</dd>`:''}${b.tahun?`<dt>Terbit</dt><dd>${esc(b.tahun)}</dd>`:''}${b.hlm?`<dt>Halaman</dt><dd>${esc(b.hlm)}</dd>`:''}<dt>Penerbit</dt><dd>Maktabah Ahmad Publisher</dd></dl></div></div>
+ ${b.sinopsis?`<p style="margin:18px 0 0">${esc(b.sinopsis)}</p>`:''}
+ <div class="acts2">${u?`<a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Baca PDF</a>`:`<span class="btn" aria-disabled="true" style="opacity:.6">PDF akan datang</span>`}</div>
+ <p class="note" style="margin-top:14px">Edaran percuma. Dilarang mencetak atau menjual tanpa izin bertulis Maktabah Ahmad Publisher.</p>`)};
+
 /* Data kuliah */
 let S=[],L=[];
 const sOf=k=>S.find(x=>x.k===k)||S.find(x=>x.k==='lain')||{k:'lain',n:'Kuliah lain',by:''};
@@ -350,7 +394,8 @@ const all=k=>{const tabs=S.filter(s=>L.some(x=>x.s===s.k)).map(s=>`<button role=
 const byId=id=>L.find(x=>x.id===+id);
 const fromHash=()=>{const m=/^#k(\d+)$/.exec(location.hash);if(m)lec(byId(m[1]))};
 
-Promise.all(['data/siri.json','data/kuliah.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]))).then(([s,l])=>{
+Promise.all(['data/siri.json','data/kuliah.json','data/buku.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]))).then(([s,l,bk])=>{
+ B=Array.isArray(bk)?bk:[];drawBooks();
  S=Array.isArray(s)?s:[];L=(Array.isArray(l)?l:[]).filter(x=>x&&x.id&&x.d);
  L.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.id-a.id);
  draw(document.getElementById('q').value);fromHash()});
@@ -365,6 +410,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.close!==undefined)return close();
  if(t.dataset.l!==undefined)return lec(byId(t.dataset.l));
  if(t.dataset.all)return all(t.dataset.all);
+ if(t.dataset.bk)return buku(bOf(t.dataset.bk));
  if(t.dataset.tab)return all(t.dataset.tab);
  if(t.dataset.share){const x=byId(t.dataset.share);return jemput(`Kuliah Abu Ahmad: ${noOf(x)}, ${ttOf(x)} (${md(pd(x.d))}). Dengar di sini: ${SITE}/#k${x.id}`)}
  if(t.dataset.open==='jemput')return jemput();
