@@ -208,6 +208,28 @@
   "tg": "https://t.me/kuliahabuahmad/23"
  },
  {
+  "id": 124,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_15_ua",
+   "hadis_16_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 118-123",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-12-18",
+  "s": "umdah",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-124/2024-12-18-misk-al-khitam-syarh-umdat-al-ahkam-hal-118-123.mp3",
+  "tg": "https://t.me/kuliahabuahmad/124"
+ },
+ {
   "id": 22,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -222,6 +244,48 @@
   "minit": 45,
   "audio": "https://archive.org/download/kuliahabuahmad-22/2024-12-13-surah-al-baqarah-ayat-34-35.mp3",
   "tg": "https://t.me/kuliahabuahmad/22"
+ },
+ {
+  "id": 122,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_15_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 115-118",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-12-11",
+  "s": "umdah",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-122/2024-12-11-misk-al-khitam-syarh-umdat-al-ahkam-hal-115-118.mp3",
+  "tg": "https://t.me/kuliahabuahmad/122"
+ },
+ {
+  "id": 120,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_15_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 112-115",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-12-04",
+  "s": "umdah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-120/2024-12-04-misk-al-khitam-syarh-umdat-al-ahkam-hal-112-115.mp3",
+  "tg": "https://t.me/kuliahabuahmad/120"
  },
  {
   "id": 20,
