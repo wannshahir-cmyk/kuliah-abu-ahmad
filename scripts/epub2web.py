@@ -61,6 +61,8 @@ BLOCK = {
     "Document_Tajuk": "h2",
     "isi-dalam_Khutbah": "h2",
     "isi-dalam_subtajuk": "h3",
+    "Document_Headline": "h2",
+    "Document_Sub-Heading": "h3",
 }
 PCLASS = {
     "Ayat--Arab-": "ar ayat",
@@ -91,6 +93,10 @@ PCLASS = {
     "isi-dalam_ayat---hadis-arab": "ar hadis",
     "isi-dalam_ayat---hadis-malay": "tr",
     "isi-dalam_surah": "ref",
+    "Document_Body-Text": "",
+    "Document_Arabic-Text": "ar hadis",
+    "Document_Terjemahan-arab": "tr",
+    "Document_Footnote-Text": "fn",
 }
 SERUAN = {"isi-dalam_seruan"}  # baris seruan khutbah ("Wahai para perokok!"): tebal condong
 
@@ -344,6 +350,8 @@ def sisip_nota(blocks, notes):
             m = re.match(r'\s*<a class="bk" href="#([^"]+)">([^<]*)</a>\s*', paras[0])
             back, num = (m.group(1), m.group(2).strip()) if m else ("", "")
             paras = [paras[0][m.end():] if m else paras[0]] + paras[1:]
+            # baris dalam nota yang menyebut Abu Fairuz (cth. "-Faedah daripada Syeikh kami Abu Fairuz") dibuang
+            paras = paras[:1] + [x for x in paras[1:] if not BUANG.search(html.unescape(re.sub(r"<[^>]+>", "", x)))]
             plain = html.unescape(re.sub(r"<[^>]+>", "", " ".join(paras)))
             lbl = re.match(r"\s*((?:<[bi]>)?)\s*catatan penterjemah\s*:\s*", paras[0], re.I)
             if lbl:
