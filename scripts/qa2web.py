@@ -1,6 +1,8 @@
 """Tukar EPUB soal jawab dwibahasa (Melayu kiri, Arab kanan) kepada halaman bacaan web.
 
-    python scripts/qa2web.py BUKU.epub SLUG
+    python scripts/qa2web.py BUKU.epub SLUG [--arab]
+
+Lalai: terjemahan Melayu sahaja (pilihan Wan). --arab: papar teks Arab bersebelahan.
 
 Untuk buku bergaya "document-SOROF_*" (cth. Akidah Muslim): setiap soalan Melayu bermula
 "[n]", dan teks Arab dipadankan dengan soalan yang sama. Soalan Arab dalam buku ialah
@@ -207,7 +209,7 @@ def is_q_image(p, kind, known):
     return re.sub(r"\s|ا", "", txt) == ""
 
 
-def main(epub, slug):
+def main(epub, slug, arab=False):
     z = zipfile.ZipFile(epub)
     names = z.namelist()
     opf_name = next(n for n in names if n.endswith(".opf"))
@@ -322,7 +324,10 @@ def main(epub, slug):
                 arb = "\n".join(filter(None, (bk.ar_para(p) for p in ar_secs[ar_i]["items"])))
                 ar_i += 1
                 out.append(f'<h2 id="{hid}">{esc(title.title())}</h2>')
-                out.append(f'<section class="qa"><div class="ms">{ms_block(sec["items"])}</div><div class="arb" lang="ar" dir="rtl">{arb}</div></section>')
+                if arab:
+                    out.append(f'<section class="qa"><div class="ms">{ms_block(sec["items"])}</div><div class="arb" lang="ar" dir="rtl">{arb}</div></section>')
+                else:
+                    out.append(f'<div class="solo">{ms_block(sec["items"])}</div>')
             else:
                 out.append(f'<h2 id="{hid}">{esc(title.title())}</h2>')
                 out.append(f'<div class="solo">{ms_block(sec["items"])}</div>')
@@ -332,7 +337,8 @@ def main(epub, slug):
         ar = ar_secs[ar_i] if ar_i < len(ar_secs) else {"h": "", "items": []}
         ar_i += 1
         toc.append(("h2", hid, title.title()))
-        out.append(f'<h2 id="{hid}">{esc(title.title())} <span class="ah" lang="ar" dir="rtl">{esc(ar["h"])}</span></h2>')
+        ah = f' <span class="ah" lang="ar" dir="rtl">{esc(ar["h"])}</span>' if arab else ""
+        out.append(f'<h2 id="{hid}">{esc(title.title())}{ah}</h2>')
         # soalan Melayu
         mq, cur = [], None
         for kind, el in sec["items"]:
@@ -369,10 +375,10 @@ def main(epub, slug):
             toc.append(("h3", qid, f"{q['n']}. {short}"))
             arq = f"[{str(i).translate(AR_DIGITS)}] إِذَا قِيلَ لَكَ: {esc(t[1])}"
             arb = "\n".join(filter(None, (bk.ar_para(p) for p in a)))
+            arcol = f'<div class="arb" lang="ar" dir="rtl"><h3 class="aq">{arq}</h3>\n{arb}</div>' if arab else ""
             out.append(
-                f'<section class="qa" id="{qid}"><div class="ms"><h3><span class="no">{q["n"]}</span>{q["q"]}</h3>\n'
-                f'{ms_block(q["items"])}</div>'
-                f'<div class="arb" lang="ar" dir="rtl"><h3 class="aq">{arq}</h3>\n{arb}</div></section>'
+                f'<section class="qa{"" if arab else " one"}" id="{qid}"><div class="ms"><h3><span class="no">{q["n"]}</span>{q["q"]}</h3>\n'
+                f'{ms_block(q["items"])}</div>{arcol}</section>'
             )
 
     dest = ROOT / "site" / "buku" / slug
@@ -395,6 +401,8 @@ def main(epub, slug):
                    (("pengarang", "Pengarang"), ("penterjemah", "Terjemahan"), ("tahun", "Terbit"), ("isbn", "ISBN")) if b.get(k))
     toc_html = "".join(f'<li class="{h}"><a href="#{i}">{esc(t)}</a></li>' for h, i, t in toc)
     page = (ROOT / "scripts" / "qa_template.html").read_text("utf-8")
+    if not arab:
+        page = re.sub(r'<button id="ab".*?</button>', "", page).replace('<main class="wide">', "<main>")
     for k, v in {
         "{TITLE}": esc(b["t"]),
         "{DESC}": esc(b.get("sinopsis") or f"Baca {b['t']} secara percuma."),
@@ -407,4 +415,4 @@ def main(epub, slug):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], "--arab" in sys.argv[3:])

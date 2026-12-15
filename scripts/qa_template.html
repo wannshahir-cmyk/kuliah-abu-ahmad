@@ -87,6 +87,7 @@ article h2 .ah{display:block;font:1.5rem/1.6 Amiri,'KFGQPC Hafs',serif;margin-to
 .arb .lb{font-weight:400}
 p.ar{direction:rtl;text-align:center;font:1.4rem/2 Amiri,'KFGQPC Hafs',serif;color:var(--accInk)}
 .solo p{text-indent:0}
+.qa.one{grid-template-columns:1fr}
 .top .ab[aria-pressed=false]{opacity:.7}
 @media(max-width:899px){.qa{grid-template-columns:1fr}.arb{border-right:0;border-top:1px dashed var(--line);padding:14px 0 0;margin-top:6px}}
 body.noar .arb{display:none}body.noar .qa{grid-template-columns:1fr;max-width:720px;margin:0 auto}
@@ -119,9 +120,9 @@ const draw=()=>{document.getElementById('fs').innerHTML=[['16px','Biasa'],['18px
 document.getElementById('pp').onclick=()=>{draw();ov.classList.add('on')};
 document.getElementById('cl').onclick=()=>ov.classList.remove('on');
 ov.onclick=e=>{const t=e.target;if(t===ov)return ov.classList.remove('on');if(t.dataset.fs){pref.fs=t.dataset.fs;ap();draw()}if(t.dataset.th){pref.th=t.dataset.th;ap();draw()}};
-const ab=document.getElementById('ab');let ar=pref.ar!==undefined?pref.ar:matchMedia('(min-width:900px)').matches;
+const ab=document.getElementById('ab');if(ab){let ar=pref.ar!==undefined?pref.ar:matchMedia('(min-width:900px)').matches;
 const sa=()=>{document.body.classList.toggle('noar',!ar);ab.setAttribute('aria-pressed',ar)};sa();
-ab.onclick=()=>{ar=!ar;pref.ar=ar;ap();sa()};
+ab.onclick=()=>{ar=!ar;pref.ar=ar;ap();sa()}}
 document.getElementById('up').onclick=()=>window.scrollTo({top:0});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ov.classList.remove('on')});
 }
