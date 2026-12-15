@@ -1,5 +1,21 @@
 [
  {
+  "id": 41,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 58-60",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-04-18",
+  "s": "baqarah",
+  "minit": 42,
+  "audio": "https://archive.org/download/kuliahabuahmad-41/2025-04-18-surah-al-baqarah-ayat-58-60.mp3",
+  "tg": "https://t.me/kuliahabuahmad/41"
+ },
+ {
   "id": 39,
   "bidang": "Tadabbur al-Quran",
   "tags": [
