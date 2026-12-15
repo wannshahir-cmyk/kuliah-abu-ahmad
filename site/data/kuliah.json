@@ -1,5 +1,37 @@
 [
  {
+  "id": 45,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 62-63",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-05-02",
+  "s": "baqarah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-45/2025-05-02-surah-al-baqarah-ayat-62-63.mp3",
+  "tg": "https://t.me/kuliahabuahmad/45"
+ },
+ {
+  "id": 43,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 61",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-04-25",
+  "s": "baqarah",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-43/2025-04-25-surah-al-baqarah-ayat-61.mp3",
+  "tg": "https://t.me/kuliahabuahmad/43"
+ },
+ {
   "id": 41,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -366,5 +398,26 @@
   "minit": 48,
   "audio": "https://archive.org/download/kuliahabuahmad-6/2024-07-12-surah-al-baqarah-ayat-15.mp3",
   "tg": "https://t.me/kuliahabuahmad/6"
+ },
+ {
+  "id": 47,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_1_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 9-10",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-04-24",
+  "s": "umdah",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-47/2024-04-24-misk-al-khitam-syarh-umdat-al-ahkam-hal-9-10.mp3",
+  "tg": "https://t.me/kuliahabuahmad/47"
  }
 ]
