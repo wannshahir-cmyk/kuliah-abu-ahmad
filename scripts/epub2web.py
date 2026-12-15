@@ -13,6 +13,7 @@ import json
 import re
 import sys
 import zipfile
+from urllib.parse import unquote
 from pathlib import Path
 
 from lxml import etree
@@ -34,6 +35,9 @@ SYM = {
     "": "عَلَيهِ الصَّلَاةُ وَالسَّلَامُ",
     "": "عَلَيهَا السَّلَامُ",
     "": "رَحِمَهُ اللَّهُ",
+    "": "تَعَالَى",  # tekaan (selepas "Allah"), belum disahkan
+    "": "تَعَالَى",  # tekaan (selepas "Allah"), belum disahkan
+    "": "عَلَيهِ السَّلَامُ",  # selepas nama nabi (Ibrahim, Daud, 'Isa)
 }
 
 BLOCK = {
@@ -41,6 +45,8 @@ BLOCK = {
     "sub-tajuk": "h3",
     "sub-sub-tajuk": "h4",
     "sub-sub-sub-tajuk": "h5",
+    "heading-toc": "h2",
+    "heading": "h3",
 }
 PCLASS = {
     "Ayat--Arab-": "ar ayat",
@@ -50,7 +56,51 @@ PCLASS = {
     "nota-kaki": "fn",
     "drop-cap": "",
     "Body": "",
+    "body": "",
+    "dropcap": "",
+    "isi-dalam_body": "",
+    "ayat-arab": "ar ayat",
+    "hadith-arab": "ar hadis",
+    "ayat---hadith-translation": "tr",
+    "sumber-ayat-hadith": "ref",
 }
+
+# Taqdim/kata pengantar Syeikh Abu Fairuz: ada dalam PDF & buku cetak, TIDAK dipaparkan di laman web.
+_H = "[\u064B-\u0652]*"  # baris/harakat
+BUANG = re.compile(r"fairuz|fairouz|" + _H.join("فيروز") + "|" + _H.join("تقديم"), re.I)
+
+
+def buang_taqdim(blocks):
+    """Buang bahagian taqdim (gambar, tajuk Arab, tajuk, isi) dan perenggan lain yang menyebut Abu Fairuz."""
+    def plain(b):
+        return html.unescape(re.sub(r"<[^>]+>", "", b))
+
+    def is_h2(b):
+        return b.startswith("<h2")
+
+    def pre_heading(i):
+        """Blok sebelum h2 yang tergolong bersamanya (tajuk Arab, gambar + kapsyen)."""
+        j = i
+        while j > 0 and (blocks[j - 1].startswith("<p class=\"ar") or blocks[j - 1].startswith("<figure")
+                         or (blocks[j - 1].startswith('<p class="c">') and "Gambar" in blocks[j - 1])):
+            j -= 1
+        return j
+
+    drop = set()
+    for i, b in enumerate(blocks):
+        if is_h2(b) and BUANG.search(plain(b)):
+            start = pre_heading(i)
+            end = next((k for k in range(i + 1, len(blocks)) if is_h2(blocks[k])), len(blocks))
+            end = pre_heading(end) if end < len(blocks) else end
+            drop.update(range(start, end))
+    out = []
+    for i, b in enumerate(blocks):
+        if i in drop:
+            continue
+        if BUANG.search(plain(b)) or re.search(r'src="[^"]*(تقديم|taqdim|takdim)', b, re.I):
+            continue
+        out.append(b)
+    return out
 SPAN = {  # CharOverride -> tag
     "bold": "b",
     "italic": "i",
@@ -106,7 +156,7 @@ class Conv:
                 out.append(esc(ch))
         return re.sub(r" {2,}", " ", "".join(out))
 
-    def inline(self, el):
+    def inline(self, el, strip=True):
         """Kandungan dalam satu perenggan."""
         parts = [self.text(el.text)]
         for c in el:
@@ -115,7 +165,7 @@ class Conv:
             if tag == "span":
                 kinds = [self.span_kind.get(x) for x in cls.split()]
                 k = next((x for x in kinds if x), None)
-                inner = self.inline(c)
+                inner = self.inline(c, strip=False)
                 if k == "sym":
                     parts.append(inner)
                 elif k == "ar":
@@ -140,9 +190,9 @@ class Conv:
                 parts.append(self.inline(c))
             parts.append(self.text(c.tail))
         s = "".join(parts)
-        s = s.replace("()", "")  # sisa kurungan nota kaki InDesign
+        s = s.replace("()", "").replace("[]", "")  # sisa kurungan nota kaki InDesign
         s = re.sub(r"\((<sup class=\"nr\">.*?</sup>)\)", r"\1", s)
-        return s.strip()
+        return s.strip() if strip else s
 
     def walk(self, el, out):
         for c in el:
@@ -173,6 +223,9 @@ class Conv:
                     out.append(f'<{h} id="{hid}">{body}</{h}>')
                 else:
                     k = PCLASS.get(first, "")
+                    txt = re.sub(r"<[^>]+>", "", body)
+                    if not k and re.search(r"[\u0600-\u06FF]", txt) and not re.search(r"[A-Za-z]", txt):
+                        k = "ar"
                     klass = (k + center).strip()
                     out.append(f'<p{f" class=\"{klass}\"" if klass else ""}>{body}</p>')
             elif tag == "section" and "_idFootnotes" in cls:
@@ -183,6 +236,10 @@ class Conv:
                 if items:
                     out.append('<ol class="notes">' + "".join(items) + "</ol>")
             elif tag == "img":
+                if "cover" in c.get("src", "").lower():
+                    continue
+                if re.search(r"تقديم|taqdim|takdim", c.get("src", ""), re.I):
+                    continue
                 self.images.append(c.get("src"))
                 name = Path(c.get("src")).stem
                 out.append(f'<figure><img src="{esc("g-" + str(len(self.images)) + ".jpg")}" alt="" loading="lazy"></figure>')
@@ -206,7 +263,7 @@ def main(epub, slug):
     base = str(Path(opf_name).parent)
     ons = {"o": "http://www.idpf.org/2007/opf"}
     manifest = {i.get("id"): i.get("href") for i in opf.findall(".//o:manifest/o:item", ons)}
-    spine = [manifest[i.get("idref")] for i in opf.findall(".//o:spine/o:itemref", ons)]
+    spine = [unquote(manifest[i.get("idref")]) for i in opf.findall(".//o:spine/o:itemref", ons)]
     css = "".join(z.read(n).decode("utf-8", "ignore") for n in names if n.endswith(".css"))
     conv = Conv(css)
     out = []
@@ -216,6 +273,8 @@ def main(epub, slug):
         doc = etree.fromstring(z.read(f"{base}/{href}"))
         body = doc.find(".//x:body", NS)
         conv.walk(body, out)
+    out = buang_taqdim(out)
+    conv.toc = [t for t in conv.toc if any(f'id="{t[1]}"' in b for b in out)]
 
     dest = ROOT / "site" / "buku" / slug
     dest.mkdir(parents=True, exist_ok=True)
@@ -225,7 +284,10 @@ def main(epub, slug):
         im = Image.open(io.BytesIO(z.read(p))).convert("RGB")
         im.thumbnail((1000, 1600))
         im.save(dest / f"g-{i}.jpg", quality=82)
-    cover = next((n for n in names if re.search(r"cover.*\.(jpe?g|png)$", n, re.I)), None)
+    ci = opf.find(".//o:manifest/o:item[@properties='cover-image']", ons)
+    cover = f"{base}/{unquote(ci.get('href'))}" if ci is not None else None
+    if cover not in names:
+        cover = next((n for n in names if re.search(r"cover.*\.(jpe?g|png)$", n, re.I)), None)
     if cover:
         im = Image.open(io.BytesIO(z.read(cover))).convert("RGB")
         im.thumbnail((600, 900))
