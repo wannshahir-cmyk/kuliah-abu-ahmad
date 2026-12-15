@@ -384,6 +384,50 @@
   "tg": "https://t.me/kuliahabuahmad/7"
  },
  {
+  "id": 74,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_6_ua",
+   "hadis_7_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 49-53",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-07-24",
+  "s": "umdah",
+  "minit": 51,
+  "audio": "https://archive.org/download/kuliahabuahmad-74/2024-07-24-misk-al-khitam-syarh-umdat-al-ahkam-hal-49-53.mp3",
+  "tg": "https://t.me/kuliahabuahmad/74"
+ },
+ {
+  "id": 72,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_6_ua",
+   "hadis_7_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 44-49",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-07-17",
+  "s": "umdah",
+  "minit": 51,
+  "audio": "https://archive.org/download/kuliahabuahmad-72/2024-07-17-misk-al-khitam-syarh-umdat-al-ahkam-hal-44-49.mp3",
+  "tg": "https://t.me/kuliahabuahmad/72"
+ },
+ {
   "id": 6,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -398,6 +442,28 @@
   "minit": 48,
   "audio": "https://archive.org/download/kuliahabuahmad-6/2024-07-12-surah-al-baqarah-ayat-15.mp3",
   "tg": "https://t.me/kuliahabuahmad/6"
+ },
+ {
+  "id": 70,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_6_ua",
+   "hadis_7_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 41-44",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-07-10",
+  "s": "umdah",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-70/2024-07-10-misk-al-khitam-syarh-umdat-al-ahkam-hal-41-44.mp3",
+  "tg": "https://t.me/kuliahabuahmad/70"
  },
  {
   "id": 68,
