@@ -2,6 +2,8 @@
 
     python scripts/epub2web.py BUKU.epub SLUG [--melayu]
 
+--nota-dalam: letak setiap nota kaki terus selepas perenggan yang merujuknya (kotak nota),
+bukan dihimpun di hujung bab. Nota panjang dilipat dengan butang "Baca penuh".
 --melayu: buku dwibahasa (teks Melayu dan Arab dalam bingkai berasingan, cth. Nasihatku
 kepada Ahli Sunnah): buang semua perenggan Arab penuh, papar terjemahan Melayu sahaja.
 
@@ -56,6 +58,7 @@ BLOCK = {
     "heading": "h3",
     "Main-Heading-": "h2",
     "doc_Heading": "h3",
+    "Document_Tajuk": "h2",
 }
 PCLASS = {
     "Ayat--Arab-": "ar ayat",
@@ -78,6 +81,15 @@ PCLASS = {
     "doc_Terjemahan-Arab": "tr",
     "doc_Nota-Kaki": "fn",
     "Document_Tulisan-Biasa": "",
+    "Document_Teks-Arab": "ar hadis",
+    "Document_Terjemahan-Arab": "tr",
+    "Document_QS": "ref",
+    "Document_Nota-Kaki": "fn",
+}
+
+# Fon "AGA Arabesque" (PUA, huruf Latin + F000) -> teks Arab biasa
+ARABESQUE = {
+    "\uf072": "صَلَّى اللَّهُ عَلَيهِ وَسَلَّمَ",  # 'r' = ﷺ (selepas Nabi/Rasulullah, buku Tabligh)
 }
 
 # Taqdim/kata pengantar Syeikh Abu Fairuz: ada dalam PDF & buku cetak, TIDAK dipaparkan di laman web.
@@ -138,8 +150,10 @@ AR_ONLY = {"arabic-text", "body-arab", "hadith-arab", "ayat-arab"}
 
 
 class Conv:
-    def __init__(self, css, melayu=False):
+    def __init__(self, css, melayu=False, nota_dalam=False):
         self.melayu = melayu
+        self.nota_dalam = nota_dalam
+        self.notes = {}
         self.span_kind = {}
         for name, body in re.findall(r"span\.(CharOverride-\d+)\s*\{([^}]*)\}", css):
             b = body.lower()
@@ -147,6 +161,8 @@ class Conv:
                 k = "sup"
             elif "arabic symbols" in b:
                 k = "sym"
+            elif "arabesque" in b:
+                k = "arabesque"
             elif "uthmanic" in b or "arab" in b:
                 k = "ar"
             elif "bold" in b.split("font-weight:")[-1][:6] and "italic" in b:
@@ -189,6 +205,9 @@ class Conv:
                 inner = self.inline(c, strip=False)
                 if k == "sym":
                     parts.append(inner)
+                elif k == "arabesque":
+                    t = "".join(c.itertext())
+                    parts.append("".join(f'<span class="sym">{ARABESQUE[ch]}</span>' for ch in t if ch in ARABESQUE))
                 elif k == "ar":
                     parts.append(f'<span class="ari">{inner}</span>')
                 elif k in ("bold", "bolditalic"):
@@ -221,6 +240,13 @@ class Conv:
             cls = c.get("class", "")
             first = cls.split()[0] if cls else ""
             if c.get("{http://www.idpf.org/2007/ops}type") == "toc":
+                continue
+            if tag in ("ol", "ul") and "_idFootnotes" not in cls and not c.xpath(".//*[local-name()='p']"):
+                # senarai InDesign (li terus mengandungi teks)
+                items = "".join(f"<li>{self.inline(li)}</li>" for li in c if etree.QName(li).localname == "li")
+                start = next((li.get("value") for li in c if li.get("value")), None)
+                st = f' start="{esc(start)}"' if start and start != "1" and tag == "ol" else ""
+                out.append(f"<{tag}{st}>{items}</{tag}>")
                 continue
             if tag == "p":
                 if first.lower().startswith("toc_"):
@@ -261,6 +287,11 @@ class Conv:
                 for li in c.iter("{%s}li" % NS["x"]):
                     if self.melayu and not re.search(r"[A-Za-z]", "".join(li.itertext())):
                         continue
+                    if self.nota_dalam:
+                        paras = [self.inline(p) for p in li if etree.QName(p).localname == "p"]
+                        if li.get("id") and any(paras):
+                            self.notes[li.get("id")] = [x for x in paras if x]
+                        continue
                     inner = "".join(self.inline(p) for p in li if etree.QName(p).localname == "p")
                     items.append(f'<li id="{esc(li.get("id",""))}">{inner}</li>')
                 if items:
@@ -285,7 +316,40 @@ class Conv:
                 self.walk(c, out)
 
 
-def main(epub, slug, melayu=False):
+PANJANG = 700  # aksara: nota lebih panjang dilipat, ada butang "Baca penuh"
+
+
+def sisip_nota(blocks, notes):
+    """Letak setiap nota kaki terus selepas blok (perenggan/senarai) yang merujuknya."""
+    out = []
+    for b in blocks:
+        out.append(b)
+        for fid in re.findall(r'<sup class="nr"><a [^>]*href="#([^"]+)"', b):
+            paras = notes.pop(fid, None)
+            if not paras:
+                continue
+            m = re.match(r'\s*<a class="bk" href="#([^"]+)">([^<]*)</a>\s*', paras[0])
+            back, num = (m.group(1), m.group(2).strip()) if m else ("", "")
+            paras = [paras[0][m.end():] if m else paras[0]] + paras[1:]
+            plain = html.unescape(re.sub(r"<[^>]+>", "", " ".join(paras)))
+            lbl = re.match(r"\s*((?:<[bi]>)?)\s*catatan penterjemah\s*:\s*", paras[0], re.I)
+            if lbl:
+                paras[0] = lbl.group(1) + paras[0][lbl.end():]
+                paras[0] = re.sub(r"^<([bi])></\1>\s*", "", paras[0])
+            kind = "pjg" if lbl or len(plain) > 200 else "pdk"
+            lipat = " lipat" if len(plain) > PANJANG else ""
+            body = "".join(f"<p>{x}</p>" for x in paras if x.strip())
+            head = (f'<a class="no" href="#{esc(back)}" aria-label="Kembali ke teks">{esc(num)}</a>'
+                    + ('<span class="lb">Catatan Penterjemah</span>' if lbl else ""))
+            btn = '<button class="bp" type="button" aria-expanded="false">Baca penuh</button>' if lipat else ""
+            out.append(f'<aside class="nota {kind}{lipat}" id="{esc(fid)}"><div class="nh">{head}</div>'
+                       f'<div class="nb">{body}</div>{btn}</aside>')
+    for fid, paras in notes.items():  # nota tanpa rujukan (jarang): kekal di hujung
+        out.append(f'<aside class="nota pdk" id="{esc(fid)}"><div class="nb">{"".join(f"<p>{x}</p>" for x in paras)}</div></aside>')
+    return out
+
+
+def main(epub, slug, melayu=False, nota_dalam=False):
     z = zipfile.ZipFile(epub)
     names = z.namelist()
     opf_name = next(n for n in names if n.endswith(".opf"))
@@ -295,7 +359,7 @@ def main(epub, slug, melayu=False):
     manifest = {i.get("id"): i.get("href") for i in opf.findall(".//o:manifest/o:item", ons)}
     spine = [unquote(manifest[i.get("idref")]) for i in opf.findall(".//o:spine/o:itemref", ons)]
     css = "".join(z.read(n).decode("utf-8", "ignore") for n in names if n.endswith(".css"))
-    conv = Conv(css, melayu)
+    conv = Conv(css, melayu, nota_dalam)
     out = []
     for href in spine:
         if "cover" in href.lower() or "toc" in href.lower():
@@ -303,12 +367,18 @@ def main(epub, slug, melayu=False):
         doc = etree.fromstring(z.read(f"{base}/{href}"))
         body = doc.find(".//x:body", NS)
         conv.walk(body, out)
+    while out and out[0].startswith("<figure"):  # kulit hitam-putih di awal teks (kulit sudah ada di kepala halaman)
+        out.pop(0)
     out = buang_taqdim(out)
+    if nota_dalam:
+        out = sisip_nota(out, conv.notes)
     conv.toc = [t for t in conv.toc if any(f'id="{t[1]}"' in b for b in out)]
 
     dest = ROOT / "site" / "buku" / slug
     dest.mkdir(parents=True, exist_ok=True)
     for i, src in enumerate(conv.images, 1):
+        if not any(f'src="g-{i}.jpg"' in x for x in out):
+            continue
         p = str(Path(f"{base}/{href}").parent / src)
         p = str(Path(p))
         im = Image.open(io.BytesIO(z.read(p))).convert("RGB")
@@ -342,4 +412,4 @@ def main(epub, slug, melayu=False):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], "--melayu" in sys.argv[3:])
+    main(sys.argv[1], sys.argv[2], "--melayu" in sys.argv[3:], "--nota-dalam" in sys.argv[3:])
