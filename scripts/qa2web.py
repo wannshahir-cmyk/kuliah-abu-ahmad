@@ -244,6 +244,9 @@ def main(epub, slug, arab=False):
             first = (el.get("class") or "").split()[0] if el.get("class") else ""
             if first.endswith("_Heading"):
                 stream.append(("H", el))
+            elif "ParaOverride-2" in el.get("class", "") and re.fullmatch(
+                    r"\d+- [^\d].{0,40}", " ".join(visible_text(el, bk.kind).split())):
+                stream.append(("H", el))  # tajuk bab bernombor, cth. "1- Ihram" (Sifat Umrah)
             elif first.endswith("HEADING-ARAB"):
                 stream.append(("HA", el))
             elif first.endswith("_ARAB"):
@@ -318,7 +321,11 @@ def main(epub, slug, arab=False):
         m = re.match(r"BAHAGIAN (\w+)", title)
         if not m:
             hid = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
-            toc.append(("h2", hid, title.title()))
+            if not title.isupper():
+                title = title[:1].upper() + title[1:]
+            title = title.title() if title.isupper() else title
+            sec["h"] = title
+            toc.append(("h2", hid, title))
             # kata pengantar penulis berpasangan dengan bahagian Arab tanpa tajuk
             if si > 0 and ar_i < len(ar_secs) and not ar_secs[ar_i]["h"]:
                 arb = "\n".join(filter(None, (bk.ar_para(p) for p in ar_secs[ar_i]["items"])))
@@ -329,7 +336,7 @@ def main(epub, slug, arab=False):
                 else:
                     out.append(f'<div class="solo">{ms_block(sec["items"])}</div>')
             else:
-                out.append(f'<h2 id="{hid}">{esc(title.title())}</h2>')
+                out.append(f'<h2 id="{hid}">{esc(title)}</h2>')
                 out.append(f'<div class="solo">{ms_block(sec["items"])}</div>')
             continue
         pn = ORD.get(m.group(1), si)
