@@ -12,12 +12,9 @@
  {"k": "bantahan-2-sufi", "t": "Bantahan 2 Sufi", "st": "terbit"},
  {"k": "bidaah", "t": "Bidaah; Takrifnya, Jenisnya, Hukumnya", "st": "terbit", "asal": "البِدعَةُ: تَعرِيفُهَا، أَنوَاعُهَا، أَحكَامُهَا", "pengarang": "Syeikh Dr. Soleh bin Fauzan al-Fauzan", "penterjemah": "Wan Shahir bin Wan Perwira", "tahun": "Cetakan ketiga, 2023", "isbn": "978-967-18632-4-4", "kulit": "buku/bidaah/kulit.jpg", "baca": "buku/bidaah/", "sinopsis": "Risalah ringkas tentang bidaah: takrifnya dari segi bahasa dan syarak, jenis-jenisnya dan hukumnya, sebab-sebab kemunculannya dalam umat Islam, pendirian Ahli Sunnah terhadap ahli bidaah, serta contoh-contoh bidaah zaman ini seperti sambutan maulid, tabaruk dan bidaah dalam ibadah."},
  {"k": "arak-ibu-segala-kejahatan", "t": "Arak, Ibu Segala Kejahatan", "st": "terbit", "asal": "البَاعِثُ عَلَى إِنكَارِ أُمِّ الخَبَائِثِ", "pengarang": "Syeikh Yahya bin Ali al-Hajuri", "penterjemah": "Wan Shahir bin Wan Perwira", "tahun": "Cetakan pertama, 2020", "isbn": "978-967-18542-1-1", "kulit": "buku/arak-ibu-segala-kejahatan/kulit.jpg", "baca": "buku/arak-ibu-segala-kejahatan/", "sinopsis": "Khutbah Jumaat Syeikh Yahya al-Hajuri tentang pengharaman arak: tahap-tahap pengharamannya dalam Al-Quran, hadith-hadith tentang bahayanya sebagai ibu segala kejahatan, laknat dan ancaman ke atas peminum, pengedar dan penjualnya, hukuman sebat, serta kewajipan mengingkarinya. Disertakan biografi ringkas Syeikh dan senarai karya tulisannya."},
- {"k": "risalah-sujud-sahwi", "t": "Risalah Sujud Sahwi", "st": "terbit"},
- {"k": "adab-muslimah", "t": "Adab Muslimah", "st": "hampir"},
- {"k": "khulafa-rasyidin", "t": "Khulafa ar-Rasyidin", "st": "proses"},
- {"k": "syarah-nasihatku-kepada-ahli-sunnah", "t": "Syarah Nasihatku kepada Ahli Sunnah", "st": "proses"},
- {"k": "wasilah-wasilah-tersembunyi", "t": "Wasilah-Wasilah Tersembunyi", "st": "proses"},
- {"k": "nasihat", "t": "Nasihat", "st": "proses"},
- {"k": "hukuman-syirik-dan-musyrikin", "t": "Hukuman Syirik dan Musyrikin", "st": "proses"},
- {"k": "fitnah-dajjal", "t": "Fitnah Dajjal", "st": "proses"}
+ {"k": "hukuman-musyrik", "t": "Hukuman Musyrik", "st": "terbit"},
+ {"k": "adab-muslimah", "t": "Adab Muslimah", "st": "hampir", "pengarang": "Syeikh ‘Abd Allah bin Ahmad al-Iryani"},
+ {"k": "syarah-nasihatku-kepada-ahli-sunnah", "t": "Syarah Nasihatku Kepada Ahli Sunnah", "st": "proses", "pengarang": "Syeikh Fath bin ‘Abd al-Hafiz al-Qadasi"},
+ {"k": "khulafa-rasyidin", "t": "Sirah Ringkas Khulafa’ ar-Rasyidin", "st": "proses", "pengarang": "Syeikh Zakariyya as-Solahi"},
+ {"k": "al-masih-ad-dajjal", "t": "Al-Masih ad-Dajjal", "st": "proses", "pengarang": "Syeikh ‘Abd al-Hamid al-Hajuri"}
 ]
