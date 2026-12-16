@@ -48,6 +48,28 @@
   "tg": "https://t.me/kuliahabuahmad/41"
  },
  {
+  "id": 151,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_26_ua",
+   "hadis_27_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 158-161",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-04-16",
+  "s": "umdah",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-151/2025-04-16-misk-al-khitam-syarh-umdat-al-ahkam-hal-158-161.mp3",
+  "tg": "https://t.me/kuliahabuahmad/151"
+ },
+ {
   "id": 39,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -62,6 +84,46 @@
   "minit": 46,
   "audio": "https://archive.org/download/kuliahabuahmad-39/2025-04-11-surah-al-baqarah-ayat-55-57.mp3",
   "tg": "https://t.me/kuliahabuahmad/39"
+ },
+ {
+  "id": 149,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_25_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 156-157",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-04-09",
+  "s": "umdah",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-149/2025-04-09-misk-al-khitam-syarh-umdat-al-ahkam-hal-156-157.mp3",
+  "tg": "https://t.me/kuliahabuahmad/149"
+ },
+ {
+  "id": 146,
+  "bidang": "Ceramah Tentang Bulan Ramadan dan Al-Quran",
+  "tags": [
+   "alquran",
+   "ceramah",
+   "fiqah",
+   "kok_kelang",
+   "ramadan"
+  ],
+  "tajuk": "Kutipan Daripada Kitab “Hajr Al-Quran” (Memboikot al-Quran)",
+  "pengarang": "Syeikh Abu ‘Amr ‘Abd al-Karim al-Hajuri",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-02-26",
+  "s": "lain",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-146/2025-02-26-kutipan-daripada-kitab-hajr-al-quran-memboikot-al-quran.mp3",
+  "tg": "https://t.me/kuliahabuahmad/146"
  },
  {
   "id": 37,
