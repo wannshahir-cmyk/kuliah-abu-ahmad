@@ -80,6 +80,29 @@
   "tg": "https://t.me/kuliahabuahmad/37"
  },
  {
+  "id": 144,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_22_ua",
+   "hadis_23_ua",
+   "hadis_24_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 150-155",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-02-19",
+  "s": "umdah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-144/2025-02-19-misk-al-khitam-syarh-umdat-al-ahkam-hal-150-155.mp3",
+  "tg": "https://t.me/kuliahabuahmad/144"
+ },
+ {
   "id": 36,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -96,6 +119,28 @@
   "tg": "https://t.me/kuliahabuahmad/36"
  },
  {
+  "id": 142,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_22_ua",
+   "hadis_23_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 146-150",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-02-12",
+  "s": "umdah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-142/2025-02-12-misk-al-khitam-syarh-umdat-al-ahkam-hal-146-150.mp3",
+  "tg": "https://t.me/kuliahabuahmad/142"
+ },
+ {
   "id": 35,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -110,6 +155,28 @@
   "minit": 42,
   "audio": "https://archive.org/download/kuliahabuahmad-35/2025-02-07-surah-al-baqarah-ayat-49.mp3",
   "tg": "https://t.me/kuliahabuahmad/35"
+ },
+ {
+  "id": 140,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_22_ua",
+   "hadis_23_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 142-145",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-02-05",
+  "s": "umdah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-140/2025-02-05-misk-al-khitam-syarh-umdat-al-ahkam-hal-142-145.mp3",
+  "tg": "https://t.me/kuliahabuahmad/140"
  },
  {
   "id": 34,
