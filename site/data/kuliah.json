@@ -176,6 +176,27 @@
   "tg": "https://t.me/kuliahabuahmad/31"
  },
  {
+  "id": 132,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_17_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 128-129",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-01-08",
+  "s": "umdah",
+  "minit": 51,
+  "audio": "https://archive.org/download/kuliahabuahmad-132/2025-01-08-misk-al-khitam-syarh-umdat-al-ahkam-hal-128-129.mp3",
+  "tg": "https://t.me/kuliahabuahmad/132"
+ },
+ {
   "id": 30,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -192,6 +213,27 @@
   "tg": "https://t.me/kuliahabuahmad/30"
  },
  {
+  "id": 130,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_17_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 126-128",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-01-01",
+  "s": "umdah",
+  "minit": 54,
+  "audio": "https://archive.org/download/kuliahabuahmad-130/2025-01-01-misk-al-khitam-syarh-umdat-al-ahkam-hal-126-128.mp3",
+  "tg": "https://t.me/kuliahabuahmad/130"
+ },
+ {
   "id": 23,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -206,6 +248,28 @@
   "minit": 48,
   "audio": "https://archive.org/download/kuliahabuahmad-23/2024-12-27-surah-al-baqarah-ayat-36-39.mp3",
   "tg": "https://t.me/kuliahabuahmad/23"
+ },
+ {
+  "id": 128,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_16_ua",
+   "hadis_17_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 123-126",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-12-25",
+  "s": "umdah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-128/2024-12-25-misk-al-khitam-syarh-umdat-al-ahkam-hal-123-126.mp3",
+  "tg": "https://t.me/kuliahabuahmad/128"
  },
  {
   "id": 124,
