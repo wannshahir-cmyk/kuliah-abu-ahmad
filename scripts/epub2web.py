@@ -63,6 +63,9 @@ BLOCK = {
     "isi-dalam_subtajuk": "h3",
     "Document_Headline": "h2",
     "Document_Sub-Heading": "h3",
+    "Heading-1": "h2",
+    "Heading-2": "h3",
+    "Heading-3": "h4",
 }
 PCLASS = {
     "Ayat--Arab-": "ar ayat",
@@ -97,6 +100,10 @@ PCLASS = {
     "Document_Arabic-Text": "ar hadis",
     "Document_Terjemahan-arab": "tr",
     "Document_Footnote-Text": "fn",
+    "Tulisan-Biasa": "",
+    "Teks-Arab": "ar hadis",
+    "Terjemahan-Arab": "tr",
+    "Nota-Kaki": "fn",
 }
 SERUAN = {"isi-dalam_seruan"}  # baris seruan khutbah ("Wahai para perokok!"): tebal condong
 
@@ -248,6 +255,7 @@ class Conv:
             parts.append(self.text(c.tail))
         s = "".join(parts)
         s = s.replace("()", "").replace("[]", "")  # sisa kurungan nota kaki InDesign
+        s = re.sub(r"\bsallall\b", SYM["\uf072"] if "\uf072" in SYM else "صَلَّى اللَّهُ عَلَيهِ وَسَلَّمَ", s)  # salah taip dalam teks
         s = re.sub(r"\((<sup class=\"nr\">.*?</sup>)\)", r"\1", s)
         return s.strip() if strip else s
 
@@ -281,7 +289,7 @@ class Conv:
                 if first in BLOCK:
                     h = BLOCK[first]
                     body = re.sub(r"\s{2,}", " ", body)
-                    plain = re.sub(r"<[^>]+>", "", body)
+                    plain = re.sub(r"<[^>]+>", "", re.sub(r'<sup class="nr">.*?</sup>', "", body))
                     hid = slugify(plain)
                     n = 2
                     base = hid
@@ -335,15 +343,60 @@ class Conv:
                 self.walk(c, out)
 
 
+def susun_fasal(blocks):
+    """Halaman pembuka bab (\"FASAL 2 ...\") kadang-kadang bingkai teks berasingan yang InDesign letak di hujung
+    cerita. Pindahkan setiap satu ke depan tajuk pertama dalam teks yang sepadan dengannya (ganti jika tajuk itu
+    hanya penanda dalam kurungan, cth. "[CONTOH BIDAAH ZAMAN INI]")."""
+    def plain(b):
+        return html.unescape(re.sub(r"<[^>]+>", " ", b)).strip()
+
+    def kata(t):
+        return {w for w in re.findall(r"[a-z’']{4,}", t.lower())}
+
+    bab = re.compile(r"(FASAL|BAB)\s+(\d+)\b\s*:?\s*(.*)", re.I)
+    terapung = [i for i, b in enumerate(blocks)
+                if b.startswith("<h2") and bab.match(plain(b))
+                and (i + 1 == len(blocks) or blocks[i + 1].startswith("<h2"))]
+    if not terapung:
+        return blocks
+    pindah = [blocks[i] for i in terapung]
+    out = [b for i, b in enumerate(blocks) if i not in terapung]
+    for h in pindah:
+        tajuk = bab.match(plain(h)).group(3)
+        k = kata(tajuk)
+        mula = max((i for i, b in enumerate(out) if b.startswith("<h2") and bab.match(plain(b))
+                    and int(bab.match(plain(b)).group(2)) < int(bab.match(plain(h)).group(2))), default=0)
+        for i in range(mula + 1, len(out)):
+            if not re.match(r"<h[3-5]", out[i]):
+                continue
+            t = plain(out[i])
+            if re.fullmatch(r"\[.*\]", t) and kata(t) <= k:
+                out[i] = h
+                break
+            kt = kata(t)
+            if kt and len(kt & k) >= min(3, len(kt)) and len(kt & k) >= 0.8 * len(kt):
+                out.insert(i, h)
+                break
+        else:
+            out.append(h)
+    return out
+
+
 PANJANG = 700  # aksara: nota lebih panjang dilipat, ada butang "Baca penuh"
 
 
 def sisip_nota(blocks, notes):
     """Letak setiap nota kaki terus selepas blok (perenggan/senarai) yang merujuknya."""
     out = []
+    tunda = []  # rujukan nota dalam tajuk: nota diletak selepas perenggan pertama di bawah tajuk
     for b in blocks:
         out.append(b)
-        for fid in re.findall(r'<sup class="nr"><a [^>]*href="#([^"]+)"', b):
+        fids = tunda + re.findall(r'<sup class="nr"><a [^>]*href="#([^"]+)"', b)
+        if re.match(r"<h[2-5]", b):
+            tunda = fids
+            continue
+        tunda = []
+        for fid in fids:
             paras = notes.pop(fid, None)
             if not paras:
                 continue
@@ -368,6 +421,11 @@ def sisip_nota(blocks, notes):
     for fid, paras in notes.items():  # nota tanpa rujukan (jarang): kekal di hujung
         out.append(f'<aside class="nota pdk" id="{esc(fid)}"><div class="nb">{"".join(f"<p>{x}</p>" for x in paras)}</div></aside>')
     return out
+
+
+def pk(s):
+    """Fon KFGQPC Hafs tiada glif koma/koma bertitik/tanda soal Arab yang betul (keluar bulatan)."""
+    return re.sub("([\u060C\u061B\u061F])", r'<span class="pk">\1</span>', s)
 
 
 def main(epub, slug, melayu=False, nota_dalam=False):
@@ -402,6 +460,11 @@ def main(epub, slug, melayu=False, nota_dalam=False):
            if re.fullmatch(r"ISBN\s*:?", plain0(x)) else x for x in out]
     out = [x for x in out if x]
     out = buang_taqdim(out)
+    # tajuk bab berulang (halaman pembuka bab + tajuk di halaman isi): simpan yang pertama sahaja
+    out = [x for i, x in enumerate(out)
+           if not (i and re.match(r"<h[2-5]", x) and re.match(r"<h[2-5]", out[i - 1])
+                   and plain0(re.sub(r"<[^>]+>", " ", x)).split() == plain0(re.sub(r"<[^>]+>", " ", out[i - 1])).split())]
+    out = susun_fasal(out)
     if nota_dalam:
         out = sisip_nota(out, conv.notes)
     conv.toc = [t for t in conv.toc if any(f'id="{t[1]}"' in b for b in out)]
@@ -431,10 +494,10 @@ def main(epub, slug, melayu=False, nota_dalam=False):
     for k, v in {
         "{TITLE}": esc(b["t"]),
         "{DESC}": esc(b.get("sinopsis") or f"Baca {b['t']} secara percuma."),
-        "{AR}": f'<div class="ar">{esc(b["asal"])}</div>' if b.get("asal") else "",
+        "{AR}": f'<div class="ar">{pk(esc(b["asal"]))}</div>' if b.get("asal") else "",
         "{META}": meta, "{TOC}": toc,
         # fon KFGQPC Hafs tiada glif koma/koma bertitik/tanda soal Arab yang betul (keluar bulatan)
-        "{BODY}": re.sub("([\u060C\u061B\u061F])", r'<span class="pk">\1</span>', "\n".join(out)),
+        "{BODY}": pk("\n".join(out)),
     }.items():
         page = page.replace(k, v)
     (dest / "index.html").write_text(page, "utf-8")
