@@ -29,6 +29,7 @@ a{color:inherit}
 .band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1040px;margin:0 auto}
 .ar{font-family:'KFGQPC Hafs','Amiri Quran',serif;direction:rtl;line-height:1.9}
+.pk{font-family:Arial,'Noto Naskh Arabic',sans-serif}
 .muted{color:var(--mut)}
 .note{font-size:.8125rem;color:var(--mut)}
 button{font:inherit;cursor:pointer;color:inherit}
@@ -359,7 +360,7 @@ const drawBooks=()=>{
  document.getElementById('soon').innerHTML=B.filter(b=>b.st!=='terbit').map(b=>`<li><span>${esc(b.t)}</span><em class="${b.st==='hampir'?'h':''}">${b.st==='hampir'?'Hampir siap':'Dalam proses'}</em></li>`).join('')};
 const buku=b=>{if(!b)return;const u=pdfUrl(b);
  open('Buku terjemahan',`<div class="bkp">${cover(b)}<div><div style="font-weight:700;font-size:1.25rem;line-height:1.25">${esc(b.t)}</div>
- <dl class="meta" style="margin-top:12px">${b.asal?`<dt>Tajuk asal</dt><dd class="ar" style="text-align:start;font-size:1.25rem">${esc(b.asal)}</dd>`:''}${b.pengarang?`<dt>Pengarang</dt><dd>${esc(b.pengarang)}</dd>`:''}${b.penterjemah?`<dt>Terjemahan</dt><dd>${esc(b.penterjemah)}</dd>`:''}${b.tahun?`<dt>Terbit</dt><dd>${esc(b.tahun)}</dd>`:''}${b.hlm?`<dt>Halaman</dt><dd>${esc(b.hlm)}</dd>`:''}<dt>Penerbit</dt><dd>Maktabah Ahmad Publisher</dd></dl></div></div>
+ <dl class="meta" style="margin-top:12px">${b.asal?`<dt>Tajuk asal</dt><dd class="ar" style="text-align:start;font-size:1.25rem">${esc(b.asal).replace(/([\u060C\u061B\u061F])/g,'<span class="pk">$1</span>')}</dd>`:''}${b.pengarang?`<dt>Pengarang</dt><dd>${esc(b.pengarang)}</dd>`:''}${b.penterjemah?`<dt>Terjemahan</dt><dd>${esc(b.penterjemah)}</dd>`:''}${b.tahun?`<dt>Terbit</dt><dd>${esc(b.tahun)}</dd>`:''}${b.hlm?`<dt>Halaman</dt><dd>${esc(b.hlm)}</dd>`:''}<dt>Penerbit</dt><dd>Maktabah Ahmad Publisher</dd></dl></div></div>
  ${b.sinopsis?`<p style="margin:18px 0 0">${esc(b.sinopsis)}</p>`:''}
  <div class="acts2">${bacaUrl(b)?`<a class="btn pri" href="${esc(bacaUrl(b))}">Baca dalam talian</a>`:''}${u?`<a class="btn${bacaUrl(b)?'':' pri'}" href="${esc(u)}" target="_blank" rel="noopener">PDF</a>`:''}${!u&&!bacaUrl(b)?`<span class="btn" aria-disabled="true" style="opacity:.6">Akan dimuat naik</span>`:''}</div>
  <p class="note" style="margin-top:14px">Edaran percuma. Dilarang mencetak atau menjual tanpa izin bertulis Maktabah Ahmad Publisher.</p>`)};
