@@ -90,6 +90,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .ser .hd .ar{font-size:1.25rem;color:var(--accInk)}
 .ser .hd .link{margin-left:auto}
 .ser .by{font-size:.875rem;color:var(--mut);margin-top:2px}
+.ser .jd{font-size:.875rem;color:var(--accInk);font-weight:600;margin-top:4px}
+.ser .bh{font-size:.9375rem;font-weight:700;margin:16px 0 -6px}
+.ser .bh small{font-weight:400;color:var(--mut)}
+.ol .olh{list-style:none;font-weight:700;color:var(--accInk);padding:16px 0 4px;border-bottom:1px solid var(--line)}
+.ol .olh:first-child{padding-top:4px}
 .row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 6px;scrollbar-width:thin}
 .card{flex:0 0 min(78%,300px);scroll-snap-align:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-content:start}
 .card:hover{border-color:var(--deep)}
@@ -385,15 +390,24 @@ const buku=b=>{if(!b)return;const u=pdfUrl(b);
 /* Data kuliah */
 let S=[],L=[];
 const sOf=k=>S.find(x=>x.k===k)||S.find(x=>x.k==='lain')||{k:'lain',n:'Kuliah lain',by:''};
-const noOf=x=>{if(x.hal)return x.hal;const m=/ayat\s+([\d\s–\-,&]+)/i.exec(x.tajuk||'');if(m)return 'Ayat '+m[1].trim();return x.bidang||'Kuliah'};
-const ttOf=x=>x.bab||x.tajuk||'Rakaman kuliah';
+const noOf=x=>{if(x.hal)return x.hal;const m=/ayat\s+([\d\s–\-,&]+)/i.exec(x.tajuk||'');if(m)return 'Ayat '+m[1].trim();const t=(x.tajuk||'').replace(/^rakaman kuliah\s*:\s*/i,'');if(x.bidang&&x.bidang!==t)return x.bidang;return (x.tags||[]).includes('ceramah')?'Ceramah':'Kuliah'};
+const ttOf=x=>x.bab||(x.tajuk||'').replace(/^rakaman kuliah\s*:\s*/i,'')||'Rakaman kuliah';
+/* Sub-bahagian dalam satu siri (cth. Juzuk 29, 28, 27) */
+const bOfL=(s,x)=>{const bh=s.bahagian||[];if(!bh.length)return null;const tg=x.tags||[],hay=[x.tajuk,x.bab,x.bidang].join(' ').toLowerCase();
+ return bh.find(b=>(b.kata||[]).some(k=>hay.includes(k.toLowerCase())))||bh.find(b=>(b.tags||[]).some(t=>tg.includes(t)))||null};
+const groups=(s,it)=>{const bh=s.bahagian||[];if(!bh.length)return[{n:'',it}];
+ const g=bh.map(b=>({n:b.n,it:it.filter(x=>bOfL(s,x)===b)})),r=it.filter(x=>!bOfL(s,x));if(r.length)g.push({n:'Lain-lain',it:r});return g.filter(x=>x.it.length)};
+const jdOf=s=>[s.hari,s.tempat,s.jadual].filter(Boolean).map(esc).join(' · ');
 const card=(x,latest)=>{const d=pd(x.d);return `<button class="card" data-l="${x.id}"><span class="no">${esc(noOf(x))}${x===latest?'<span class="new">Baru</span>':''}</span><span class="tt">${esc(ttOf(x))}</span><span class="dt">${HARI[d.getDay()]}, ${md(d)}${hij(d)?' · '+esc(hij(d)):''}</span><span class="ch" aria-hidden="true">›</span></button>`};
 const ser=document.getElementById('series');
 const draw=q=>{
  if(!L.length){ser.innerHTML=`<div class="empty">Rakaman sedang dipindahkan dari Telegram. Sementara itu, dengar di <a href="${CH}">saluran Telegram</a>.</div>`;return}
  q=(q||'').toLowerCase().trim();let any=0;const latest=L[0];
- ser.innerHTML=S.map(s=>{const all=L.filter(x=>x.s===s.k);const it=all.filter(x=>!q||[x.tajuk,x.hal,x.bab,x.tempat,x.pengarang,x.bidang,(x.tags||[]).join(' '),s.n,s.by].join(' ').toLowerCase().includes(q));if(!it.length)return'';any=1;
-  return `<div class="ser"><div class="hd"><h3>${esc(s.n)}</h3>${s.ar?`<span class="ar">${esc(s.ar)}</span>`:''}<button class="link" data-all="${esc(s.k)}">Lihat semua ${all.length} ›</button></div><div class="by">${esc(s.by)}</div><div class="row" id="r-${esc(s.k)}">${it.map(x=>card(x,latest)).join('')}</div>${it.length>1?`<div class="swipe"><button data-sw="${esc(s.k)}" data-dir="-1" aria-label="Sebelum">‹</button><button data-sw="${esc(s.k)}" data-dir="1" aria-label="Seterusnya">›</button><span>Seret untuk kuliah terdahulu</span></div>`:''}</div>`}).join('');
+ ser.innerHTML=S.map(s=>{const all=L.filter(x=>x.s===s.k);let it=all.filter(x=>!q||[x.tajuk,x.hal,x.bab,x.tempat,x.pengarang,x.bidang,(x.tags||[]).join(' '),s.n,s.by,s.hari,s.tempat].join(' ').toLowerCase().includes(q));if(!it.length)return'';any=1;
+  if(s.tamat)it=it.slice().reverse();
+  const gs=groups(s,it),sub=gs.length>1||gs[0].n;
+  const rows=gs.map((g,i)=>{const id=esc(s.k)+(sub?'-'+i:'');return `${sub?`<div class="bh">${esc(g.n)} <small>· ${g.it.length} kuliah</small></div>`:''}<div class="row" id="r-${id}">${g.it.map(x=>card(x,latest)).join('')}</div>${g.it.length>1?`<div class="swipe"><button data-sw="${id}" data-dir="-1" aria-label="Sebelum">‹</button><button data-sw="${id}" data-dir="1" aria-label="Seterusnya">›</button><span>${s.tamat?'Seret untuk kuliah seterusnya':'Seret untuk kuliah terdahulu'}</span></div>`:''}`}).join('');
+  return `<div class="ser"><div class="hd"><h3>${esc(s.n)}</h3>${s.ar?`<span class="ar">${esc(s.ar)}</span>`:''}<button class="link" data-all="${esc(s.k)}">Lihat semua ${all.length} ›</button></div><div class="by">${esc(s.by)}</div>${s.hari||s.tempat?`<div class="jd">${jdOf(s)}</div>`:''}${rows}</div>`}).join('');
  if(!any)ser.innerHTML='<div class="empty">Tiada kuliah sepadan. Cuba perkataan lain.</div>'};
 
 const lec=x=>{if(!x)return;const d=pd(x.d),s=sOf(x.s),tg=safeUrl(x.tg)||CH,au=safeUrl(x.audio),nota=safeUrl(x.nota);
@@ -405,8 +419,9 @@ const lec=x=>{if(!x)return;const d=pd(x.d),s=sOf(x.s),tg=safeUrl(x.tg)||CH,au=sa
  ${rk?`<h4 style="margin:20px 0 6px">Ringkasan faedah</h4><div class="rk">${rk.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}
  <div class="acts2"><a class="btn pri" href="${esc(tg)}">Buka di Telegram</a>${nota?`<a class="btn" href="${esc(nota)}">Nota PDF</a>`:''}<button class="btn" data-share="${x.id}">Kongsi kuliah ini</button></div>`)};
 const all=k=>{const tabs=S.filter(s=>L.some(x=>x.s===s.k)).map(s=>`<button role="tab" data-tab="${esc(s.k)}" aria-selected="${s.k===k}">${esc(s.n)}</button>`).join('');
- const it=L.filter(x=>x.s===k).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id-b.id);
- open('Semua kuliah',`<div class="tabs" role="tablist">${tabs}</div><ol class="ol">${it.map((x,i)=>`<li><button data-l="${x.id}"><b>${i+1}</b><span><span style="font-weight:600">${esc(noOf(x))}</span> · ${esc(ttOf(x))}<br><span class="note">${md(pd(x.d))}</span></span><span aria-hidden="true">›</span></button></li>`).join('')}</ol>`)};
+ const s=sOf(k),it=L.filter(x=>x.s===k).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id-b.id);
+ const gs=groups(s,it);let n=0;
+ open('Semua kuliah',`<div class="tabs" role="tablist">${tabs}</div>${s.hari||s.tempat?`<p class="note" style="margin:0 0 8px">${[s.hari,s.tempat,s.jadual].filter(Boolean).map(esc).join(' · ')}</p>`:''}<ol class="ol">${gs.map(g=>(g.n?`<li class="olh">${esc(g.n)}</li>`:'')+g.it.map(x=>`<li><button data-l="${x.id}"><b>${++n}</b><span><span style="font-weight:600">${esc(noOf(x))}</span> · ${esc(ttOf(x))}<br><span class="note">${md(pd(x.d))}</span></span><span aria-hidden="true">›</span></button></li>`).join('')).join('')}</ol>`)};
 const byId=id=>L.find(x=>x.id===+id);
 const fromHash=()=>{const m=/^#k(\d+)$/.exec(location.hash);if(m)lec(byId(m[1]))};
 

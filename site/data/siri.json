@@ -1,49 +1,229 @@
 [
   {
-    "k": "umdah",
-    "n": "Misk al-Khitam",
-    "ar": "مسك الختام",
-    "by": "Syarh 'Umdat al-Ahkam · Syeikh Zayid bin Hasan al-Wusabi · Fiqah",
-    "tags": ["miskul_khitam", "umdatul_ahkam"],
-    "kata": ["misk al-khitam", "umdat al-ahkam", "umdatul ahkam"]
-  },
-  {
     "k": "riyadh",
-    "n": "Riyadh as-Salihin",
+    "n": "Riyadh as-Salihin (Ahad)",
     "ar": "رياض الصالحين",
-    "by": "Imam Yahya bin Syaraf an-Nawawi · Hadis",
-    "tags": ["riyadh_assalihin", "riyadhus_salihin", "riyadh_as_salihin"],
-    "kata": ["riyadh", "riyadhus"]
+    "by": "Imam Yahya bin Syaraf an-Nawawi · Hadis · Bermula dari Bab Perintah Menjaga Sunnah dan Adab-adabnya",
+    "hari": "Ahad malam Isnin",
+    "tempat": "Masjid Al-Mubarak, Tasoh",
+    "jadual": "Setiap minggu",
+    "tags": [
+      "riyadh_assalihin",
+      "riyadhus_salihin",
+      "riyadh_as_salihin"
+    ],
+    "di": [
+      "tasoh"
+    ],
+    "kata": [
+      "riyadh",
+      "riyadhus"
+    ]
   },
   {
-    "k": "baqarah",
-    "n": "Tadabbur Surah al-Baqarah",
-    "ar": "سورة البقرة",
-    "by": "Tadabbur al-Quran",
-    "tags": ["surah_albaqarah", "tadabbur_baqarah"],
-    "kata": ["baqarah"]
-  },
-  {
-    "k": "hadid",
-    "n": "Tafsir Surah al-Hadid",
-    "ar": "سورة الحديد",
-    "by": "Tafsir al-Quran · Juzuk 27",
-    "tags": ["surah_alhadid"],
-    "kata": ["hadid"]
+    "k": "umdah-isnin",
+    "n": "Misk al-Khitam (Isnin)",
+    "ar": "مسك الختام",
+    "by": "Syarh 'Umdat al-Ahkam · Syeikh Zayid bin Hasan al-Wusabi · Fiqah · Bermula dari Kitab Solat",
+    "hari": "Isnin malam Selasa",
+    "tempat": "Masjid Al-Ridza, Panggas",
+    "jadual": "Setiap minggu",
+    "tags": [
+      "miskul_khitam2",
+      "fiqah2",
+      "miskul_khitam",
+      "umdatul_ahkam"
+    ],
+    "di": [
+      "panggas",
+      "miskul khitam2",
+      "fiqah2"
+    ],
+    "kata": [
+      "misk al-khitam",
+      "umdat al-ahkam",
+      "umdatul ahkam"
+    ]
   },
   {
     "k": "fatihah",
     "n": "Tafsir Surah al-Fatihah",
     "ar": "سورة الفاتحة",
     "by": "Ustaz Zulhizam bin Mohd Hashim · Tafsir",
-    "tags": ["surah_alfatihah", "tafsir_fatihah"],
-    "kata": ["fatihah"]
+    "hari": "Selasa malam Rabu",
+    "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+    "jadual": "Minggu pertama & ketiga",
+    "tags": [
+      "tafsir_alfatihah",
+      "surah_alfatihah",
+      "tafsir_fatihah"
+    ],
+    "kata": [
+      "fatihah"
+    ]
+  },
+  {
+    "k": "mengenal-allah",
+    "n": "Mengenal Allah Melalui Ilmu Tauhid",
+    "ar": "",
+    "by": "Ustaz Zulhizam bin Mohd Hashim · Tauhid",
+    "hari": "Selasa malam Rabu",
+    "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+    "jadual": "Sudah tamat",
+    "tamat": true,
+    "tags": [
+      "mengenal_allah"
+    ],
+    "kata": [
+      "mengenal allah"
+    ]
+  },
+  {
+    "k": "umdah",
+    "n": "Misk al-Khitam (Rabu)",
+    "ar": "مسك الختام",
+    "by": "Syarh 'Umdat al-Ahkam · Syeikh Zayid bin Hasan al-Wusabi · Fiqah · Bermula dari awal Kitab Taharah",
+    "hari": "Rabu malam Khamis",
+    "tempat": "Masjid Al-Hakam, Kok Kelang",
+    "jadual": "Setiap minggu",
+    "tags": [
+      "miskul_khitam",
+      "umdatul_ahkam"
+    ],
+    "di": [
+      "kok kelang"
+    ],
+    "kata": [
+      "misk al-khitam",
+      "umdat al-ahkam",
+      "umdatul ahkam"
+    ]
+  },
+  {
+    "k": "riyadh-khamis",
+    "n": "Riyadh as-Salihin (Khamis)",
+    "ar": "رياض الصالحين",
+    "by": "Imam Yahya bin Syaraf an-Nawawi · Hadis · Bermula dari Bab Wasiat untuk Berbuat Baik kepada Wanita",
+    "hari": "Khamis malam Jumaat",
+    "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+    "jadual": "Setiap minggu",
+    "tags": [
+      "riyadh_assalihin2",
+      "riyadh_assalihin",
+      "riyadhus_salihin",
+      "riyadh_as_salihin"
+    ],
+    "di": [
+      "tok kayaman",
+      "riyadh assalihin2",
+      "hadis2"
+    ],
+    "kata": [
+      "riyadh",
+      "riyadhus"
+    ]
+  },
+  {
+    "k": "baqarah",
+    "n": "Tadabbur Surah al-Baqarah",
+    "ar": "سورة البقرة",
+    "by": "Tadabbur al-Quran",
+    "hari": "Jumaat malam Sabtu",
+    "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+    "jadual": "Setiap minggu",
+    "tags": [
+      "surah_albaqarah",
+      "tadabbur_baqarah"
+    ],
+    "kata": [
+      "baqarah"
+    ]
+  },
+  {
+    "k": "tafsir",
+    "n": "Tafsir al-Quran",
+    "ar": "تفسير القرآن",
+    "by": "Bermula dari Juzuk 29, kemudian Juzuk 28, kini Juzuk 27",
+    "hari": "Sabtu malam Ahad",
+    "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+    "jadual": "Setiap minggu",
+    "tags": [
+      "tafsir_quran",
+      "juzuk_29",
+      "juzuk_28",
+      "juzuk_27",
+      "bukit_chabang",
+      "surah_alhadid"
+    ],
+    "kata": [
+      "juzuk 27",
+      "juzuk 28",
+      "juzuk 29",
+      "hadid"
+    ],
+    "bahagian": [
+      {
+        "n": "Juzuk 29",
+        "tags": [
+          "juzuk_29"
+        ],
+        "kata": [
+          "juzuk 29",
+          "al-mulk",
+          "al-qalam",
+          "al-haqqah",
+          "al-ma'arij",
+          "nuh",
+          "al-jinn",
+          "al-muzzammil",
+          "al-muddaththir",
+          "al-qiyamah",
+          "al-insan",
+          "al-mursalat"
+        ]
+      },
+      {
+        "n": "Juzuk 28",
+        "tags": [
+          "juzuk_28"
+        ],
+        "kata": [
+          "juzuk 28",
+          "al-mujadilah",
+          "al-hasyr",
+          "al-mumtahanah",
+          "as-saff",
+          "al-jumu'ah",
+          "al-munafiqun",
+          "at-taghabun",
+          "at-talaq",
+          "at-tahrim"
+        ]
+      },
+      {
+        "n": "Juzuk 27",
+        "tags": [
+          "juzuk_27",
+          "surah_alhadid"
+        ],
+        "kata": [
+          "juzuk 27",
+          "adh-dhariyat",
+          "at-tur",
+          "an-najm",
+          "al-qamar",
+          "ar-rahman",
+          "al-waqi'ah",
+          "al-hadid"
+        ]
+      }
+    ]
   },
   {
     "k": "lain",
     "n": "Kuliah lain",
     "ar": "",
-    "by": "Kuliah yang belum dimasukkan ke dalam mana-mana siri",
+    "by": "Ceramah dan kuliah yang tidak termasuk dalam mana-mana siri",
     "tags": [],
     "kata": []
   }

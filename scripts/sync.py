@@ -105,10 +105,26 @@ def parse_caption(text, posted):
 
 
 def match_series(info, siri):
+    """Tentukan siri kuliah.
+
+    1. Tag sepadan DAN tempat sepadan (medan "di": nama tempat atau tag
+       khas seperti riyadh_assalihin2), supaya kitab yang sama dibaca di
+       dua masjid masuk ke bahagian masing-masing.
+    2. Tag sepadan sahaja (siri tanpa "di" dahulu).
+    3. Kata kunci dalam bidang/tajuk.
+    """
     tags = set(info.get("tags", []))
     hay = " ".join([info.get("bidang", ""), info.get("tajuk", "")]).lower()
+    place = " ".join([info.get("tempat", "")] + [t.replace("_", " ") for t in sorted(tags)]).lower()
+
+    def tag_hit(s):
+        return bool(tags & set(t.lower() for t in s.get("tags", [])))
+
     for s in siri:
-        if tags & set(t.lower() for t in s.get("tags", [])):
+        if s.get("di") and tag_hit(s) and any(p.lower() in place for p in s["di"]):
+            return s["k"]
+    for s in sorted(siri, key=lambda s: bool(s.get("di"))):
+        if tag_hit(s):
             return s["k"]
     for s in siri:
         if any(k.lower() in hay for k in s.get("kata", [])):
@@ -199,6 +215,13 @@ async def main():
     state = load(STATE, {"last_id": 0})
     by_id = {k["id"]: k for k in kuliah}
     changed = False
+
+    # 0. Susun semula semua kuliah ikut siri.json terkini (tanpa rangkaian).
+    for k in by_id.values():
+        s = match_series(k, siri)
+        if k.get("s") != s:
+            k["s"] = s
+            changed = True
 
     # 1. Kemas kini kapsyen yang telah disunting di Telegram.
     recent = sorted(by_id)[-REFRESH:]
