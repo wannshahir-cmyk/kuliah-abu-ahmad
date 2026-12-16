@@ -29,6 +29,8 @@ jobs:
         with:
           ref: main
       - uses: actions/configure-pages@v5
+      - name: Bina indeks carian buku
+        run: python3 scripts/carian.py site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

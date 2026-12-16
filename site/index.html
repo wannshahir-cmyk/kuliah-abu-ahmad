@@ -123,6 +123,18 @@ button{font:inherit;cursor:pointer;color:inherit}
 .soon em.h{color:#1b1404;background:var(--acc);border-radius:999px;padding:1px 8px;align-self:center}
 .bkp{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
 .bkp .cv{width:120px}
+.cr{margin-top:22px}
+.cr .srch{margin:0 0 6px}
+.cr .sum{font-size:.875rem;color:var(--mut);margin:8px 0 0;min-height:1.4em}
+.crb{margin-top:26px}
+.crb h3{font-size:1.125rem;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.crb h3 small{font-size:.8125rem;font-weight:600;color:var(--mut)}
+.crl{list-style:none;margin:8px 0 0;padding:0}
+.crl a,.crl button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 8px;color:var(--ink);text-decoration:none;font-size:.9375rem;line-height:1.55}
+.crl a:hover,.crl button:hover{border-color:var(--deep)}
+.crl .bb{display:block;font:600 .75rem Montserrat,sans-serif;color:var(--mut);margin-bottom:3px}
+.crl mark{background:light-dark(#f2dfa6,#5a4a1c);color:inherit;border-radius:3px;padding:0 1px}
+.crm{font:600 .8125rem Montserrat,sans-serif;color:var(--accInk);background:none;border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px}
 @media(max-width:420px){.bkp{grid-template-columns:1fr}.bkp .cv{width:140px}}
 #hubung{background:var(--bg)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:22px}
@@ -227,9 +239,12 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
   <div class="wrap">
     <h2>Buku terjemahan</h2>
     <p class="muted" style="margin:8px 0 0">Karya terjemahan Abu Ahmad terbitan Maktabah Ahmad Publisher. Boleh dibaca secara percuma.</p>
-    <div class="books" id="books"></div>
+    <div class="cr"><form class="srch" id="crf" role="search"><input id="crq" type="search" placeholder="Cari dalam buku: hijab, isbal, maulid…" aria-label="Cari dalam buku terjemahan dan tajuk kuliah" autocomplete="off"></form>
+    <div class="sum" id="crs" aria-live="polite"></div><div id="crr"></div></div>
+    <div id="bkall">    <div class="books" id="books"></div>
     <h3 style="margin-top:44px;font-size:1.25rem">Akan datang</h3>
     <ul class="soon" id="soon"></ul>
+    </div>
     <p class="note" style="margin-top:20px">Edaran percuma. Dilarang mencetak atau menjual tanpa izin bertulis Maktabah Ahmad Publisher.</p>
   </div>
 </section>
@@ -403,6 +418,38 @@ Promise.all(['data/siri.json','data/kuliah.json','data/buku.json'].map(u=>fetch(
 window.addEventListener('hashchange',fromHash);
 document.getElementById('q').addEventListener('input',e=>draw(e.target.value));
 document.getElementById('srch').addEventListener('submit',e=>e.preventDefault());
+
+/* Carian buku */
+const crq=document.getElementById('crq'),crs=document.getElementById('crs'),crr=document.getElementById('crr'),bkall=document.getElementById('bkall');
+let CX=null,CXp=null,crT=0,crOpen={};
+const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ٰٟ­]/g,'').replace(/[’‘'`ʼ"“”]/g,'').replace(/[-‐-―]/g,' ').replace(/([a-z])\1+/g,'$1');
+const cxLoad=()=>CXp||(CXp=fetch('data/carian.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.r)throw 0;d.n=d.r.map(r=>nrm(r[3]));CX=d;return d}).catch(()=>{CXp=null;return null}));
+/* Petakan teks asal -> ternormal supaya padanan boleh diserlahkan pada teks asal */
+const hiMap=t=>{let n='',ix=[];for(let i=0;i<t.length;i++){const c=nrm(t[i]);for(const ch of c){if(/[a-z]/.test(ch)&&n[n.length-1]===ch)continue;n+=ch;ix.push(i)}}ix.push(t.length);return{n,ix}};
+const snip=(t,ws)=>{const{n,ix}=hiMap(t);const R=[];ws.forEach(w=>{let p=0,i;while((i=n.indexOf(w,p))>-1){R.push([ix[i],ix[i+w.length]]);p=i+w.length}});R.sort((a,b)=>a[0]-b[0]);
+ const M=[];R.forEach(r=>{const l=M[M.length-1];if(l&&r[0]<=l[1])l[1]=Math.max(l[1],r[1]);else M.push(r.slice())});
+ let a=0,b=t.length;const W=220;if(t.length>W){const f=M.length?M[0][0]:0;a=Math.max(0,f-70);const sp=t.lastIndexOf(' ',a);if(a>0&&sp>a-20)a=sp+1;b=Math.min(t.length,a+W);const sp2=t.indexOf(' ',b);if(b<t.length&&sp2>-1&&sp2<b+20)b=sp2}
+ let o=a>0?'… ':'',p=a;M.forEach(([x,y])=>{if(y<=a||x>=b)return;x=Math.max(x,a);y=Math.min(y,b);o+=esc(t.slice(p,x))+'<mark>'+esc(t.slice(x,y))+'</mark>';p=y});return o+esc(t.slice(p,b))+(b<t.length?' …':'')};
+const crDraw=()=>{
+ const raw=crq.value.trim(),q=nrm(raw).replace(/\s+/g,' ').trim(),ws=q.split(' ').filter(w=>w.length>1||/\d/.test(w));
+ if(!ws.length){crs.textContent='';crr.innerHTML='';bkall.hidden=false;return}
+ bkall.hidden=true;
+ if(!CX){crs.textContent='Memuatkan carian…';cxLoad().then(d=>{if(d)crDraw();else crs.textContent='Carian tidak dapat dimuatkan. Cuba lagi sebentar.'});return}
+ const rx=new RegExp('(^|[^a-z0-9])'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ const hits=[];CX.n.forEach((n,i)=>{if(!ws.every(w=>n.includes(w)))return;const r=CX.r[i],b=CX.b[r[0]];let sc=0;if(n.includes(q))sc+=4;if(rx.test(n))sc+=2;if(b.h[r[1]]&&nrm(b.h[r[1]]).endsWith(n))sc+=3;hits.push({i,sc})});
+ const byB=new Map();hits.forEach(h=>{const k=CX.r[h.i][0];if(!byB.has(k))byB.set(k,[]);byB.get(k).push(h)});
+ const grp=[...byB.entries()].map(([k,a])=>({k,a:a.slice().sort((x,y)=>y.sc-x.sc||x.i-y.i),best:Math.max(...a.map(h=>h.sc))})).sort((x,y)=>y.best-x.best||y.a.length-x.a.length);
+ const lw=L.filter(x=>{const n=nrm([x.tajuk,x.hal,x.bab,x.bidang].join(' '));return ws.every(w=>n.includes(w))});
+ crs.textContent=hits.length||lw.length?[hits.length?`${hits.length} tempat dalam ${grp.length} buku`:'',lw.length?`${lw.length} kuliah`:''].filter(Boolean).join(' · '):'Tiada hasil. Cuba perkataan lain atau ejaan lain.';
+ let h='';
+ grp.forEach(g=>{const b=CX.b[g.k],lim=crOpen['b'+g.k]?g.a.length:3;
+  h+=`<div class="crb"><h3>${esc(b.t)} <small>${g.a.length} tempat</small></h3><ul class="crl">${g.a.slice(0,lim).map(x=>{const r=CX.r[x.i],h0=b.h[r[1]]||'',hd=h0===r[3]||h0.endsWith(' › '+r[3])?'':h0;return `<li><a href="${esc(b.u)}#${encodeURIComponent(r[2])}">${hd?`<span class="bb">${esc(hd)}</span>`:''}${snip(r[3],ws)}</a></li>`}).join('')}</ul>${g.a.length>lim?`<button class="crm" data-crm="b${g.k}">Lihat ${g.a.length-lim} lagi dalam buku ini</button>`:''}</div>`});
+ if(lw.length){const lim=crOpen.k?lw.length:5;h+=`<div class="crb"><h3>Tajuk kuliah <small>${lw.length} kuliah</small></h3><ul class="crl">${lw.slice(0,lim).map(x=>`<li><button data-l="${x.id}"><span class="bb">${esc(sOf(x.s).n)} · ${md(pd(x.d))}</span>${snip(noOf(x)+': '+ttOf(x),ws)}</button></li>`).join('')}</ul>${lw.length>lim?`<button class="crm" data-crm="k">Lihat ${lw.length-lim} lagi</button>`:''}</div>`}
+ crr.innerHTML=h};
+crq.addEventListener('focus',cxLoad,{once:true});
+crq.addEventListener('input',()=>{crOpen={};clearTimeout(crT);crT=setTimeout(crDraw,160)});
+document.getElementById('crf').addEventListener('submit',e=>{e.preventDefault();clearTimeout(crT);crDraw()});
+crr.addEventListener('click',e=>{const t=e.target.closest('[data-crm]');if(t){crOpen[t.dataset.crm]=1;crDraw()}});
 
 document.addEventListener('click',e=>{
  if(e.target===ov){close();return}
