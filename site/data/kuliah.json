@@ -16,6 +16,27 @@
   "tg": "https://t.me/kuliahabuahmad/45"
  },
  {
+  "id": 155,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_29_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 164-166",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-04-30",
+  "s": "umdah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-155/2025-04-30-misk-al-khitam-syarh-umdat-al-ahkam-hal-164-166.mp3",
+  "tg": "https://t.me/kuliahabuahmad/155"
+ },
+ {
   "id": 43,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -30,6 +51,27 @@
   "minit": 45,
   "audio": "https://archive.org/download/kuliahabuahmad-43/2025-04-25-surah-al-baqarah-ayat-61.mp3",
   "tg": "https://t.me/kuliahabuahmad/43"
+ },
+ {
+  "id": 153,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_28_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 162-163",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-04-23",
+  "s": "umdah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-153/2025-04-23-misk-al-khitam-syarh-umdat-al-ahkam-hal-162-163.mp3",
+  "tg": "https://t.me/kuliahabuahmad/153"
  },
  {
   "id": 41,
@@ -1244,6 +1286,23 @@
   "minit": 49,
   "audio": "https://archive.org/download/kuliahabuahmad-51/2024-05-29-misk-al-khitam-syarh-umdat-al-ahkam-hal-21-26.mp3",
   "tg": "https://t.me/kuliahabuahmad/51"
+ },
+ {
+  "id": 157,
+  "bidang": "Ceramah Sejenak Bersama Surah al-‘Asr",
+  "tags": [
+   "alquran",
+   "bukit_keteri",
+   "ceramah",
+   "surah_al_asr"
+  ],
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2024-05-03",
+  "tajuk": "Rakaman Kuliah: Ceramah Sejenak Bersama Surah al-‘Asr",
+  "s": "lain",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-157/2024-05-03-rakaman-kuliah-ceramah-sejenak-bersama-surah-al-asr.mp3",
+  "tg": "https://t.me/kuliahabuahmad/157"
  },
  {
   "id": 49,
