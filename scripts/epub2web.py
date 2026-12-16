@@ -46,6 +46,7 @@ SYM = {
     "": "عَلَيهِمَا السَّلَامُ",  # tekaan (selepas "al-Hasan dan al-Husain"), belum disahkan
     "": "رَحِمَهُمُ اللَّهُ",  # tekaan (selepas senarai beberapa ulama), belum disahkan
     "": "عَلَيهِمُ السَّلَامُ",  # selepas "para malaikat" (disahkan oleh teks Arab buku 6)
+    "": "صَلَّى اللَّهُ عَلَيهِ وَسَلَّمَ",  # tekaan (selepas "Rasulullah ... bersabda", buku Arak)
     "": " ",  # ruang dalam fon simbol
 }
 
@@ -66,6 +67,8 @@ BLOCK = {
     "Heading-1": "h2",
     "Heading-2": "h3",
     "Heading-3": "h4",
+    "heading-1": "h2",
+    "Basic-Paragraph": "h2",  # tajuk besar berpusat (buku Arak): baris berturut-turut digabung
 }
 PCLASS = {
     "Ayat--Arab-": "ar ayat",
@@ -111,6 +114,8 @@ SERUAN = {"isi-dalam_seruan"}  # baris seruan khutbah ("Wahai para perokok!"): t
 ARABESQUE = {
     "\uf072": "صَلَّى اللَّهُ عَلَيهِ وَسَلَّمَ",  # 'r' = ﷺ (selepas Nabi/Rasulullah, buku Tabligh)
 }
+# kurungan hiasan terjemahan ayat Al-Quran dalam fon AGA Arabesque ('(' dan ')')
+ARABESQUE_KQ = {"\uf028": "\ufd3e", "\uf029": "\ufd3f"}
 
 # Taqdim/kata pengantar Syeikh Abu Fairuz: ada dalam PDF & buku cetak, TIDAK dipaparkan di laman web.
 _H = "[\u064B-\u0652]*"  # baris/harakat
@@ -196,6 +201,9 @@ class Conv:
             else:
                 k = None
             self.span_kind[name] = k
+        # dulu ParaOverride-1 sentiasa dianggap berpusat; kini hanya jika CSS buku tidak mentakrifkannya
+        self.p1_center = not re.search(r"p\.ParaOverride-1\s*\{[^}]*text-align", css)
+        self._last_bp = None
         self.center = {n for n, body in re.findall(r"p\.(ParaOverride-\d+)\s*\{([^}]*)\}", css)
                        if re.search(r"text-align(-last)?:center", body.replace(" ", ""))}
         self.toc = []
@@ -231,7 +239,9 @@ class Conv:
                     parts.append(inner)
                 elif k == "arabesque":
                     t = "".join(c.itertext())
-                    parts.append("".join(f'<span class="sym">{ARABESQUE[ch]}</span>' for ch in t if ch in ARABESQUE))
+                    parts.append("".join(f'<span class="sym">{ARABESQUE[ch]}</span>' if ch in ARABESQUE
+                                         else f'<span class="kq">{ARABESQUE_KQ[ch]}</span>' if ch in ARABESQUE_KQ else ""
+                                         for ch in t))
                 elif k == "ar":
                     parts.append(f'<span class="ari">{inner}</span>')
                 elif k in ("bold", "bolditalic"):
@@ -274,7 +284,7 @@ class Conv:
                 out.append(f"<{tag}{st}>{items}</{tag}>")
                 continue
             if tag == "p":
-                if first.lower().startswith("toc_"):
+                if first.lower().startswith(("toc_", "toc-")):
                     continue
                 body = self.inline(c)
                 if self.melayu and first in AR_ONLY:
@@ -285,10 +295,20 @@ class Conv:
                     continue
                 if first in BLOCK and re.sub(r"<[^>]+>", "", body).strip().lower() == "isi kandungan":
                     continue  # isi kandungan cetak; laman web ada senarai sendiri
-                center = " c" if "ParaOverride-1" in cls or any(x in self.center for x in cls.split()) else ""
+                center = " c" if (self.p1_center and "ParaOverride-1" in cls) or any(x in self.center for x in cls.split()) else ""
+                if first == "Basic-Paragraph" and not any(x in self.center for x in cls.split()):
+                    first = ""  # Basic-Paragraph tidak berpusat = perenggan biasa
                 if first in BLOCK:
                     h = BLOCK[first]
                     body = re.sub(r"\s{2,}", " ", body)
+                    if first == "Basic-Paragraph" and self._last_bp == len(out) - 1:
+                        prev = out.pop()
+                        hid0 = re.search(r'id="([^"]+)"', prev).group(1)
+                        body = re.sub(r'^<h2 id="[^"]+">|</h2>$', "", prev) + " " + body
+                        self.ids.discard(hid0)
+                        if self.toc and self.toc[-1][1] == hid0:
+                            self.toc.pop()
+                    self._last_bp = len(out) if first == "Basic-Paragraph" else None
                     plain = re.sub(r"<[^>]+>", "", re.sub(r'<sup class="nr">.*?</sup>', "", body))
                     hid = slugify(plain)
                     n = 2
@@ -303,6 +323,8 @@ class Conv:
                 else:
                     k = PCLASS.get(first, "")
                     txt = re.sub(r"<[^>]+>", "", body)
+                    if not k and re.match(r"Maksudnya\s*:", txt):
+                        k = "tr"
                     if not k and re.search(r"[\u0600-\u06FF]", txt) and not re.search(r"[A-Za-z]", txt):
                         k = "ar"
                     if first in SERUAN:
@@ -316,6 +338,8 @@ class Conv:
                         continue
                     if self.nota_dalam:
                         paras = [self.inline(p) for p in li if etree.QName(p).localname == "p"]
+                        # nombor nota yang ditaip sendiri selepas nombor automatik ("1(1) Hadith ...")
+                        paras = [re.sub(r'^(<a class="bk"[^>]*>[^<]*</a>)\s*\(\d+\)\s*', r"\1 ", x) for x in paras]
                         if li.get("id") and any(paras):
                             self.notes[li.get("id")] = [x for x in paras if x]
                         continue
@@ -383,6 +407,31 @@ def susun_fasal(blocks):
 
 
 PANJANG = 700  # aksara: nota lebih panjang dilipat, ada butang "Baca penuh"
+
+
+def sambung_baris(blocks):
+    """Perenggan yang terputus di tengah ayat (teks Word dalam InDesign): cantumkan semula.
+    - teks Arab yang tidak bermula dengan kurungan (﴿ « ») selepas perenggan Arab -> sambungan ayat/hadis
+    - teks Melayu bermula huruf kecil selepas perenggan yang tidak berakhir dengan tanda noktah -> sambungan."""
+    out = []
+    pat = re.compile(r'<p( class="([^"]*)")?>(.*)</p>$', re.S)
+    for b in blocks:
+        m = pat.match(b)
+        pm = pat.match(out[-1]) if out else None
+        if m and pm:
+            cls, body = (m.group(2) or "").split(), m.group(3)
+            pcls, pbody = (pm.group(2) or "").split(), pm.group(3)
+            txt = html.unescape(re.sub(r"<[^>]+>", "", body)).strip()
+            ptxt = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r'<sup class="nr">.*?</sup>', "", pbody))).strip()
+            if "ar" in cls and "ar" in pcls and txt and txt[0] not in "﴿«»":
+                out[-1] = f'<p{pm.group(1) or ""}>{pbody} {body}</p>'
+                continue
+            if "ar" not in cls and "ar" not in pcls and re.match(r"[a-z]", txt) \
+                    and not re.search(r"[.:!?”»\ufd3f]\W*$", ptxt):
+                out[-1] = f'<p{pm.group(1) or ""}>{pbody} {body}</p>'
+                continue
+        out.append(b)
+    return out
 
 
 def sisip_nota(blocks, notes):
@@ -465,6 +514,7 @@ def main(epub, slug, melayu=False, nota_dalam=False):
            if not (i and re.match(r"<h[2-5]", x) and re.match(r"<h[2-5]", out[i - 1])
                    and plain0(re.sub(r"<[^>]+>", " ", x)).split() == plain0(re.sub(r"<[^>]+>", " ", out[i - 1])).split())]
     out = susun_fasal(out)
+    out = sambung_baris(out)
     if nota_dalam:
         out = sisip_nota(out, conv.notes)
     conv.toc = [t for t in conv.toc if any(f'id="{t[1]}"' in b for b in out)]
