@@ -70,6 +70,11 @@ BLOCK = {
     "heading-1": "h2",
     "doc_Tajuk": "h2",
     "doc_sub-tajuk": "h3",
+    "Document_nio-karya": "h2",  # buku Bantahan 2 Sufi: bab utama
+    "Document_Tajuk-Risalah": "h2",  # "Risalah Pertama/Kedua"
+    "Document_Tajuk-Utama": "h3",  # "Kebatilan Pertama"
+    "Document_Sub-Tajuk": "h4",  # tajuk kecil kebatilan (dimasukkan ke senarai isi bersama h3)
+    "Document_Ucapan": "h5",
     "Basic-Paragraph": "h2",  # tajuk besar berpusat (buku Arak): baris berturut-turut digabung
 }
 PCLASS = {
@@ -97,6 +102,8 @@ PCLASS = {
     "Document_Teks-Arab": "ar hadis",
     "Document_Terjemahan-Arab": "tr",
     "Document_QS": "ref",
+    "Document_Terjemahan-Teks-Arab": "tr",
+    "Document_Teks-Nota-Kaki": "fn",
     "Document_Nota-Kaki": "fn",
     "isi-dalam_Paragraph-Style-1": "",
     "isi-dalam_ayat---hadis-arab": "ar hadis",
@@ -222,7 +229,7 @@ class Conv:
         self.p1_center = not re.search(r"p\.ParaOverride-1\s*\{[^}]*text-align", css)
         self._last_bp = None
         # Basic-Paragraph berpusat = tajuk hanya jika buku tiada gaya tajuk lain (cth. Hukuman Musyrik ada doc_Tajuk)
-        self.bp_heading = not re.search(r"p\.doc_Tajuk\s*\{", css)
+        self.bp_heading = not re.search(r"p\.(doc_Tajuk|Document_Tajuk-Utama)\s*\{", css)
         self.center = {n for n, body in re.findall(r"p\.(ParaOverride-\d+)\s*\{([^}]*)\}", css)
                        if re.search(r"text-align(-last)?:center", body.replace(" ", ""))}
         self.toc = []
@@ -493,6 +500,35 @@ def sisip_nota(blocks, notes):
     return out
 
 
+def ganti_bahagian(blocks, ganti):
+    """Bahagian (h2 hingga h2 seterusnya) yang sudah ada dalam buku lain: kekalkan tajuk, ganti isinya dengan
+    satu baris pautan. buku.json: "ganti": [{"tajuk": "Biografi Ringkas", "teks": "...", "pautan": "../slug/#id"}]."""
+    def plain(b):
+        return html.unescape(re.sub(r"<[^>]+>", "", b)).strip()
+    out, skip = [], False
+    for b in blocks:
+        if b.startswith("<h2"):
+            g = next((g for g in ganti if plain(b).lower().startswith(g["tajuk"].lower())), None)
+            skip = bool(g)
+            out.append(b)
+            if g:
+                out.append(f'<p class="pautan"><a href="{esc(g["pautan"])}">{esc(g["teks"])}</a></p>')
+            continue
+        if not skip:
+            out.append(b)
+    return out
+
+
+def tajuk_toc(toc, blocks):
+    """Tajuk h3 yang terus diikuti h4 (cth. "Kebatilan Pertama" + tajuk kecilnya): gabung dalam senarai isi."""
+    sub = {}
+    for i, b in enumerate(blocks[:-1]):
+        m = re.match(r'<h3 id="([^"]+)">', b)
+        if m and blocks[i + 1].startswith("<h4"):
+            sub[m.group(1)] = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r'<sup class="nr">.*?</sup>', "", blocks[i + 1]))).strip()
+    return [(h, i, f"{t}: {sub[i]}" if i in sub else t) for h, i, t in toc]
+
+
 def pk(s):
     """Fon KFGQPC Hafs tiada glif koma/koma bertitik/tanda soal Arab yang betul (keluar bulatan)."""
     return re.sub("([\u060C\u061B\u061F])", r'<span class="pk">\1</span>', s)
@@ -530,6 +566,8 @@ def main(epub, slug, melayu=False, nota_dalam=False):
            if re.fullmatch(r"ISBN\s*:?", plain0(x)) else x for x in out]
     out = [x for x in out if x]
     out = buang_taqdim(out)
+    if b.get("ganti"):
+        out = ganti_bahagian(out, b["ganti"])
     # tajuk bab berulang (halaman pembuka bab + tajuk di halaman isi): simpan yang pertama sahaja
     out = [x for i, x in enumerate(out)
            if not (i and re.match(r"<h[2-5]", x) and re.match(r"<h[2-5]", out[i - 1])
@@ -541,7 +579,7 @@ def main(epub, slug, melayu=False, nota_dalam=False):
     conv.notes = {k: v for k, v in conv.notes.items() if k not in conv.cited or f'href="#{k}"' in teks}
     if nota_dalam:
         out = sisip_nota(out, conv.notes)
-    conv.toc = [t for t in conv.toc if any(f'id="{t[1]}"' in b for b in out)]
+    conv.toc = tajuk_toc([t for t in conv.toc if any(f'id="{t[1]}"' in x for x in out)], out)
 
     dest = ROOT / "site" / "buku" / slug
     dest.mkdir(parents=True, exist_ok=True)
