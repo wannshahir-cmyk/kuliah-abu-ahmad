@@ -68,6 +68,8 @@ BLOCK = {
     "Heading-2": "h3",
     "Heading-3": "h4",
     "heading-1": "h2",
+    "doc_Tajuk": "h2",
+    "doc_sub-tajuk": "h3",
     "Basic-Paragraph": "h2",  # tajuk besar berpusat (buku Arak): baris berturut-turut digabung
 }
 PCLASS = {
@@ -86,6 +88,7 @@ PCLASS = {
     "ayat---hadith-translation": "tr",
     "sumber-ayat-hadith": "ref",
     "doc_Body": "",
+    "doc_Tulisan-Biasa": "",
     "doc_Teks-Arab": "ar hadis",
     "doc_arab-tajuk": "ar",
     "doc_Terjemahan-Arab": "tr",
@@ -145,6 +148,20 @@ def buang_taqdim(blocks):
             end = next((k for k in range(i + 1, len(blocks)) if is_h2(blocks[k])), len(blocks))
             end = pre_heading(end) if end < len(blocks) else end
             drop.update(range(start, end))
+    # gambar taqdim yang kapsyennya ("Gambar Takdim Syeikhuna Abu Fairuz (1/3)") bersebelahan
+    kapsyen = {i for i, b in enumerate(blocks)
+               if not b.startswith("<figure") and BUANG.search(plain(b)) and re.search(r"gambar|ta[qk]dim", plain(b), re.I)}
+    for i, b in enumerate(blocks):
+        if not b.startswith("<figure"):
+            continue
+        j = i
+        while j > 0 and blocks[j - 1].startswith("<figure"):
+            j -= 1
+        k = i
+        while k + 1 < len(blocks) and blocks[k + 1].startswith("<figure"):
+            k += 1
+        if j - 1 in kapsyen or k + 1 in kapsyen:
+            drop.add(i)
     out = []
     for i, b in enumerate(blocks):
         if i in drop:
@@ -204,11 +221,14 @@ class Conv:
         # dulu ParaOverride-1 sentiasa dianggap berpusat; kini hanya jika CSS buku tidak mentakrifkannya
         self.p1_center = not re.search(r"p\.ParaOverride-1\s*\{[^}]*text-align", css)
         self._last_bp = None
+        # Basic-Paragraph berpusat = tajuk hanya jika buku tiada gaya tajuk lain (cth. Hukuman Musyrik ada doc_Tajuk)
+        self.bp_heading = not re.search(r"p\.doc_Tajuk\s*\{", css)
         self.center = {n for n, body in re.findall(r"p\.(ParaOverride-\d+)\s*\{([^}]*)\}", css)
                        if re.search(r"text-align(-last)?:center", body.replace(" ", ""))}
         self.toc = []
         self.ids = set()
         self.images = []
+        self.cited = set()  # nota yang dirujuk dalam teks asal
 
     def text(self, s):
         out = []
@@ -254,6 +274,7 @@ class Conv:
                     parts.append(inner)
             elif tag == "a" and "_idFootnoteLink" in cls:
                 fid = c.get("href", "").split("#")[-1]
+                self.cited.add(fid)
                 parts.append(f'<sup class="nr"><a id="{esc(c.get("id",""))}" href="#{esc(fid)}">{esc("".join(c.itertext()))}</a></sup>')
             elif tag == "a" and "_idFootnoteAnchor" in cls:
                 back = c.get("href", "").split("#")[-1]
@@ -296,7 +317,7 @@ class Conv:
                 if first in BLOCK and re.sub(r"<[^>]+>", "", body).strip().lower() == "isi kandungan":
                     continue  # isi kandungan cetak; laman web ada senarai sendiri
                 center = " c" if (self.p1_center and "ParaOverride-1" in cls) or any(x in self.center for x in cls.split()) else ""
-                if first == "Basic-Paragraph" and not any(x in self.center for x in cls.split()):
+                if first == "Basic-Paragraph" and not (self.bp_heading and any(x in self.center for x in cls.split())):
                     first = ""  # Basic-Paragraph tidak berpusat = perenggan biasa
                 if first in BLOCK:
                     h = BLOCK[first]
@@ -515,6 +536,9 @@ def main(epub, slug, melayu=False, nota_dalam=False):
                    and plain0(re.sub(r"<[^>]+>", " ", x)).split() == plain0(re.sub(r"<[^>]+>", " ", out[i - 1])).split())]
     out = susun_fasal(out)
     out = sambung_baris(out)
+    # nota yang perenggan rujukannya telah dibuang (cth. dalam taqdim) turut dibuang
+    teks = "\n".join(out)
+    conv.notes = {k: v for k, v in conv.notes.items() if k not in conv.cited or f'href="#{k}"' in teks}
     if nota_dalam:
         out = sisip_nota(out, conv.notes)
     conv.toc = [t for t in conv.toc if any(f'id="{t[1]}"' in b for b in out)]
