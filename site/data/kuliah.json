@@ -1611,6 +1611,40 @@
   "tg": "https://t.me/kuliahabuahmad/51"
  },
  {
+  "id": 225,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_29",
+   "surah_alhaaqah",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Haaqah 1-13",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2024-05-28",
+  "s": "tafsir",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-225/2024-05-28-surah-al-haaqah-1-13.mp3",
+  "tg": "https://t.me/kuliahabuahmad/225"
+ },
+ {
+  "id": 214,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_29",
+   "surah_almaarij",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Maarij 32-44",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2024-05-21",
+  "s": "tafsir",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-214/2024-05-21-surah-al-maarij-32-44.mp3",
+  "tg": "https://t.me/kuliahabuahmad/214"
+ },
+ {
   "id": 159,
   "bidang": "Ceramah Pengenalan Tentang Ilmu Tauhid",
   "tags": [
@@ -1626,6 +1660,23 @@
   "minit": 40,
   "audio": "https://archive.org/download/kuliahabuahmad-159/2024-05-17-rakaman-kuliah-ceramah-pengenalan-tentang-ilmu-tauhid.mp3",
   "tg": "https://t.me/kuliahabuahmad/159"
+ },
+ {
+  "id": 212,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_29",
+   "surah_almaarij",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Maarij 30-31",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2024-05-14",
+  "s": "tafsir",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-212/2024-05-14-surah-al-maarij-30-31.mp3",
+  "tg": "https://t.me/kuliahabuahmad/212"
  },
  {
   "id": 210,
