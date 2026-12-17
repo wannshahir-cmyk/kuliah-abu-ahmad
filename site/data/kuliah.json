@@ -1270,6 +1270,23 @@
   "tg": "https://t.me/kuliahabuahmad/83"
  },
  {
+  "id": 243,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_29",
+   "surah_almulk",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Mulk 1-3",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2024-08-13",
+  "s": "tafsir",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-243/2024-08-13-surah-al-mulk-1-3.mp3",
+  "tg": "https://t.me/kuliahabuahmad/243"
+ },
+ {
   "id": 81,
   "bidang": "Fiqah",
   "tags": [
@@ -1290,6 +1307,23 @@
   "minit": 48,
   "audio": "https://archive.org/download/kuliahabuahmad-81/2024-08-07-misk-al-khitam-syarh-umdat-al-ahkam-hal-57-60.mp3",
   "tg": "https://t.me/kuliahabuahmad/81"
+ },
+ {
+  "id": 241,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_29",
+   "surah_alqalam",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Qalam 42-52",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2024-08-06",
+  "s": "tafsir",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-241/2024-08-06-surah-al-qalam-42-52.mp3",
+  "tg": "https://t.me/kuliahabuahmad/241"
  },
  {
   "id": 169,
@@ -1331,6 +1365,23 @@
   "minit": 49,
   "audio": "https://archive.org/download/kuliahabuahmad-79/2024-07-31-misk-al-khitam-syarh-umdat-al-ahkam-hal-54-56.mp3",
   "tg": "https://t.me/kuliahabuahmad/79"
+ },
+ {
+  "id": 239,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_29",
+   "surah_alqalam",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Qalam 34-41",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2024-07-30",
+  "s": "tafsir",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-239/2024-07-30-surah-al-qalam-34-41.mp3",
+  "tg": "https://t.me/kuliahabuahmad/239"
  },
  {
   "id": 7,
