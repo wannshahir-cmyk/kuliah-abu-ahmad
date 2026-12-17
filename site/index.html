@@ -56,6 +56,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 .r2 .btn{background:transparent;border-color:#ffffff40;color:#fff}
 .r2 .btn.pri{background:var(--acc);border-color:var(--acc);color:#1b1404}
 @media(max-width:560px){.brand span{display:none}}
+@media(max-width:720px){
+html{scroll-padding-top:72px}
+
+.top{display:contents}
+.top .r1{position:sticky;top:0;z-index:5;background:var(--deep2);padding-block:6px;max-width:none}
+.brand img{width:34px;height:34px}
+.top nav button,.top nav a{padding:8px 9px}
+.r2{background:var(--deep2);color:#f8f2e4;max-width:none;padding-block:6px 10px}
+}
 
 .hero{padding-bottom:clamp(28px,4vw,48px)}
 .hero h1{font-size:clamp(2.4rem,6vw,3.6rem);color:var(--deep)}
@@ -192,17 +201,21 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
 .rk p{margin:0 0 10px}
 .wk a.pt,.nxt a.pt{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .wk li.on a.pt{color:#0b3d2c}
-.iq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:22px;align-items:stretch}
-.iq .box{display:flex;flex-direction:column;gap:8px;scroll-margin-top:130px}
-.iq .box h3{margin:0}
-.iq .box>p{margin:0;color:var(--mut);font-size:.9375rem}
-.iq .kk{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
-.iq .lk{border-top:1px solid var(--line);padding-top:8px}
-.iq .hr{font-weight:700;color:var(--accInk);font-size:.9375rem}
-.iq .pl2{font-weight:600}
-.iq .lk .link{min-height:36px;padding:4px 0}
-.iq .tg{margin-top:4px}
-.iq .btn.wa{margin-top:auto;align-self:flex-start}
+.kr{gap:14px;padding-top:18px}
+.kc{flex:0 0 min(86%,360px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.kc .kk{font-size:.6875rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}
+.kc h3{margin:0;font-size:1.125rem}
+.kc>p{margin:0;color:var(--mut);font-size:.9rem;line-height:1.5}
+.kw{display:flex;flex-direction:column;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:4px;font-size:.9rem;line-height:1.45}
+.kw b{color:var(--accInk)}
+.kw span{font-weight:600}
+.kw a{margin-top:6px;font-size:.8125rem;font-weight:600;color:var(--accInk);text-decoration:none}
+.kc .tg{gap:6px;margin:2px 0 8px}
+.kc .tg span{font-size:.75rem;padding:2px 10px;background:transparent}
+.kc .btn.wa{margin-top:auto;min-height:44px;font-size:.875rem}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg span{font-size:.8125rem;font-weight:600;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 12px}
+.btn.wa{margin-top:auto;align-self:flex-start}
 .iq .tg+.btn.wa{margin-top:auto}
 .tg{display:flex;flex-wrap:wrap;gap:8px}
 .tg span{font-size:.8125rem;font-weight:600;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 12px}
@@ -255,34 +268,43 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
 <section class="band" id="kelas">
   <div class="wrap">
     <h2>Kelas Pengajian</h2>
-    <p class="muted" style="margin:8px 0 0;max-width:40em">Selain kuliah kitab, Abu Ahmad juga membimbing kelas al-Quran dan bahasa Arab. Kelas-kelas ini tidak dirakam.</p>
-    <div class="iq">
-      <article class="box" id="iqra">
+    <p class="muted" style="margin:8px 0 0">Kelas al-Quran dan bahasa Arab bersama Abu Ahmad. Tidak dirakam.</p>
+    <div class="row kr" id="r-kelas">
+      <article class="kc" id="tahfiz">
+        <div class="kk">Al-Quran · kanak-kanak</div>
+        <h3>Tahfiz al-Quran</h3>
+        <p>Hafazan al-Quran untuk kanak-kanak. Ibu bapa sila hubungi dahulu.</p>
+        <div class="kw"><b>Ahad–Khamis · 8:30–10:15 pagi</b><span>Madrasah Darul Hadis Perlis (MADAH)</span><a href="https://maps.app.goo.gl/ZPK3YNAkBsPu6Y3Q7" target="_blank" rel="noopener">📍 Lihat lokasi</a></div>
+        <div class="tg"><span>Lelaki sahaja</span><span>7 hingga 14 tahun</span></div>
+        <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20mendaftarkan%20anak%20saya%20ke%20kelas%20tahfiz%20di%20Madrasah%20Darul%20Hadis%20Perlis%20%28MADAH%29." target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
+      </article>
+      <article class="kc" id="iqra">
         <div class="kk">Al-Quran · dewasa</div>
         <h3>Bimbingan al-Quran (Iqra')</h3>
-        <p>Belajar membaca al-Quran dari asas, bermula dengan Iqra' 1 hingga boleh membaca al-Quran. Sesuai untuk yang ingin belajar atau memperbaiki bacaan, termasuk warga emas.</p>
-        <div class="lk"><div class="hr">Isnin, Selasa, Rabu · selepas Asar</div><div class="pl2">Masjid Ali bin Abi Talib, Tok Kayaman</div><a class="link" href="https://maps.app.goo.gl/atJSQTcBnHoQfq999" target="_blank" rel="noopener">📍 Lihat lokasi</a></div><div class="lk"><div class="hr">Isnin, Rabu, Khamis · selepas Isyak</div><div class="pl2">Masjid Al-Hakam, Kok Kelang</div><a class="link" href="https://maps.app.goo.gl/jYc1yk5ydDT9qwFg6" target="_blank" rel="noopener">📍 Lihat lokasi</a></div>
-        <div class="tg"><span>Terbuka kepada orang baharu</span><span>Lelaki sahaja</span></div>
-        <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20menyertai%20kelas%20bimbingan%20al-Quran%20%28Iqra%27%29." target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
+        <p>Belajar membaca al-Quran dari Iqra' 1 hingga lancar, sesuai juga untuk warga emas.</p>
+        <div class="kw"><b>Isnin, Selasa, Rabu · selepas Asar</b><span>Masjid Ali bin Abi Talib, Tok Kayaman</span><a href="https://maps.app.goo.gl/atJSQTcBnHoQfq999" target="_blank" rel="noopener">📍 Lihat lokasi</a></div>
+        <div class="tg"><span>Orang baharu dialu-alukan</span><span>Lelaki sahaja</span></div>
+        <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20menyertai%20kelas%20bimbingan%20al-Quran%20%28Iqra%27%29%20di%20Masjid%20Ali%20bin%20Abi%20Talib%2C%20Tok%20Kayaman." target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
       </article>
-      <article class="box" id="tahfiz">
-        <div class="kk">Al-Quran · kanak-kanak</div>
-        <h3>Kelas Tahfiz</h3>
-        <p>Kelas hafazan al-Quran untuk kanak-kanak di bawah bimbingan Abu Ahmad. Ibu bapa yang berminat boleh hubungi terlebih dahulu.</p>
-        <div class="lk"><div class="hr">Ahad hingga Khamis · 8:30 hingga 10:15 pagi</div><div class="pl2">Madrasah Darul Hadis Perlis (MADAH)</div><a class="link" href="https://maps.app.goo.gl/ZPK3YNAkBsPu6Y3Q7" target="_blank" rel="noopener">📍 Lihat lokasi</a></div>
-        <div class="tg"><span>Lelaki sahaja</span><span>Umur 7 hingga 14 tahun</span><span>Jumaat dan Sabtu cuti</span></div>
-        <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20mendaftarkan%20anak%20saya%20ke%20kelas%20tahfiz%20di%20Madrasah%20Darul%20Hadis%20Perlis%20(MADAH)." target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
+      <article class="kc" id="iqra-kk">
+        <div class="kk">Al-Quran · dewasa</div>
+        <h3>Bimbingan al-Quran (Iqra')</h3>
+        <p>Belajar membaca al-Quran dari Iqra' 1 hingga lancar, sesuai juga untuk warga emas.</p>
+        <div class="kw"><b>Isnin, Rabu, Khamis · selepas Isyak</b><span>Masjid Al-Hakam, Kok Kelang</span><a href="https://maps.app.goo.gl/jYc1yk5ydDT9qwFg6" target="_blank" rel="noopener">📍 Lihat lokasi</a></div>
+        <div class="tg"><span>Orang baharu dialu-alukan</span><span>Lelaki sahaja</span></div>
+        <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20menyertai%20kelas%20bimbingan%20al-Quran%20%28Iqra%27%29%20di%20Masjid%20Al-Hakam%2C%20Kok%20Kelang." target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
       </article>
-      <article class="box" id="arab">
+      <article class="kc" id="arab">
         <div class="kk">Bahasa Arab</div>
         <h3>Durus al-Lughah (Madinah) Jilid 1</h3>
-        <p>Pengajian bahasa Arab menggunakan buku Madinah jilid 1, untuk pelajar universiti dan orang awam. Orang baharu sila hubungi dahulu supaya tahap dapat dinilai. Jika cukup peserta baharu, kelas baharu boleh dibuka.</p>
-        <div class="lk"><div class="hr">Isnin dan Rabu · selepas kelas al-Quran (Isyak)</div><div class="pl2">Masjid Al-Hakam, Kok Kelang</div><a class="link" href="https://maps.app.goo.gl/jYc1yk5ydDT9qwFg6" target="_blank" rel="noopener">📍 Lihat lokasi</a></div>
+        <p>Untuk pelajar universiti dan orang awam. Hubungi dahulu untuk semakan tahap.</p>
+        <div class="kw"><b>Isnin dan Rabu · selepas kelas al-Quran (Isyak)</b><span>Masjid Al-Hakam, Kok Kelang</span><a href="https://maps.app.goo.gl/jYc1yk5ydDT9qwFg6" target="_blank" rel="noopener">📍 Lihat lokasi</a></div>
         <div class="tg"><span>Lelaki sahaja</span><span>Tiada yuran tetap</span></div>
-        <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20menyertai%20kelas%20bahasa%20Arab%20%28buku%20Madinah%20jilid%201%29." target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
+        <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20menyertai%20kelas%20bahasa%20Arab%20%28buku%20Madinah%20jilid%201%29%20di%20Masjid%20Al-Hakam%2C%20Kok%20Kelang." target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
       </article>
     </div>
-    <p class="muted" style="margin-top:18px">Boleh juga telefon <a href="tel:+60194790952" style="font-weight:600;color:var(--accInk)">019-479 0952</a>.</p>
+    <div class="swipe"><button data-sw="kelas" data-dir="-1" aria-label="Sebelum">‹</button><button data-sw="kelas" data-dir="1" aria-label="Seterusnya">›</button><span>Seret untuk kelas lain</span></div>
+    <p class="note" style="margin-top:10px">Boleh juga telefon <a href="tel:+60194790952" style="font-weight:600;color:var(--accInk)">019-479 0952</a>.</p>
   </div>
 </section>
 
