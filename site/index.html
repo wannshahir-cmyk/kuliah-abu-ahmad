@@ -188,6 +188,10 @@ audio{width:100%;margin:14px 0 4px}
 .meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;font-size:.9375rem;margin:0}
 .meta dt{color:var(--mut)}.meta dd{margin:0}
 .acts2{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.beli{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.9375rem}
+.beli>span{color:var(--mut);margin-right:auto}
+.beli em{font-style:normal;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
 .tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:.875rem;min-height:40px}
 .tabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
@@ -370,7 +374,7 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
 </section>
 
 <footer class="band" style="padding-block:28px">
-  <div class="wrap"><a href="#utama">Utama</a><a href="#kuliah">Semua kuliah</a><p>Arkib rakaman kuliah kitab Abu Ahmad di Perlis.</p></div>
+  <div class="wrap"><a href="#utama">Utama</a><a href="#kuliah">Semua kuliah</a><a href="https://shopee.com.my/maktabahahmadpublisher" target="_blank" rel="noopener">Kedai buku (Shopee) ↗</a><p>Arkib rakaman kuliah kitab Abu Ahmad di Perlis.</p></div>
 </footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
@@ -453,6 +457,8 @@ let B=[];
 const bOf=k=>B.find(b=>b.k===k);
 const cover=b=>`<div class="cv">${safeUrl(b.kulit)||/^buku\//.test(b.kulit||'')?`<img src="${esc(b.kulit)}" alt="Kulit buku ${esc(b.t)}" loading="lazy">`:`<div class="ph"><b>${esc(b.t)}</b><small>Maktabah Ahmad Publisher</small></div>`}</div>`;
 const pdfUrl=b=>safeUrl(b.pdf)||(/^buku\//.test(b.pdf||'')?b.pdf:'');
+const WA_KEDAI='60194790952';
+const shopUrl=b=>/^https:\/\/shopee\.com\.my\//.test(b.shopee||'')?b.shopee:'';
 const bacaUrl=b=>/^buku\/[\w-]+\/$/.test(b.baca||'')?b.baca:'';
 const drawBooks=()=>{
  document.getElementById('books').innerHTML=B.filter(b=>b.st==='terbit').map(b=>`<button class="bk" data-bk="${esc(b.k)}">${cover(b)}<span class="tt">${esc(b.t)}</span><span class="st">${bacaUrl(b)||pdfUrl(b)?'Baca percuma':'Akan dimuat naik'}</span></button>`).join('');
@@ -462,6 +468,7 @@ const buku=b=>{if(!b)return;const u=pdfUrl(b);
  <dl class="meta" style="margin-top:12px">${b.asal?`<dt>Tajuk asal</dt><dd class="ar" style="text-align:start;font-size:1.25rem">${esc(b.asal).replace(/([\u060C\u061B\u061F])/g,'<span class="pk">$1</span>')}</dd>`:''}${b.pengarang?`<dt>Pengarang</dt><dd>${esc(b.pengarang)}</dd>`:''}${b.penterjemah?`<dt>Terjemahan</dt><dd>${esc(b.penterjemah)}</dd>`:''}${b.tahun?`<dt>Terbit</dt><dd>${esc(b.tahun)}</dd>`:''}${b.hlm?`<dt>Halaman</dt><dd>${esc(b.hlm)}</dd>`:''}<dt>Penerbit</dt><dd>Maktabah Ahmad Publisher</dd></dl></div></div>
  ${b.sinopsis?`<p style="margin:18px 0 0">${esc(b.sinopsis)}</p>`:''}
  <div class="acts2">${bacaUrl(b)?`<a class="btn pri" href="${esc(bacaUrl(b))}">Baca dalam talian</a>`:''}${u?`<a class="btn${bacaUrl(b)?'':' pri'}" href="${esc(u)}" target="_blank" rel="noopener">PDF</a>`:''}${!u&&!bacaUrl(b)?`<span class="btn" aria-disabled="true" style="opacity:.6">Akan dimuat naik</span>`:''}</div>
+ ${b.st==='terbit'?`<div class="beli"><span>Naskhah cetak</span>${shopUrl(b)&&b.stok!==false?`<a class="btn" href="${esc(shopUrl(b))}" target="_blank" rel="noopener">Beli di Shopee ↗</a>`:`<em>Tiada stok buat masa ini</em><a class="btn" href="https://wa.me/${WA_KEDAI}?text=${encodeURIComponent(`Assalamu'alaikum, saya berminat dengan naskhah cetak buku "${b.t}". Boleh saya tempah?`)}" target="_blank" rel="noopener">Tanya untuk tempahan</a>`}</div>`:''}
  <p class="note" style="margin-top:14px">Edaran percuma. Dilarang mencetak atau menjual tanpa izin bertulis Maktabah Ahmad Publisher.</p>`)};
 
 /* Data kuliah */
