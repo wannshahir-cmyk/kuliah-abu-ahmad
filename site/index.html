@@ -43,6 +43,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 .top{position:sticky;top:0;z-index:5;background:var(--deep2);color:#f8f2e4}
+/* Tutup ruang di atas kepala laman (bar alamat telus di iPhone) supaya isi tidak kelihatan di belakangnya */
+.top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--deep2);pointer-events:none}
 .top .r1{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);max-width:calc(1040px + 10vw);margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;margin-right:auto}
 .brand img{width:38px;height:38px;border-radius:9px;background:#fff}
@@ -61,6 +63,7 @@ html{scroll-padding-top:72px}
 
 .top{display:contents}
 .top .r1{position:sticky;top:0;z-index:5;background:var(--deep2);padding-block:6px;max-width:none}
+.top .r1::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--deep2);pointer-events:none}
 .brand img{width:34px;height:34px}
 .top nav button,.top nav a{padding:8px 9px}
 .r2{background:var(--deep2);color:#f8f2e4;max-width:none;padding-block:6px 10px}
