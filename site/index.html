@@ -189,15 +189,20 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
 .rk p{margin:0 0 10px}
 .wk a.pt,.nxt a.pt{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .wk li.on a.pt{color:#0b3d2c}
-.iq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px}
-.iq .box{display:flex;flex-direction:column;gap:6px}
+.iq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:22px;align-items:stretch}
+.iq .box{display:flex;flex-direction:column;gap:8px;scroll-margin-top:130px}
 .iq .box h3{margin:0}
-.iq .hr{font-weight:700;color:var(--accInk)}
-.iq .box p{margin:0}
-.iq .box .link{margin-top:auto;align-self:flex-start}
-.tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.iq .box>p{margin:0;color:var(--mut);font-size:.9375rem}
+.iq .kk{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.iq .lk{border-top:1px solid var(--line);padding-top:8px}
+.iq .hr{font-weight:700;color:var(--accInk);font-size:.9375rem}
+.iq .pl2{font-weight:600}
+.iq .lk .link{min-height:36px;padding:4px 0}
+.iq .tg{margin-top:4px}
+.iq .btn.wa{margin-top:auto;align-self:flex-start}
+.iq .tg+.btn.wa{margin-top:auto}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
 .tg span{font-size:.8125rem;font-weight:600;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 12px}
-.hub{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px}
 .btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
 </style>
 </head>
@@ -238,26 +243,43 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
         <button class="btn" data-open="jemput">Jemput rakan</button>
       </div>
       <p class="note" style="color:#a9c7b6;margin-top:16px">Semua kuliah bermula selepas solat Maghrib. Kuliah Selasa diadakan pada minggu pertama dan ketiga sahaja.</p>
-      <p class="note" style="margin-top:8px"><a href="#iqra" style="color:#f8f2e4;font-weight:600">Kelas bimbingan membaca al-Quran (Iqra') ↓</a></p>
+      <p class="note" style="margin-top:8px"><a href="#kelas" style="color:#f8f2e4;font-weight:600">Kelas al-Quran, tahfiz dan bahasa Arab ↓</a></p>
     </div>
     <ul class="wk" id="week" aria-label="Jadual mingguan"></ul>
   </div>
 </section>
 
-<section class="band" id="iqra">
+<section class="band" id="kelas">
   <div class="wrap">
-    <h2>Kelas Bimbingan al-Quran (Iqra')</h2>
-    <p class="muted" style="margin:8px 0 0;max-width:40em">Kelas membaca al-Quran dari asas, bermula dengan Iqra' 1, Iqra' 2, Iqra' 3 dan seterusnya sehingga boleh membaca al-Quran. Sesuai untuk yang ingin belajar atau memperbaiki bacaan, termasuk warga emas.</p>
-    <div class="tg"><span>Terbuka kepada orang baharu</span><span>Lelaki sahaja</span></div>
+    <h2>Kelas Pengajian</h2>
+    <p class="muted" style="margin:8px 0 0;max-width:40em">Selain kuliah kitab, Abu Ahmad juga membimbing kelas al-Quran dan bahasa Arab. Kelas-kelas ini tidak dirakam.</p>
     <div class="iq">
-      <div class="box"><div class="hr">Isnin, Selasa, Rabu · selepas Asar</div><h3>Masjid Ali bin Abi Talib, Tok Kayaman</h3><a class="link" href="https://maps.app.goo.gl/atJSQTcBnHoQfq999" target="_blank" rel="noopener">📍 Lihat lokasi di Google Maps</a></div>
-      <div class="box"><div class="hr">Isnin, Rabu, Khamis · selepas Isyak</div><h3>Masjid Al-Hakam, Kok Kelang</h3><a class="link" href="https://maps.app.goo.gl/jYc1yk5ydDT9qwFg6" target="_blank" rel="noopener">📍 Lihat lokasi di Google Maps</a></div>
+      <article class="box" id="iqra">
+        <div class="kk">Al-Quran · dewasa</div>
+        <h3>Bimbingan al-Quran (Iqra')</h3>
+        <p>Belajar membaca al-Quran dari asas, bermula dengan Iqra' 1 hingga boleh membaca al-Quran. Sesuai untuk yang ingin belajar atau memperbaiki bacaan, termasuk warga emas.</p>
+        <div class="lk"><div class="hr">Isnin, Selasa, Rabu · selepas Asar</div><div class="pl2">Masjid Ali bin Abi Talib, Tok Kayaman</div><a class="link" href="https://maps.app.goo.gl/atJSQTcBnHoQfq999" target="_blank" rel="noopener">📍 Lihat lokasi</a></div><div class="lk"><div class="hr">Isnin, Rabu, Khamis · selepas Isyak</div><div class="pl2">Masjid Al-Hakam, Kok Kelang</div><a class="link" href="https://maps.app.goo.gl/jYc1yk5ydDT9qwFg6" target="_blank" rel="noopener">📍 Lihat lokasi</a></div>
+        <div class="tg"><span>Terbuka kepada orang baharu</span><span>Lelaki sahaja</span></div>
+        <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20menyertai%20kelas%20bimbingan%20al-Quran%20%28Iqra%27%29." target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
+      </article>
+      <article class="box" id="tahfiz">
+        <div class="kk">Al-Quran · kanak-kanak</div>
+        <h3>Kelas Tahfiz</h3>
+        <p>Kelas hafazan al-Quran untuk kanak-kanak di bawah bimbingan Abu Ahmad. Ibu bapa yang berminat boleh hubungi terlebih dahulu.</p>
+        <div class="lk"><div class="hr">Ahad hingga Khamis · 8:30 hingga 10:15 pagi</div><div class="pl2">Madrasah Darul Hadis Perlis</div><a class="link" href="https://maps.app.goo.gl/ZPK3YNAkBsPu6Y3Q7" target="_blank" rel="noopener">📍 Lihat lokasi</a></div>
+        <div class="tg"><span>Umur 7 hingga 14 tahun</span><span>Jumaat dan Sabtu cuti</span></div>
+        <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20mendaftarkan%20anak%20saya%20ke%20kelas%20tahfiz%20di%20Madrasah%20Darul%20Hadis%20Perlis." target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
+      </article>
+      <article class="box" id="arab">
+        <div class="kk">Bahasa Arab</div>
+        <h3>Durus al-Lughah (Madinah) Jilid 1</h3>
+        <p>Pengajian bahasa Arab menggunakan buku Madinah jilid 1, untuk pelajar universiti dan orang awam. Orang baharu sila hubungi dahulu supaya tahap dapat dinilai. Jika cukup peserta baharu, kelas baharu boleh dibuka.</p>
+        <div class="lk"><div class="hr">Isnin dan Rabu · selepas kelas al-Quran (Isyak)</div><div class="pl2">Masjid Al-Hakam, Kok Kelang</div><a class="link" href="https://maps.app.goo.gl/jYc1yk5ydDT9qwFg6" target="_blank" rel="noopener">📍 Lihat lokasi</a></div>
+        <div class="tg"><span>Lelaki sahaja</span><span>Tiada yuran tetap</span></div>
+        <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20menyertai%20kelas%20bahasa%20Arab%20%28buku%20Madinah%20jilid%201%29." target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
+      </article>
     </div>
-    <div class="hub">
-      <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20menyertai%20kelas%20bimbingan%20al-Quran%20(Iqra%27)." target="_blank" rel="noopener">Hubungi melalui WhatsApp</a>
-      <span class="muted">atau telefon <a href="tel:+60194790952" style="font-weight:600;color:var(--accInk)">019-479 0952</a></span>
-    </div>
-    <p class="note" style="margin-top:12px">Kelas ini tidak dirakam.</p>
+    <p class="muted" style="margin-top:18px">Boleh juga telefon <a href="tel:+60194790952" style="font-weight:600;color:var(--accInk)">019-479 0952</a>.</p>
   </div>
 </section>
 
