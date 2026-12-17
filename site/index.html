@@ -187,6 +187,18 @@ audio{width:100%;margin:14px 0 4px}
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
 textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:inherit;min-height:130px}
 .rk p{margin:0 0 10px}
+.wk a.pt,.nxt a.pt{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.wk li.on a.pt{color:#0b3d2c}
+.iq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px}
+.iq .box{display:flex;flex-direction:column;gap:6px}
+.iq .box h3{margin:0}
+.iq .hr{font-weight:700;color:var(--accInk)}
+.iq .box p{margin:0}
+.iq .box .link{margin-top:auto;align-self:flex-start}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tg span{font-size:.8125rem;font-weight:600;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 12px}
+.hub{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px}
+.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
 </style>
 </head>
 <body>
@@ -226,8 +238,26 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
         <button class="btn" data-open="jemput">Jemput rakan</button>
       </div>
       <p class="note" style="color:#a9c7b6;margin-top:16px">Semua kuliah bermula selepas solat Maghrib. Kuliah Selasa diadakan pada minggu pertama dan ketiga sahaja.</p>
+      <p class="note" style="margin-top:8px"><a href="#iqra" style="color:#f8f2e4;font-weight:600">Kelas bimbingan membaca al-Quran (Iqra') ↓</a></p>
     </div>
     <ul class="wk" id="week" aria-label="Jadual mingguan"></ul>
+  </div>
+</section>
+
+<section class="band" id="iqra">
+  <div class="wrap">
+    <h2>Kelas Bimbingan al-Quran (Iqra')</h2>
+    <p class="muted" style="margin:8px 0 0;max-width:40em">Kelas membaca al-Quran dari asas, bermula dengan Iqra' 1, Iqra' 2, Iqra' 3 dan seterusnya sehingga boleh membaca al-Quran. Sesuai untuk yang ingin belajar atau memperbaiki bacaan, termasuk warga emas.</p>
+    <div class="tg"><span>Terbuka kepada orang baharu</span><span>Lelaki sahaja</span></div>
+    <div class="iq">
+      <div class="box"><div class="hr">Isnin, Selasa, Rabu · selepas Asar</div><h3>Masjid Ali bin Abi Talib, Tok Kayaman</h3><a class="link" href="https://maps.app.goo.gl/atJSQTcBnHoQfq999" target="_blank" rel="noopener">📍 Lihat lokasi di Google Maps</a></div>
+      <div class="box"><div class="hr">Isnin, Rabu, Khamis · selepas Isyak</div><h3>Masjid Al-Hakam, Kok Kelang</h3><a class="link" href="https://maps.app.goo.gl/jYc1yk5ydDT9qwFg6" target="_blank" rel="noopener">📍 Lihat lokasi di Google Maps</a></div>
+    </div>
+    <div class="hub">
+      <a class="btn wa" href="https://wa.me/60194790952?text=Assalamu%27alaikum%20Ustaz%2C%20saya%20berminat%20untuk%20menyertai%20kelas%20bimbingan%20al-Quran%20(Iqra%27)." target="_blank" rel="noopener">Hubungi melalui WhatsApp</a>
+      <span class="muted">atau telefon <a href="tel:+60194790952" style="font-weight:600;color:var(--accInk)">019-479 0952</a></span>
+    </div>
+    <p class="note" style="margin-top:12px">Kelas ini tidak dirakam.</p>
   </div>
 </section>
 
@@ -306,13 +336,13 @@ const CH='https://t.me/kuliahabuahmad';
 const SITE=(location.origin+location.pathname).replace(/index\.html$/,'').replace(/\/$/,'');
 /* Jadual mingguan. d: 0=Ahad … 6=Sabtu. w13: minggu pertama dan ketiga sahaja. */
 const W=[
- {d:0,k:"Riyadh as-Salihin",p:"Masjid Al-Mubarak, Tasoh"},
- {d:1,k:"Misk al-Khitam (Umdatul Ahkam)",p:"Masjid Al-Ridza, Panggas"},
- {d:2,k:"Tafsir Surah al-Fatihah",p:"Surau Ikram Muslimin, Taman Mas, Bukit Keteri",w13:1},
- {d:3,k:"Misk al-Khitam (Umdatul Ahkam)",p:"Masjid Al-Hakam, Kok Kelang"},
- {d:4,k:"Riyadh as-Salihin",p:"Masjid Ali bin Abi Talib, Tok Kayaman"},
- {d:5,k:"Tadabbur Surah al-Baqarah",p:"Masjid Ali bin Abi Talib, Tok Kayaman"},
- {d:6,k:"Tafsir Surah al-Hadid",p:"Masjid Al-Mustaghfirin, Bukit Chabang"}
+ {d:0,k:"Riyadh as-Salihin",p:"Masjid Al-Mubarak, Tasoh",m:"https://maps.app.goo.gl/Rk9YPACX6iTAGYfh8"},
+ {d:1,k:"Misk al-Khitam (Umdatul Ahkam)",p:"Masjid Al-Ridza, Panggas",m:"https://maps.app.goo.gl/cxqYXMFXuw4X6LEa6"},
+ {d:2,k:"Tafsir Surah al-Fatihah",p:"Surau Ikram Muslimin, Taman Mas, Bukit Keteri",m:"https://maps.app.goo.gl/DXqXnz51FSZ9wKhX8",w13:1},
+ {d:3,k:"Misk al-Khitam (Umdatul Ahkam)",p:"Masjid Al-Hakam, Kok Kelang",m:"https://maps.app.goo.gl/jYc1yk5ydDT9qwFg6"},
+ {d:4,k:"Riyadh as-Salihin",p:"Masjid Ali bin Abi Talib, Tok Kayaman",m:"https://maps.app.goo.gl/atJSQTcBnHoQfq999"},
+ {d:5,k:"Tadabbur Surah al-Baqarah",p:"Masjid Ali bin Abi Talib, Tok Kayaman",m:"https://maps.app.goo.gl/atJSQTcBnHoQfq999"},
+ {d:6,k:"Tafsir Surah al-Hadid",p:"Masjid Al-Mustaghfirin, Bukit Chabang",m:"https://maps.app.goo.gl/X9J19xukNRDtj6Ws5"}
 ];
 const GURU=[
  ["Yahya bin 'Ali al-Hajuri","Umum","https://www.sh-yahia.net/"],
@@ -352,8 +382,8 @@ const when=nd?(nd.toDateString()===now.toDateString()?'Malam ini':HARI[nd.getDay
 document.getElementById('nxTop').innerHTML=nx?`Kuliah seterusnya: <b>${esc(when)}</b>, selepas Maghrib`:'';
 document.getElementById('nxDay').textContent=when+', selepas Maghrib';
 document.getElementById('nxKitab').textContent=nx?nx.k:'';
-document.getElementById('nxPlace').textContent=nx?nx.p:'';
-document.getElementById('week').innerHTML=W.map(w=>`<li class="${w===nx?'on':''}"><b>${HARI[w.d]}</b><span>${esc(w.k)}<small>${esc(w.p)}${w.w13?' · minggu 1 & 3':''}</small></span></li>`).join('');
+document.getElementById('nxPlace').innerHTML=nx?esc(nx.p)+(nx.m?` · <a class="pt" href="${esc(nx.m)}" target="_blank" rel="noopener">📍 Lihat lokasi</a>`:''):'';
+document.getElementById('week').innerHTML=W.map(w=>`<li class="${w===nx?'on':''}"><b>${HARI[w.d]}</b><span>${esc(w.k)}<small>${esc(w.p)}${w.w13?' · minggu 1 & 3':''}${w.m?` · <a class="pt" href="${esc(w.m)}" target="_blank" rel="noopener" aria-label="Lokasi ${esc(w.p)} di Google Maps">📍 Peta</a>`:''}</small></span></li>`).join('');
 
 /* Paparan */
 let pref={fs:'16px',th:''};try{pref=Object.assign(pref,JSON.parse(localStorage.getItem('kaa-pref')||'{}'))}catch(e){}
