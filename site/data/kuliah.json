@@ -1,5 +1,27 @@
 [
  {
+  "id": 403,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_31_ua",
+   "hadis_32_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 184-187",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-06-25",
+  "s": "umdah",
+  "minit": 54,
+  "audio": "https://archive.org/download/kuliahabuahmad-403/2025-06-25-misk-al-khitam-syarh-umdat-al-ahkam-hal-184-187.mp3",
+  "tg": "https://t.me/kuliahabuahmad/403"
+ },
+ {
   "id": 387,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -14,6 +36,28 @@
   "minit": 49,
   "audio": "https://archive.org/download/kuliahabuahmad-387/2025-06-20-surah-al-baqarah-ayat-74-75.mp3",
   "tg": "https://t.me/kuliahabuahmad/387"
+ },
+ {
+  "id": 401,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_31_ua",
+   "hadis_32_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 181-184",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-06-18",
+  "s": "umdah",
+  "minit": 51,
+  "audio": "https://archive.org/download/kuliahabuahmad-401/2025-06-18-misk-al-khitam-syarh-umdat-al-ahkam-hal-181-184.mp3",
+  "tg": "https://t.me/kuliahabuahmad/401"
  },
  {
   "id": 385,
@@ -206,6 +250,25 @@
   "minit": 48,
   "audio": "https://archive.org/download/kuliahabuahmad-389/2025-05-07-misk-al-khitam-syarh-umdat-al-ahkam-hal-166-169.mp3",
   "tg": "https://t.me/kuliahabuahmad/389"
+ },
+ {
+  "id": 405,
+  "bidang": "Tauhid",
+  "tags": [
+   "bukit_keteri",
+   "fasal_6",
+   "mengenal_allah",
+   "tauhid"
+  ],
+  "tajuk": "Mengenal Allah Melalui Ilmu Tauhid",
+  "hal": "Hal. 57-59",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2025-05-06",
+  "s": "mengenal-allah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-405/2025-05-06-mengenal-allah-melalui-ilmu-tauhid-hal-57-59.mp3",
+  "tg": "https://t.me/kuliahabuahmad/405"
  },
  {
   "id": 307,
