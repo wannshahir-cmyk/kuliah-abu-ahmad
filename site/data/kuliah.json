@@ -32,6 +32,50 @@
   "tg": "https://t.me/kuliahabuahmad/385"
  },
  {
+  "id": 399,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_31_ua",
+   "hadis_32_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 178-181",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-06-11",
+  "s": "umdah",
+  "minit": 52,
+  "audio": "https://archive.org/download/kuliahabuahmad-399/2025-06-11-misk-al-khitam-syarh-umdat-al-ahkam-hal-178-181.mp3",
+  "tg": "https://t.me/kuliahabuahmad/399"
+ },
+ {
+  "id": 397,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_31_ua",
+   "hadis_32_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 175-178",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-06-04",
+  "s": "umdah",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-397/2025-06-04-misk-al-khitam-syarh-umdat-al-ahkam-hal-175-178.mp3",
+  "tg": "https://t.me/kuliahabuahmad/397"
+ },
+ {
   "id": 383,
   "bidang": "Tadabbur al-Quran",
   "tags": [
@@ -46,6 +90,27 @@
   "minit": 49,
   "audio": "https://archive.org/download/kuliahabuahmad-383/2025-05-30-surah-al-baqarah-ayat-67-73-fawaid.mp3",
   "tg": "https://t.me/kuliahabuahmad/383"
+ },
+ {
+  "id": 395,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_30_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 174-175",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-05-28",
+  "s": "umdah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-395/2025-05-28-misk-al-khitam-syarh-umdat-al-ahkam-hal-174-175.mp3",
+  "tg": "https://t.me/kuliahabuahmad/395"
  },
  {
   "id": 381,
