@@ -1,5 +1,53 @@
 [
  {
+  "id": 387,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 74-75",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-06-20",
+  "s": "baqarah",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-387/2025-06-20-surah-al-baqarah-ayat-74-75.mp3",
+  "tg": "https://t.me/kuliahabuahmad/387"
+ },
+ {
+  "id": 385,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 74",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-06-13",
+  "s": "baqarah",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-385/2025-06-13-surah-al-baqarah-ayat-74.mp3",
+  "tg": "https://t.me/kuliahabuahmad/385"
+ },
+ {
+  "id": 383,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 67-73 (Fawaid)",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-05-30",
+  "s": "baqarah",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-383/2025-05-30-surah-al-baqarah-ayat-67-73-fawaid.mp3",
+  "tg": "https://t.me/kuliahabuahmad/383"
+ },
+ {
   "id": 381,
   "bidang": "Tadabbur al-Quran",
   "tags": [
