@@ -1,5 +1,37 @@
 [
  {
+  "id": 381,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 67-73",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-05-23",
+  "s": "baqarah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-381/2025-05-23-surah-al-baqarah-ayat-67-73.mp3",
+  "tg": "https://t.me/kuliahabuahmad/381"
+ },
+ {
+  "id": 379,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 64-66",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-05-16",
+  "s": "baqarah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-379/2025-05-16-surah-al-baqarah-ayat-64-66.mp3",
+  "tg": "https://t.me/kuliahabuahmad/379"
+ },
+ {
   "id": 307,
   "bidang": "Tafsir Al-Quran",
   "tags": [
@@ -52,6 +84,25 @@
   "minit": 48,
   "audio": "https://archive.org/download/kuliahabuahmad-155/2025-04-30-misk-al-khitam-syarh-umdat-al-ahkam-hal-164-166.mp3",
   "tg": "https://t.me/kuliahabuahmad/155"
+ },
+ {
+  "id": 373,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_larangan_bidaah",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 6) Bab Larangan Daripada Bidaah Dan Muhdathat",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-04-27",
+  "s": "riyadh",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-373/2025-04-27-riyadh-as-salihin-kuliah-6-bab-larangan-daripada-bidaah-dan-.mp3",
+  "tg": "https://t.me/kuliahabuahmad/373"
  },
  {
   "id": 305,
