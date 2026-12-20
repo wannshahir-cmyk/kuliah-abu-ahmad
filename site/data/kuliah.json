@@ -1,5 +1,57 @@
 [
  {
+  "id": 457,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_mensunnahkan_sunnah_yang_baik",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 6) Bab Tentang Orang Yang Mensunnahkan Sunnah Yang Baik Dan Buruk",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-06-29",
+  "s": "riyadh",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-457/2025-06-29-riyadh-as-salihin-kuliah-6-bab-tentang-orang-yang-mensunnahk.mp3",
+  "tg": "https://t.me/kuliahabuahmad/457"
+ },
+ {
+  "id": 455,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_assaff",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah as-Saff ayat 4",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-06-28",
+  "s": "tafsir",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-455/2025-06-28-surah-as-saff-ayat-4.mp3",
+  "tg": "https://t.me/kuliahabuahmad/455"
+ },
+ {
+  "id": 451,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 76-78",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-06-27",
+  "s": "baqarah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-451/2025-06-27-surah-al-baqarah-ayat-76-78.mp3",
+  "tg": "https://t.me/kuliahabuahmad/451"
+ },
+ {
   "id": 449,
   "bidang": "Hadis",
   "tags": [
