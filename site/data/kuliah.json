@@ -1,5 +1,62 @@
 [
  {
+  "id": 545,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_34_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 195-196",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-07-30",
+  "s": "umdah",
+  "minit": 41,
+  "audio": "https://archive.org/download/kuliahabuahmad-545/2025-07-30-misk-al-khitam-syarh-umdat-al-ahkam-hal-195-196.mp3",
+  "tg": "https://t.me/kuliahabuahmad/545"
+ },
+ {
+  "id": 543,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_memberi_petunjuk_kepada_kebaikan",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 4) Bab Tentang Memberi Petunjuk Kepada Kebaikan Dan Menyeru Kepada Hidayah Atau Kesesatan",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-07-27",
+  "s": "riyadh",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-543/2025-07-27-riyadh-as-salihin-kuliah-4-bab-tentang-memberi-petunjuk-kepa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/543"
+ },
+ {
+  "id": 541,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_assaff",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah as-Saff ayat 9-11",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-07-26",
+  "s": "tafsir",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-541/2025-07-26-surah-as-saff-ayat-9-11.mp3",
+  "tg": "https://t.me/kuliahabuahmad/541"
+ },
+ {
   "id": 539,
   "bidang": "Tadabbur al-Quran",
   "tags": [
