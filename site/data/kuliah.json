@@ -263,6 +263,25 @@
   "tg": "https://t.me/kuliahabuahmad/383"
  },
  {
+  "id": 443,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_wasiat_kaum_wanita",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 5) Bab Wasiat Untuk Berbuat Baik Kepada Kaum Wanita",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-05-29",
+  "s": "riyadh-khamis",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-443/2025-05-29-riyadh-as-salihin-kuliah-5-bab-wasiat-untuk-berbuat-baik-kep.mp3",
+  "tg": "https://t.me/kuliahabuahmad/443"
+ },
+ {
   "id": 395,
   "bidang": "Fiqah",
   "tags": [
@@ -428,6 +447,25 @@
   "tg": "https://t.me/kuliahabuahmad/379"
  },
  {
+  "id": 441,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_wasiat_kaum_wanita",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 4) Bab Wasiat Untuk Berbuat Baik Kepada Kaum Wanita",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-05-15",
+  "s": "riyadh-khamis",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-441/2025-05-15-riyadh-as-salihin-kuliah-4-bab-wasiat-untuk-berbuat-baik-kep.mp3",
+  "tg": "https://t.me/kuliahabuahmad/441"
+ },
+ {
   "id": 391,
   "bidang": "Fiqah",
   "tags": [
@@ -447,6 +485,25 @@
   "minit": 48,
   "audio": "https://archive.org/download/kuliahabuahmad-391/2025-05-14-misk-al-khitam-syarh-umdat-al-ahkam-hal-169-171.mp3",
   "tg": "https://t.me/kuliahabuahmad/391"
+ },
+ {
+  "id": 439,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_wasiat_kaum_wanita",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 3) Bab Wasiat Untuk Berbuat Baik Kepada Kaum Wanita",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-05-08",
+  "s": "riyadh-khamis",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-439/2025-05-08-riyadh-as-salihin-kuliah-3-bab-wasiat-untuk-berbuat-baik-kep.mp3",
+  "tg": "https://t.me/kuliahabuahmad/439"
  },
  {
   "id": 389,
@@ -1974,6 +2031,28 @@
   "tg": "https://t.me/kuliahabuahmad/183"
  },
  {
+  "id": 109,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_11_ua",
+   "hadis_12_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 98-103",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2024-11-13",
+  "s": "umdah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-109/2024-10-13-misk-al-khitam-syarh-umdat-al-ahkam-hal-98-103.mp3",
+  "tg": "https://t.me/kuliahabuahmad/109"
+ },
+ {
   "id": 269,
   "bidang": "Tafsir Al-Quran",
   "tags": [
@@ -2269,28 +2348,6 @@
   "minit": 43,
   "audio": "https://archive.org/download/kuliahabuahmad-327/2024-10-13-riyadh-as-salihin-kuliah-9-bab-perintah-menjaga-sunnah-dan-a.mp3",
   "tg": "https://t.me/kuliahabuahmad/327"
- },
- {
-  "id": 109,
-  "bidang": "Fiqah",
-  "tags": [
-   "fiqah",
-   "hadis_11_ua",
-   "hadis_12_ua",
-   "kitab_taharah",
-   "kok_kelang",
-   "miskul_khitam"
-  ],
-  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
-  "hal": "Hal. 98-103",
-  "bab": "Kitab Taharah",
-  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
-  "tempat": "Masjid Al-Hakam, Kok Kelang",
-  "d": "2024-11-13",
-  "s": "umdah",
-  "minit": 48,
-  "audio": "https://archive.org/download/kuliahabuahmad-109/2024-10-13-misk-al-khitam-syarh-umdat-al-ahkam-hal-98-103.mp3",
-  "tg": "https://t.me/kuliahabuahmad/109"
  },
  {
   "id": 13,
