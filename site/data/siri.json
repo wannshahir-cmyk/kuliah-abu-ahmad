@@ -18,7 +18,8 @@
     "kata": [
       "riyadh",
       "riyadhus"
-    ]
+    ],
+    "kumpul": "bab"
   },
   {
     "k": "umdah-isnin",
@@ -43,7 +44,8 @@
       "misk al-khitam",
       "umdat al-ahkam",
       "umdatul ahkam"
-    ]
+    ],
+    "kumpul": "hadis"
   },
   {
     "k": "fatihah",
@@ -97,7 +99,8 @@
       "misk al-khitam",
       "umdat al-ahkam",
       "umdatul ahkam"
-    ]
+    ],
+    "kumpul": "hadis"
   },
   {
     "k": "riyadh-khamis",
@@ -121,7 +124,8 @@
     "kata": [
       "riyadh",
       "riyadhus"
-    ]
+    ],
+    "kumpul": "bab"
   },
   {
     "k": "baqarah",

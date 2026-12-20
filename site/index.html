@@ -110,6 +110,16 @@ html{scroll-padding-top:72px}
 .ser .bh small{font-weight:400;color:var(--mut)}
 .ol .olh{list-style:none;font-weight:700;color:var(--accInk);padding:16px 0 4px;border-bottom:1px solid var(--line)}
 .ol .olh:first-child{padding-top:4px}
+.ol details{border-bottom:1px solid var(--line)}
+.ol summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px 0;min-height:44px}
+.ol summary::-webkit-details-marker{display:none}
+.ol summary b{color:inherit;font-weight:600;line-height:1.35}
+.ol summary small{grid-column:1;font-size:.8125rem;color:var(--mut)}
+.ol summary::after{content:'›';grid-row:1/3;grid-column:2;color:var(--mut);font-size:1.3rem;transition:transform .15s}
+.ol details[open]>summary::after{transform:rotate(90deg)}
+.ol details[open]>summary b{color:var(--accInk)}
+.ol details ol{list-style:none;margin:0 0 8px;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.ol details li:last-child button{border-bottom:0}
 .row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 6px;scrollbar-width:thin}
 .card{flex:0 0 min(78%,300px);scroll-snap-align:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-content:start}
 .card:hover{border-color:var(--deep)}
@@ -505,10 +515,33 @@ const lec=x=>{if(!x)return;const d=pd(x.d),s=sOf(x.s),tg=safeUrl(x.tg)||CH,au=sa
  <dl class="meta" style="margin-top:14px"><dt>Tarikh</dt><dd>${HARI[d.getDay()]}, ${md(d)}${hij(d)?'<br>'+esc(hij(d)):''}</dd>${x.tempat?`<dt>Tempat</dt><dd>${esc(x.tempat)}</dd>`:''}<dt>Kitab</dt><dd>${esc(x.tajuk)}${x.pengarang?'<br>'+esc(x.pengarang):''}</dd></dl>
  ${rk?`<h4 style="margin:20px 0 6px">Ringkasan faedah</h4><div class="rk">${rk.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}
  <div class="acts2"><a class="btn pri" href="${esc(tg)}">Buka di Telegram</a>${nota?`<a class="btn" href="${esc(nota)}">Nota PDF</a>`:''}<button class="btn" data-share="${x.id}">Kongsi kuliah ini</button></div>`)};
+/* Kumpulan dalam "Semua kuliah": ikut bab (Riyadh) atau kitab > hadis (Umdah) */
+const babOf=x=>{const t=[x.hal,x.bab].filter(Boolean).join(' & ').replace(/\(\s*kuliah\s*\d+\s*\)/ig,' ');
+ const r=[];t.split(/\s*(?:,|&|\+|\/|\bdan\b)\s*(?=bab\b)/i).forEach(b=>{b=b.replace(/\s+/g,' ').trim();if(/^bab\b/i.test(b)&&!r.some(y=>y.toLowerCase()===b.toLowerCase()))r.push(b)});return r};
+const hadOf=x=>{const r=new Set;(x.tags||[]).forEach(t=>{const m=/^hadis_(\d+)(?:_(\d+))?_/.exec(t+'_');if(m){const a=+m[1],b=m[2]&&+m[2]>a&&+m[2]-a<20?+m[2]:a;for(let i=a;i<=b;i++)r.add(i)}});
+ [x.hal,x.bab].join(' ').replace(/hadis\s*(?:no\.?\s*)?(\d+)(?:\s*[-–]\s*(\d+))?/ig,(_,a,b)=>{a=+a;b=b&&+b>a&&+b-a<20?+b:a;for(let i=a;i<=b;i++)r.add(i)});return[...r].sort((a,b)=>a-b)};
+const kitOf=x=>{if(/^kitab\b/i.test(x.bab||''))return x.bab.trim();const t=(x.tags||[]).find(t=>/^kitab_/.test(t));return t?'Kitab '+t.slice(6).split('_').map(w=>w[0].toUpperCase()+w.slice(1)).join(' '):''};
+const rng=a=>a.length>1?a[0]+'–'+a[a.length-1]:''+a[0];
+const halR=it=>{const n=[];it.forEach(x=>{const m=/hal\.?\s*(\d+)(?:\s*[-–]\s*(\d+))?/i.exec(x.hal||'');if(m)n.push(+m[1],+(m[2]||m[1]))});return n.length?'Hal. '+Math.min(...n)+(Math.max(...n)>Math.min(...n)?'–'+Math.max(...n):''):''};
+const kumpul=(s,it)=>{const lain=[];
+ if(s.kumpul==='bab'){const G=[];it.forEach(x=>{const bs=babOf(x);if(!bs.length)return lain.push(x);bs.forEach(b=>{let g=G.find(g=>g.k===b.toLowerCase());if(!g)G.push(g={k:b.toLowerCase(),n:b,it:[]});g.it.push(x)})});
+  const K=[{h:'',gs:G.map(g=>({n:g.n,it:g.it}))}];if(lain.length)K.push({h:'',gs:[{n:'Lain-lain',it:lain}]});return K}
+ const H=new Map,kit=new Map,ko=[];
+ it.forEach(x=>{const hs=hadOf(x),k=kitOf(x)||'Kitab lain';if(!hs.length)return lain.push(x);if(!ko.includes(k))ko.push(k);hs.forEach(n=>{if(!H.has(n)){H.set(n,[]);kit.set(n,k)}H.get(n).push(x)})});
+ const nums=[...H.keys()].sort((a,b)=>a-b),gs=[];
+ nums.forEach(n=>{const l=gs[gs.length-1],ids=H.get(n).map(x=>x.id).join();if(l&&l.ids===ids&&l.ns[l.ns.length-1]===n-1&&l.k===kit.get(n))l.ns.push(n);else gs.push({ns:[n],ids,k:kit.get(n),it:H.get(n)})});
+ const K=ko.map(k=>({h:k,gs:gs.filter(g=>g.k===k).map(g=>({n:'Hadis '+rng(g.ns),sub:halR(g.it),it:g.it}))})).filter(k=>k.gs.length);
+ if(lain.length)K.push({h:'Lain-lain',gs:[{n:'Kuliah tanpa nombor hadis',it:lain}]});return K};
+const allRow=(x,n,lbl)=>`<li><button data-l="${x.id}"><b>${n}</b><span><span style="font-weight:600">${esc(lbl)}</span><br><span class="note">${md(pd(x.d))}</span></span><span aria-hidden="true">›</span></button></li>`;
+const kuliahNo=x=>{const m=/\(\s*(kuliah\s*\d+)\s*\)/i.exec(x.hal||'');return m?m[1].replace(/^k/,'K'):noOf(x)};
 const all=k=>{const tabs=S.filter(s=>L.some(x=>x.s===s.k)).map(s=>`<button role="tab" data-tab="${esc(s.k)}" aria-selected="${s.k===k}">${esc(s.n)}</button>`).join('');
  const s=sOf(k),it=L.filter(x=>x.s===k).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id-b.id);
+ const hd=`<div class="tabs" role="tablist">${tabs}</div>${s.hari||s.tempat?`<p class="note" style="margin:0 0 8px">${[s.hari,s.tempat,s.jadual].filter(Boolean).map(esc).join(' · ')}</p>`:''}`;
+ if(s.kumpul){const no=new Map(it.map((x,i)=>[x.id,i+1])),K=kumpul(s,it),fl=K.flatMap(k=>k.gs),cur=[...fl].reverse().find(g=>g.n!=='Lain-lain'&&!g.n.startsWith('Kuliah tanpa'));
+  open('Semua kuliah',hd+`<ol class="ol">${K.map(kk=>(kk.h?`<li class="olh">${esc(kk.h)}</li>`:'')+kk.gs.map(g=>{const op=g===cur||fl.length===1;
+   return `<li><details${op?' open':''}><summary><b>${esc(g.n)}</b><small>${g.it.length} kuliah${g.sub?' · '+esc(g.sub):''}</small></summary><ol>${g.it.map(x=>allRow(x,no.get(x.id),s.kumpul==='bab'?kuliahNo(x)+(babOf(x).length>1?' · '+babOf(x).length+' bab':''):noOf(x))).join('')}</ol></details></li>`}).join('')).join('')}</ol>`);return}
  const gs=groups(s,it);let n=0;
- open('Semua kuliah',`<div class="tabs" role="tablist">${tabs}</div>${s.hari||s.tempat?`<p class="note" style="margin:0 0 8px">${[s.hari,s.tempat,s.jadual].filter(Boolean).map(esc).join(' · ')}</p>`:''}<ol class="ol">${gs.map(g=>(g.n?`<li class="olh">${esc(g.n)}</li>`:'')+g.it.map(x=>`<li><button data-l="${x.id}"><b>${++n}</b><span><span style="font-weight:600">${esc(noOf(x))}</span> · ${esc(ttOf(x))}<br><span class="note">${md(pd(x.d))}</span></span><span aria-hidden="true">›</span></button></li>`).join('')).join('')}</ol>`)};
+ open('Semua kuliah',hd+`<ol class="ol">${gs.map(g=>(g.n?`<li class="olh">${esc(g.n)}</li>`:'')+g.it.map(x=>`<li><button data-l="${x.id}"><b>${++n}</b><span><span style="font-weight:600">${esc(noOf(x))}</span> · ${esc(ttOf(x))}<br><span class="note">${md(pd(x.d))}</span></span><span aria-hidden="true">›</span></button></li>`).join('')).join('')}</ol>`)};
 const byId=id=>L.find(x=>x.id===+id);
 const fromHash=()=>{const m=/^#k(\d+)$/.exec(location.hash);if(m)lec(byId(m[1]))};
 
