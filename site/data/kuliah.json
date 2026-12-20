@@ -1,5 +1,61 @@
 [
  {
+  "id": 539,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 83",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-07-25",
+  "s": "baqarah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-539/2025-07-25-surah-al-baqarah-ayat-83.mp3",
+  "tg": "https://t.me/kuliahabuahmad/539"
+ },
+ {
+  "id": 537,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_hak_suami",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 2) Bab Hak Suami Ke Atas Isteri",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-07-24",
+  "s": "riyadh-khamis",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-537/2025-07-24-riyadh-as-salihin-kuliah-2-bab-hak-suami-ke-atas-isteri.mp3",
+  "tg": "https://t.me/kuliahabuahmad/537"
+ },
+ {
+  "id": 535,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_33_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 193-194",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-07-23",
+  "s": "umdah",
+  "minit": 54,
+  "audio": "https://archive.org/download/kuliahabuahmad-535/2025-07-23-misk-al-khitam-syarh-umdat-al-ahkam-hal-193-194.mp3",
+  "tg": "https://t.me/kuliahabuahmad/535"
+ },
+ {
   "id": 513,
   "bidang": "Hadis",
   "tags": [
