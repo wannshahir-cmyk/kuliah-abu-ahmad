@@ -1,5 +1,40 @@
 [
  {
+  "id": 549,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 83-85",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-08-01",
+  "s": "baqarah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-549/2025-08-01-surah-al-baqarah-ayat-83-85.mp3",
+  "tg": "https://t.me/kuliahabuahmad/549"
+ },
+ {
+  "id": 547,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_hak_suami",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 3) Bab Hak Suami Ke Atas Isteri",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-07-31",
+  "s": "riyadh-khamis",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-547/2025-07-31-riyadh-as-salihin-kuliah-3-bab-hak-suami-ke-atas-isteri.mp3",
+  "tg": "https://t.me/kuliahabuahmad/547"
+ },
+ {
   "id": 545,
   "bidang": "Fiqah",
   "tags": [
