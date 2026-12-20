@@ -1,5 +1,57 @@
 [
  {
+  "id": 490,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_assaff",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah as-Saff ayat 6",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-07-12",
+  "s": "tafsir",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-490/2025-07-12-surah-as-saff-ayat-6.mp3",
+  "tg": "https://t.me/kuliahabuahmad/490"
+ },
+ {
+  "id": 488,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 80",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-07-11",
+  "s": "baqarah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-488/2025-07-11-surah-al-baqarah-ayat-80.mp3",
+  "tg": "https://t.me/kuliahabuahmad/488"
+ },
+ {
+  "id": 486,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_hak_suami",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 1) Bab Hak Suami Ke Atas Isteri",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-07-10",
+  "s": "riyadh-khamis",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-486/2025-07-10-riyadh-as-salihin-kuliah-1-bab-hak-suami-ke-atas-isteri.mp3",
+  "tg": "https://t.me/kuliahabuahmad/486"
+ },
+ {
   "id": 479,
   "bidang": "Hadis",
   "tags": [
