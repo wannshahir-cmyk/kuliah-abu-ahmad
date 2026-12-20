@@ -1,5 +1,57 @@
 [
  {
+  "id": 513,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_memberi_petunjuk_kepada_kebaikan",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 3) Bab Tentang Memberi Petunjuk Kepada Kebaikan Dan Menyeru Kepada Hidayah Atau Kesesatan",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-07-20",
+  "s": "riyadh",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-513/2025-07-20-riyadh-as-salihin-kuliah-3-bab-tentang-memberi-petunjuk-kepa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/513"
+ },
+ {
+  "id": 511,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_assaff",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah as-Saff ayat 7-8",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-07-19",
+  "s": "tafsir",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-511/2025-07-19-surah-as-saff-ayat-7-8.mp3",
+  "tg": "https://t.me/kuliahabuahmad/511"
+ },
+ {
+  "id": 509,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 81-82",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-07-18",
+  "s": "baqarah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-509/2025-07-18-surah-al-baqarah-ayat-81-82.mp3",
+  "tg": "https://t.me/kuliahabuahmad/509"
+ },
+ {
   "id": 502,
   "bidang": "Fiqah",
   "tags": [
