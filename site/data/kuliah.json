@@ -1,5 +1,66 @@
 [
  {
+  "id": 502,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_31_ua",
+   "hadis_32_ua",
+   "hadis_33_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 190-193",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-07-16",
+  "s": "umdah",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-502/2025-07-16-misk-al-khitam-syarh-umdat-al-ahkam-hal-190-193.mp3",
+  "tg": "https://t.me/kuliahabuahmad/502"
+ },
+ {
+  "id": 500,
+  "bidang": "Tauhid",
+  "tags": [
+   "bukit_keteri",
+   "fasal_7",
+   "mengenal_allah",
+   "tauhid"
+  ],
+  "tajuk": "Mengenal Allah Melalui Ilmu Tauhid",
+  "hal": "Hal. 69-70",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2025-07-15",
+  "s": "mengenal-allah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-500/2025-07-15-mengenal-allah-melalui-ilmu-tauhid-hal-69-70.mp3",
+  "tg": "https://t.me/kuliahabuahmad/500"
+ },
+ {
+  "id": 492,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_memberi_petunjuk_kepada_kebaikan",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 2) Bab Tentang Memberi Petunjuk Kepada Kebaikan Dan Menyeru Kepada Hidayah Atau Kesesatan",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-07-13",
+  "s": "riyadh",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-492/2025-07-13-riyadh-as-salihin-kuliah-2-bab-tentang-memberi-petunjuk-kepa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/492"
+ },
+ {
   "id": 490,
   "bidang": "Tafsir Al-Quran",
   "tags": [
