@@ -1,5 +1,24 @@
 [
  {
+  "id": 449,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_wasiat_kaum_wanita",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 8) Bab Wasiat Untuk Berbuat Baik Kepada Kaum Wanita",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-06-26",
+  "s": "riyadh-khamis",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-449/2025-06-26-riyadh-as-salihin-kuliah-8-bab-wasiat-untuk-berbuat-baik-kep.mp3",
+  "tg": "https://t.me/kuliahabuahmad/449"
+ },
+ {
   "id": 403,
   "bidang": "Fiqah",
   "tags": [
@@ -74,6 +93,25 @@
   "tg": "https://t.me/kuliahabuahmad/387"
  },
  {
+  "id": 447,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_wasiat_kaum_wanita",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 7) Bab Wasiat Untuk Berbuat Baik Kepada Kaum Wanita",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-06-19",
+  "s": "riyadh-khamis",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-447/2025-06-19-riyadh-as-salihin-kuliah-7-bab-wasiat-untuk-berbuat-baik-kep.mp3",
+  "tg": "https://t.me/kuliahabuahmad/447"
+ },
+ {
   "id": 401,
   "bidang": "Fiqah",
   "tags": [
@@ -146,6 +184,25 @@
   "minit": 50,
   "audio": "https://archive.org/download/kuliahabuahmad-385/2025-06-13-surah-al-baqarah-ayat-74.mp3",
   "tg": "https://t.me/kuliahabuahmad/385"
+ },
+ {
+  "id": 445,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_wasiat_kaum_wanita",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 6) Bab Wasiat Untuk Berbuat Baik Kepada Kaum Wanita",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-06-12",
+  "s": "riyadh-khamis",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-445/2025-06-12-riyadh-as-salihin-kuliah-6-bab-wasiat-untuk-berbuat-baik-kep.mp3",
+  "tg": "https://t.me/kuliahabuahmad/445"
  },
  {
   "id": 399,
