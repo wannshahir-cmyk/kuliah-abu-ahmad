@@ -1,5 +1,22 @@
 [
  {
+  "id": 551,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_assaff",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah as-Saff ayat 11-13",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-08-02",
+  "s": "tafsir",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-551/2025-08-02-surah-as-saff-ayat-11-13.mp3",
+  "tg": "https://t.me/kuliahabuahmad/551"
+ },
+ {
   "id": 549,
   "bidang": "Tadabbur al-Quran",
   "tags": [
