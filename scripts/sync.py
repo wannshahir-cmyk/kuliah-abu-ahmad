@@ -138,6 +138,10 @@ def slug(s):
     return s[:60] or "kuliah"
 
 
+def link_of(mid):
+    return f"https://t.me/{CHANNEL}/{mid}"
+
+
 def is_audio(msg):
     f = msg.file
     if not f:
@@ -190,6 +194,21 @@ class SlowDown(Exception):
     pass
 
 
+async def download(client, m, path):
+    """Muat turun audio dari Telegram. Jika cara biasa gagal, cuba sekali lagi
+    dengan cebisan lebih kecil. Pulangkan None jika kedua-duanya gagal."""
+    try:
+        return await client.download_media(m, file=path)
+    except Exception as e:  # noqa: BLE001
+        print(f"   muat turun gagal ({type(e).__name__}); cuba cara kedua…", flush=True)
+    try:
+        await client.download_file(m.media.document, path, part_size_kb=128)
+        return path
+    except Exception as e:  # noqa: BLE001
+        print(f"   cara kedua pun gagal ({type(e).__name__}).", flush=True)
+        return None
+
+
 def safe_upload(*a):
     """Muat naik; jika Archive.org minta perlahan, berhenti dengan baik untuk larian ini."""
     try:
@@ -240,6 +259,7 @@ async def main():
 
     # 2. Rakaman baharu (paling lama dahulu).
     done = 0
+    fails = 0
     async for m in client.iter_messages(CHANNEL, min_id=state["last_id"], reverse=True):
         if done >= MAX_ITEMS:
             break
@@ -255,9 +275,27 @@ async def main():
         fname = f"{info['d']}-{slug(info['tajuk'] + ' ' + info.get('hal', ''))}.mp3"
         print(f"#{m.id}: {info['tajuk']} ({info['d']}) → {ident}/{fname}", flush=True)
         with tempfile.TemporaryDirectory() as tmp:
-            src = await client.download_media(m, file=os.path.join(tmp, "asal"))
+            src = await download(client, m, os.path.join(tmp, "asal"))
             out = Path(tmp) / fname
-            minit = compress(src, str(out))
+            try:
+                if not src:
+                    raise RuntimeError("tiada fail")
+                minit = compress(src, str(out))
+            except Exception:  # noqa: BLE001
+                if fails:
+                    # Dua gagal dalam satu larian: mungkin Telegram sendiri bermasalah.
+                    # Berhenti dan cuba lagi nanti, jangan langkau lebih banyak.
+                    print("   Telegram bermasalah. Berhenti dahulu; sambung pada larian seterusnya.", flush=True)
+                    break
+                fails += 1
+                # Jangan biar satu fail rosak menahan semua rakaman lain.
+                langkau = state.setdefault("langkau", {})
+                langkau[str(m.id)] = f"{info['tajuk']} ({info['d']})"
+                state["last_id"] = m.id
+                save(STATE, state)
+                print(f"   LANGKAU #{m.id}: tidak dapat dimuat turun dari Telegram. "
+                      f"Teruskan ke rakaman seterusnya.", flush=True)
+                continue
             mb = out.stat().st_size / 1e6
             print(f"   {minit} min, {mb:.1f} MB", flush=True)
             if not DRY_RUN:
@@ -282,6 +320,10 @@ async def main():
         save(STATE, state)
 
     save(STATE, state)
+    if state.get("langkau"):
+        print("Rakaman yang dilangkau (cuba hantar semula di Telegram):")
+        for mid, t in state["langkau"].items():
+            print(f"   {link_of(mid)}  {t}")
     if changed:
         save(KULIAH, sorted(by_id.values(), key=lambda k: (k["d"], k["id"]), reverse=True))
     print(f"Selesai: {done} rakaman baharu, jumlah {len(by_id)}.")
