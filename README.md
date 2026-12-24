@@ -20,6 +20,10 @@ Laman web arkib rakaman kuliah Abu Ahmad: https://kuliahabuahmad.halaqah.space
 | `site/data/kuliah.json` | Senarai kuliah (dikemas kini oleh skrip). Boleh tambah `ringkasan` (teks) dan `nota` (pautan PDF) secara manual. |
 | `site/index.html` | Rupa laman, jadual mingguan, biodata. |
 
+## Lipatan tajuk dalam buku
+
+`site/buku/lipat.js` dan `lipat.css` menjadikan setiap tajuk dalam halaman buku boleh dibuka dan ditutup. Kedua-duanya dikongsi oleh semua buku; teks penuh kekal dalam HTML setiap buku.
+
 ## Enjin carian (SEO)
 
 `scripts/seo.py` dijalankan oleh `pages.yml` setiap kali laman diterbitkan. Ia menjana satu halaman bagi setiap siri (`/kuliah/<url>/`, medan `url` dalam `siri.json`; jangan ubah selepas terbit), data berstruktur buku dan `sitemap.xml`. Fail yang dijana tidak disimpan dalam repo.

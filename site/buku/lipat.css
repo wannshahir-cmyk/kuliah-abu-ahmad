@@ -1,0 +1,27 @@
+/* Lipatan tajuk pada halaman buku. Digunakan bersama lipat.js */
+.lp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:32px 0 14px;font:.875rem/1.5 Montserrat,sans-serif;color:var(--mut)}
+.lp-bar button,.lp-t{font:600 .8125rem Montserrat,sans-serif;color:var(--accInk);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.lp{border-top:1px solid var(--line)}
+.lp:last-child{border-bottom:1px solid var(--line)}
+.lp .lp:last-child{border-bottom:0}
+.lp-h{cursor:pointer;padding:12px 0;border-radius:6px}
+article .lp-h :is(h2,h3,h4){margin:0;text-align:start}
+.lp-h button{display:flex;align-items:center;gap:12px;width:100%;min-height:32px;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.lp-h button .lp-x{flex:1}
+.lp-h button::after{content:"";flex:none;width:.5rem;height:.5rem;margin:0 6px 0 4px;border:solid var(--accInk);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.lp-h button[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.lp-h>:is(h2,h3):has(sup){display:flex}
+article .lp-h .lp-s{margin:4px 36px 0 0;font-weight:400;line-height:1.5;color:var(--mut)}
+article .lp-h h2{font-size:1.375rem;line-height:1.3}
+article .lp-h h3{font-size:1.125rem;line-height:1.4}
+article .lp-h h4{font-size:1rem}
+/* tajuk kecil dijorokkan sedikit di bawah tajuk induknya */
+.lp-b .lp>.lp-h{padding-left:14px}
+.lp-b:not([hidden]){display:flow-root;padding:6px 0 26px}
+.lp-b:not([hidden]):has(>.lp:last-child){padding-bottom:0}
+.lp-t{display:block;margin:18px auto 0}
+.qa.lp-q{display:block;padding:0}
+.qa.lp-q h3{display:block}
+.qa.lp-q h3 .no{margin:0}
+@media(hover:hover){.lp-h:hover{background:var(--card)}}
+@media(prefers-reduced-motion:reduce){.lp-h button::after{transition:none}}
