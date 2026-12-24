@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kuliahabuahmad.halaqah.space/sitemap.xml

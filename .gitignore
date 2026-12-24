@@ -2,3 +2,5 @@ __pycache__/
 *.session
 .env
 site/data/carian.json
+site/kuliah/
+site/sitemap.xml

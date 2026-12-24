@@ -3,12 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kuliah Abu Ahmad</title>
-<meta name="description" content="Arkib rakaman kuliah pengajian Abu Ahmad di masjid dan surau sekitar negeri Perlis. Dengar semula kuliah hadis, fiqah dan tafsir, ikut kitab dari bab ke bab.">
+<title>Kuliah Abu Ahmad: Rakaman Kuliah Hadis, Fiqah dan Tafsir di Perlis</title>
+<meta name="description" content="Dengar rakaman kuliah hadis, fiqah dan tafsir Abu Ahmad di masjid dan surau sekitar Perlis, ikut kitab dari bab ke bab. Baca juga buku terjemahan secara percuma.">
 <meta property="og:title" content="Kuliah Abu Ahmad">
 <meta property="og:description" content="Arkib rakaman kuliah pengajian di masjid dan surau sekitar negeri Perlis.">
 <meta property="og:image" content="https://kuliahabuahmad.halaqah.space/og.jpg">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kuliahabuahmad.halaqah.space/">
+<meta property="og:site_name" content="Kuliah Abu Ahmad">
+<meta property="og:locale" content="ms_MY">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kuliahabuahmad.halaqah.space/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kuliahabuahmad.halaqah.space/#laman","url":"https://kuliahabuahmad.halaqah.space/","name":"Kuliah Abu Ahmad","inLanguage":"ms","publisher":{"@id":"https://kuliahabuahmad.halaqah.space/#abu-ahmad"}},{"@type":"Person","@id":"https://kuliahabuahmad.halaqah.space/#abu-ahmad","name":"Abu Ahmad Wan Shahir bin Wan Perwira","alternateName":"Abu Ahmad","url":"https://kuliahabuahmad.halaqah.space/","sameAs":["https://t.me/kuliahabuahmad"]}]}</script>
 <meta name="theme-color" content="#083d2d">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -136,7 +142,7 @@ html{scroll-padding-top:72px}
 
 #terjemahan{background:var(--soft)}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42%,150px),1fr));gap:22px 16px;margin-top:24px}
-.bk{background:none;border:0;padding:0;text-align:left;display:grid;gap:8px;align-content:start}
+.bk{color:inherit;text-decoration:none;background:none;border:0;padding:0;text-align:left;display:grid;gap:8px;align-content:start}
 .cv{aspect-ratio:2/3;border-radius:6px 10px 10px 6px;overflow:hidden;box-shadow:0 1px 2px #0002,0 8px 18px -8px #0005;background:var(--deep);transition:transform .15s}
 .bk:hover .cv{transform:translateY(-3px)}
 .cv img{width:100%;height:100%;object-fit:cover;display:block}
@@ -474,7 +480,7 @@ const WA_KEDAI='60194790952';
 const shopUrl=b=>/^https:\/\/shopee\.com\.my\//.test(b.shopee||'')?b.shopee:'';
 const bacaUrl=b=>/^buku\/[\w-]+\/$/.test(b.baca||'')?b.baca:'';
 const drawBooks=()=>{
- document.getElementById('books').innerHTML=B.filter(b=>b.st==='terbit').map(b=>`<button class="bk" data-bk="${esc(b.k)}">${cover(b)}<span class="tt">${esc(b.t)}</span><span class="st">${bacaUrl(b)||pdfUrl(b)?'Baca percuma':'Akan dimuat naik'}</span></button>`).join('');
+ document.getElementById('books').innerHTML=B.filter(b=>b.st==='terbit').map(b=>`<${bacaUrl(b)?`a href="${esc(bacaUrl(b))}"`:'button'} class="bk" data-bk="${esc(b.k)}">${cover(b)}<span class="tt">${esc(b.t)}</span><span class="st">${bacaUrl(b)||pdfUrl(b)?'Baca percuma':'Akan dimuat naik'}</span></${bacaUrl(b)?'a':'button'}>`).join('');
  document.getElementById('soon').innerHTML=B.filter(b=>b.st!=='terbit').map(b=>`<li><span>${esc(b.t)}${b.pengarang?`<small>${esc(b.pengarang)}</small>`:''}</span><em class="${b.st==='hampir'?'h':''}">${b.st==='hampir'?'Hampir siap':'Dalam proses'}</em></li>`).join('')};
 const buku=b=>{if(!b)return;const u=pdfUrl(b);
  open('Buku terjemahan',`<div class="bkp">${cover(b)}<div><div style="font-weight:700;font-size:1.25rem;line-height:1.25">${esc(b.t)}</div>
@@ -504,7 +510,7 @@ const draw=q=>{
   if(s.tamat)it=it.slice().reverse();
   const gs=groups(s,it),sub=gs.length>1||gs[0].n;
   const rows=gs.map((g,i)=>{const id=esc(s.k)+(sub?'-'+i:'');return `${sub?`<div class="bh">${esc(g.n)} <small>· ${g.it.length} kuliah</small></div>`:''}<div class="row" id="r-${id}">${g.it.map(x=>card(x,latest)).join('')}</div>${g.it.length>1?`<div class="swipe"><button data-sw="${id}" data-dir="-1" aria-label="Sebelum">‹</button><button data-sw="${id}" data-dir="1" aria-label="Seterusnya">›</button><span>${s.tamat?'Seret untuk kuliah seterusnya':'Seret untuk kuliah terdahulu'}</span></div>`:''}`}).join('');
-  return `<div class="ser"><div class="hd"><h3>${esc(s.n)}</h3>${s.ar?`<span class="ar">${esc(s.ar)}</span>`:''}<button class="link" data-all="${esc(s.k)}">Lihat semua ${all.length} ›</button></div><div class="by">${esc(s.by)}</div>${s.hari||s.tempat?`<div class="jd">${jdOf(s)}</div>`:''}${rows}</div>`}).join('');
+  return `<div class="ser"><div class="hd"><h3>${esc(s.n)}</h3>${s.ar?`<span class="ar">${esc(s.ar)}</span>`:''}<a class="link" href="kuliah/${esc(s.url||s.k)}/" data-all="${esc(s.k)}">Lihat semua ${all.length} ›</a></div><div class="by">${esc(s.by)}</div>${s.hari||s.tempat?`<div class="jd">${jdOf(s)}</div>`:''}${rows}</div>`}).join('');
  if(!any)ser.innerHTML='<div class="empty">Tiada kuliah sepadan. Cuba perkataan lain.</div>'};
 
 const lec=x=>{if(!x)return;const d=pd(x.d),s=sOf(x.s),tg=safeUrl(x.tg)||CH,au=safeUrl(x.audio),nota=safeUrl(x.nota);
@@ -588,8 +594,10 @@ crr.addEventListener('click',e=>{const t=e.target.closest('[data-crm]');if(t){cr
 
 document.addEventListener('click',e=>{
  if(e.target===ov){close();return}
- const t=e.target.closest('button');
+ /* Pautan data-bk / data-all membuka panel; pautan sebenar kekal untuk Google dan "buka di tab baharu" */
+ const t=e.target.closest('button,a[data-bk],a[data-all]');
  if(!t)return;
+ if(t.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault()}
  if(t.dataset.close!==undefined)return close();
  if(t.dataset.l!==undefined)return lec(byId(t.dataset.l));
  if(t.dataset.all)return all(t.dataset.all);

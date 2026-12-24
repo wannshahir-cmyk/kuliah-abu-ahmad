@@ -31,6 +31,10 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Bina indeks carian buku
         run: python3 scripts/carian.py site
+      - name: Jana halaman untuk enjin carian
+        # Jika gagal, laman tetap diterbitkan seperti biasa.
+        continue-on-error: true
+        run: python3 scripts/seo.py site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

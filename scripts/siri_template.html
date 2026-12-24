@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{TITLE}</title>
+<meta name="description" content="{DESC}">
+<link rel="canonical" href="{URL}">
+<meta property="og:title" content="{TITLE}">
+<meta property="og:description" content="{DESC}">
+<meta property="og:url" content="{URL}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kuliah Abu Ahmad">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:image" content="https://kuliahabuahmad.halaqah.space/og.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#083d2d">
+<link rel="icon" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+{LD}
+<script>try{const p=JSON.parse(localStorage.getItem('kaa-pref')||'{}');if(p.th)document.documentElement.dataset.theme=p.th;if(p.fs)document.documentElement.style.setProperty('--fs',p.fs)}catch(e){}</script>
+<style>
+@font-face{font-family:'KFGQPC Hafs';src:url(../../fonts/hafs.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f8f2e4,#0b1813);--ink:light-dark(#17261f,#f1ead8);--mut:light-dark(#5b685f,#a9b8ae);--deep2:#083d2d;--line:light-dark(#e2d6ba,#21392f);--acc:#c99a2e;--accInk:light-dark(#0e5c44,#6fd3a9);--fs:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs);scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 Montserrat,system-ui,sans-serif}
+a{color:var(--accInk);font-weight:600}
+h1,h2,h3{line-height:1.2;margin:0;letter-spacing:-.01em}
+.top{position:sticky;top:0;z-index:5;background:var(--deep2)}
+.top a{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 18px;min-height:52px;color:#f8f2e4;text-decoration:none;font-size:.9375rem}
+.top img{width:34px;height:34px;border-radius:8px;background:#fff}
+main{max-width:760px;margin:0 auto;padding:32px 18px 72px}
+h1{font-size:clamp(1.7rem,5vw,2.3rem)}
+.ar{font-family:'KFGQPC Hafs',serif;font-size:1.6rem;line-height:1.9;color:var(--accInk)}
+main>p{margin:8px 0 0}
+.m{font-size:.875rem;color:var(--mut);margin:2px 0 0}
+main h2{font-size:1.25rem;margin:44px 0 4px;color:var(--accInk)}
+ol,ul{list-style:none;margin:0;padding:0}
+main>ol>li{padding:16px 0;border-bottom:1px solid var(--line)}
+li h3{font-size:1.0625rem}
+audio{display:block;width:100%;margin-top:10px}
+.lain a{display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../"><img src="../../logo.jpg" alt="" width="34" height="34">‹ Kuliah Abu Ahmad</a></header>
+<main>
+<h1>{H1}</h1>
+{AR}
+<p>{BY}</p>
+<p class="m">{JADUAL}</p>
+<p class="m">{BIL} rakaman bersama Abu Ahmad, disusun dari yang paling awal.</p>
+{ISI}
+<h2>Siri kuliah lain</h2>
+<ul class="lain">{LAIN}<li><a href="../../#terjemahan">Buku terjemahan (baca percuma)</a></li></ul>
+</main>
+</body>
+</html>

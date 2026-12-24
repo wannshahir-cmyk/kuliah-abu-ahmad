@@ -1,6 +1,7 @@
 [
   {
     "k": "riyadh",
+    "url": "riyadh-as-salihin-ahad",
     "n": "Riyadh as-Salihin (Ahad)",
     "ar": "رياض الصالحين",
     "by": "Imam Yahya bin Syaraf an-Nawawi · Hadis · Bermula dari Bab Perintah Menjaga Sunnah dan Adab-adabnya",
@@ -23,6 +24,7 @@
   },
   {
     "k": "umdah-isnin",
+    "url": "misk-al-khitam-isnin",
     "n": "Misk al-Khitam (Isnin)",
     "ar": "مسك الختام",
     "by": "Syarh 'Umdat al-Ahkam · Syeikh Zayid bin Hasan al-Wusabi · Fiqah · Bermula dari Kitab Solat",
@@ -49,6 +51,7 @@
   },
   {
     "k": "fatihah",
+    "url": "tafsir-surah-al-fatihah",
     "n": "Tafsir Surah al-Fatihah",
     "ar": "سورة الفاتحة",
     "by": "Ustaz Zulhizam bin Mohd Hashim · Tafsir",
@@ -66,6 +69,7 @@
   },
   {
     "k": "mengenal-allah",
+    "url": "mengenal-allah-ilmu-tauhid",
     "n": "Mengenal Allah Melalui Ilmu Tauhid",
     "ar": "",
     "by": "Ustaz Zulhizam bin Mohd Hashim · Tauhid",
@@ -82,6 +86,7 @@
   },
   {
     "k": "umdah",
+    "url": "misk-al-khitam-rabu",
     "n": "Misk al-Khitam (Rabu)",
     "ar": "مسك الختام",
     "by": "Syarh 'Umdat al-Ahkam · Syeikh Zayid bin Hasan al-Wusabi · Fiqah · Bermula dari awal Kitab Taharah",
@@ -104,6 +109,7 @@
   },
   {
     "k": "riyadh-khamis",
+    "url": "riyadh-as-salihin-khamis",
     "n": "Riyadh as-Salihin (Khamis)",
     "ar": "رياض الصالحين",
     "by": "Imam Yahya bin Syaraf an-Nawawi · Hadis · Bermula dari Bab Wasiat untuk Berbuat Baik kepada Wanita",
@@ -129,6 +135,7 @@
   },
   {
     "k": "baqarah",
+    "url": "tadabbur-surah-al-baqarah",
     "n": "Tadabbur Surah al-Baqarah",
     "ar": "سورة البقرة",
     "by": "Tadabbur al-Quran",
@@ -145,6 +152,7 @@
   },
   {
     "k": "tafsir",
+    "url": "tafsir-al-quran",
     "n": "Tafsir al-Quran",
     "ar": "تفسير القرآن",
     "by": "Bermula dari Juzuk 29, kemudian Juzuk 28, kini Juzuk 27",
@@ -225,6 +233,7 @@
   },
   {
     "k": "lain",
+    "url": "kuliah-lain",
     "n": "Kuliah lain",
     "ar": "",
     "by": "Ceramah dan kuliah yang tidak termasuk dalam mana-mana siri",
