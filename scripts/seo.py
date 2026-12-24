@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Jana halaman dan maklumat untuk enjin carian (Google, Bing).
+
+Dijalankan oleh pages.yml sebelum laman diterbitkan, selepas carian.py:
+
+    python3 scripts/seo.py site
+
+  * site/kuliah/<url>/index.html: satu halaman bagi setiap siri kuliah, supaya
+    tajuk kuliah boleh dijumpai di Google (laman utama dilukis oleh JavaScript);
+  * pautan dan senarai buku dimasukkan terus ke dalam HTML laman utama;
+  * canonical, og:url, gambar kongsi dan data berstruktur untuk setiap buku;
+  * site/sitemap.xml.
+
+Hasilnya tidak disimpan dalam repo. Selamat dijalankan berulang kali.
+"""
+import json
+import re
+import sys
+from datetime import date
+from html import escape
+from pathlib import Path
+
+ASAS = "https://kuliahabuahmad.halaqah.space/"
+NAMA = "Kuliah Abu Ahmad"
+HARI = ["Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu", "Ahad"]
+BULAN = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos",
+         "September", "Oktober", "November", "Disember"]
+MULA, TAMAT = "<!-- seo -->", "<!-- /seo -->"
+ORANG = {"@type": "Person", "@id": ASAS + "#abu-ahmad", "name": "Abu Ahmad Wan Shahir bin Wan Perwira"}
+
+
+def baca(p):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def ld(*graf):
+    s = json.dumps({"@context": "https://schema.org", "@graph": list(graf)},
+                   ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{s}</script>'
+
+
+def remah(nama, url):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": NAMA, "item": ASAS},
+        {"@type": "ListItem", "position": 2, "name": nama, "item": url}]}
+
+
+def buang_kosong(d):
+    return {k: v for k, v in d.items() if v}
+
+
+def ringkas(s, n=300):
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0].rstrip(",;:. ") + "…"
+
+
+def tarikh(s):
+    d = date.fromisoformat(s)
+    return f"{HARI[d.weekday()]}, {d.day} {BULAN[d.month - 1]} {d.year}"
+
+
+# --- Label dan kumpulan: ikut cara yang sama seperti laman utama (index.html) ---
+
+def bab(x):
+    t = " & ".join(filter(None, [x.get("hal"), x.get("bab")]))
+    t = re.sub(r"\(\s*kuliah\s*\d+\s*\)", " ", t, flags=re.I)
+    r = []
+    for b in re.split(r"\s*(?:,|&|\+|/|\bdan\b)\s*(?=bab\b)", t, flags=re.I):
+        b = re.sub(r"\s+", " ", b).strip()
+        if re.match(r"bab\b", b, re.I) and b.lower() not in [y.lower() for y in r]:
+            r.append(b)
+    return r
+
+
+def hadis(x):
+    r = set()
+
+    def tambah(a, b):
+        a, b = int(a), int(b or 0)
+        r.update(range(a, (b if a < b < a + 20 else a) + 1))
+    for t in x.get("tags") or []:
+        m = re.match(r"hadis_(\d+)(?:_(\d+))?_", t + "_")
+        if m:
+            tambah(*m.groups())
+    for m in re.finditer(r"hadis\s*(?:no\.?\s*)?(\d+)(?:\s*[-–]\s*(\d+))?",
+                         f"{x.get('hal') or ''} {x.get('bab') or ''}", re.I):
+        tambah(*m.groups())
+    return sorted(r)
+
+
+def kitab(x):
+    if re.match(r"kitab\b", x.get("bab") or "", re.I):
+        return x["bab"].strip()
+    for t in x.get("tags") or []:
+        if t.startswith("kitab_"):
+            return "Kitab " + " ".join(w.capitalize() for w in t[6:].split("_"))
+    return ""
+
+
+def bahagian(s, x):
+    hay = " ".join(x.get(k) or "" for k in ("tajuk", "bab", "bidang")).lower()
+    bh = s.get("bahagian") or []
+    for b in bh:
+        if any(k.lower() in hay for k in b.get("kata") or []):
+            return b["n"]
+    for b in bh:
+        if set(b.get("tags") or []) & set(x.get("tags") or []):
+            return b["n"]
+    return ""
+
+
+def tajuk_kuliah(x):
+    return re.sub(r"^rakaman kuliah\s*:\s*", "", x.get("tajuk") or "", flags=re.I) or "Rakaman kuliah"
+
+
+def label(s, x):
+    if s.get("kumpul") == "bab":
+        m = re.search(r"\(\s*kuliah\s*(\d+)\s*\)", x.get("hal") or "", re.I)
+        return f"Kuliah {m[1]}" if m else x.get("hal") or tajuk_kuliah(x)
+    if s.get("kumpul") == "hadis":
+        h = hadis(x)
+        n = f"Hadis {h[0]}" + (f"–{h[-1]}" if len(h) > 1 else "") if h else ""
+        return " · ".join(filter(None, [n, x.get("hal")])) or tajuk_kuliah(x)
+    return x.get("hal") or tajuk_kuliah(x)
+
+
+def kumpulan(s, it):
+    g, lain = {}, []
+    for x in it:
+        if s.get("kumpul") == "bab":
+            ks = bab(x)
+        elif s.get("kumpul") == "hadis":
+            ks = [kitab(x)]
+        else:
+            ks = [bahagian(s, x)]
+        ks = [k for k in ks if k]
+        if not ks:
+            lain.append(x)
+        for k in ks:
+            g.setdefault(k.lower(), (k, []))[1].append(x)
+    r = list(g.values())
+    if lain:
+        r.append(("Lain-lain" if r else "Senarai kuliah", lain))
+    return r
+
+
+# --- Halaman ---
+
+def url_siri(s):
+    return f"kuliah/{s.get('url') or s['k']}/"
+
+
+def halaman_siri(s, it, siri, templat):
+    url, n = ASAS + url_siri(s), s["n"]
+    di = s.get("tempat") or ""
+    nama = n if re.match(r"(kuliah|tafsir|tadabbur)\b", n, re.I) else f"Kuliah {n}"
+    tajuk = f"{nama}, {di.split(',')[0]} · {NAMA}" if di else f"{nama} · {NAMA}"
+    desc = ringkas(f"Dengar {len(it)} rakaman {nama[0].lower() + nama[1:]} bersama Abu Ahmad"
+                   + (f" di {di}, Perlis" if di else "") + f". {s.get('by') or ''}".rstrip(". ") + ".")
+    isi, siap, bil = [], set(), kumpulan(s, it)
+    for nm, xs in bil:
+        isi.append(f"<h2>{escape(nm)}</h2>\n<ol>")
+        for x in xs:
+            i = "" if x["id"] in siap else f' id="k{x["id"]}"'
+            siap.add(x["id"])
+            minit = f" · {x['minit']} minit" if x.get("minit") else ""
+            au, tg = x.get("audio") or "", x.get("tg") or ""
+            isi.append(
+                f'<li{i}><h3>{escape(label(s, x))}</h3><p class="m">{tarikh(x["d"])}{minit}</p>'
+                + (f'<audio controls preload="none" src="{escape(au)}"></audio>' if au.startswith("https://") else "")
+                + (f'<p class="m"><a href="{escape(tg)}">Buka di Telegram</a></p>' if tg.startswith("https://") else "")
+                + "</li>")
+        isi.append("</ol>")
+    data = ld(remah(n, url), {
+        "@type": "CollectionPage", "@id": url, "url": url, "name": nama, "description": desc,
+        "inLanguage": "ms", "isPartOf": {"@id": ASAS + "#laman"},
+        "mainEntity": {"@type": "ItemList", "numberOfItems": len(it), "itemListElement": [
+            {"@type": "ListItem", "position": i, "item": buang_kosong({
+                "@type": "AudioObject", "name": f"{tajuk_kuliah(x)}: {label(s, x)}" if label(s, x) != tajuk_kuliah(x) else tajuk_kuliah(x),
+                "contentUrl": x.get("audio"), "encodingFormat": "audio/mpeg", "dateCreated": x["d"],
+                "duration": f"PT{x['minit']}M" if x.get("minit") else None,
+                "inLanguage": "ms", "creator": {"@id": ORANG["@id"]}})}
+            for i, x in enumerate(it, 1)]}}, ORANG)
+    nilai = {
+        "TITLE": escape(tajuk), "DESC": escape(desc), "URL": url, "LD": data, "H1": escape(nama),
+        "AR": f'<div class="ar" lang="ar">{escape(s["ar"])}</div>' if s.get("ar") else "",
+        "BY": escape(s.get("by") or ""),
+        "JADUAL": escape(" · ".join(filter(None, [s.get("hari"), di, s.get("jadual")]))),
+        "BIL": str(len(it)), "ISI": "\n".join(isi),
+        "LAIN": "".join(f'<li><a href="../../{url_siri(y)}">{escape(y["n"])}</a></li>' for y in siri if y is not s),
+    }
+    return re.sub(r"\{([A-Z0-9]+)\}", lambda m: nilai[m[1]], templat)
+
+
+def ganti_seo(html, blok):
+    """Masukkan blok sebelum </head>, menggantikan blok lama jika ada."""
+    html = re.sub(re.escape(MULA) + r".*?" + re.escape(TAMAT) + r"\n?", "", html, flags=re.S)
+    return html.replace("</head>", f"{MULA}\n{blok}\n{TAMAT}\n</head>", 1)
+
+
+def halaman_buku(b, html):
+    url = ASAS + b["baca"]
+    gambar = url + "kulit.jpg"
+    html = html.replace('<meta property="og:image" content="kulit.jpg">',
+                        f'<meta property="og:image" content="{gambar}">')
+    penulis = [{"@type": "Person", "name": p.strip()} for p in (b.get("pengarang") or "").split(" & ") if p.strip()]
+    th = re.search(r"\b(?:19|20)\d\d\b", b.get("tahun") or "")
+    buku = buang_kosong({
+        "@type": "Book", "@id": url, "url": url, "name": b["t"], "alternateName": b.get("asal"),
+        "description": b.get("sinopsis"), "image": gambar, "inLanguage": "ms", "isbn": b.get("isbn"),
+        "author": penulis, "translator": ORANG, "datePublished": th and th[0],
+        "publisher": {"@type": "Organization", "name": "Maktabah Ahmad Publisher"},
+        "isAccessibleForFree": True})
+    return ganti_seo(html, "\n".join([
+        f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">',
+        '<meta property="og:type" content="book">', f'<meta property="og:site_name" content="{NAMA}">',
+        '<meta property="og:locale" content="ms_MY">', '<meta name="twitter:card" content="summary">',
+        ld(remah(b["t"], url), buku)]))
+
+
+def isi_bekas(html, buka, isi):
+    """Ganti isi <div id=...> laman utama; JavaScript akan melukis semula kemudian."""
+    corak = re.escape(buka) + r"(?:<!-- statik -->.*?<!-- /statik -->|.*?)</div>"
+    baru, n = re.subn(corak, lambda _: f"{buka}<!-- statik -->{isi}<!-- /statik --></div>", html, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"seo: {buka} tidak dijumpai dalam index.html")
+    return baru
+
+
+def main(akar):
+    akar = Path(akar)
+    siri, buku = baca(akar / "data/siri.json"), baca(akar / "data/buku.json")
+    kuliah = sorted((x for x in baca(akar / "data/kuliah.json") if x.get("id") and x.get("d")),
+                    key=lambda x: (x["d"], x["id"]))
+    templat = (Path(__file__).parent / "siri_template.html").read_text(encoding="utf-8")
+    ikut = {s["k"]: [x for x in kuliah if x.get("s") == s["k"]] for s in siri}
+    siri = [s for s in siri if ikut[s["k"]]]
+    buku = [b for b in buku if b.get("st") == "terbit" and re.fullmatch(r"buku/[\w-]+/", b.get("baca") or "")
+            and (akar / b["baca"] / "index.html").exists()]
+
+    tulis = {}
+    for s in siri:
+        tulis[akar / url_siri(s) / "index.html"] = halaman_siri(s, ikut[s["k"]], siri, templat)
+    for b in buku:
+        f = akar / b["baca"] / "index.html"
+        tulis[f] = halaman_buku(b, f.read_text(encoding="utf-8"))
+
+    utama = (akar / "index.html").read_text(encoding="utf-8")
+    utama = isi_bekas(utama, '<div id="series">', "".join(
+        f'<section class="ser"><h3><a href="{url_siri(s)}">{escape(s["n"])}</a></h3>'
+        f'<p class="by">{escape(s.get("by") or "")} · {len(ikut[s["k"]])} kuliah</p></section>' for s in siri))
+    utama = isi_bekas(utama, '<div class="books" id="books">', "".join(
+        f'<a class="bk" href="{b["baca"]}"><span class="tt">{escape(b["t"])}</span>'
+        f'<span class="st">{escape(b.get("pengarang") or "")}</span></a>' for b in buku))
+    tulis[akar / "index.html"] = utama
+
+    alamat = [""] + [url_siri(s) for s in siri] + [b["baca"] for b in buku]
+    tulis[akar / "sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{ASAS}{escape(u)}</loc></url>\n" for u in alamat) + "</urlset>\n")
+
+    for f, t in tulis.items():       # tulis di akhir: jika ada ralat, laman asal tidak terjejas
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(t, encoding="utf-8")
+    print(f"seo: {len(siri)} siri, {len(buku)} buku, {len(alamat)} alamat dalam sitemap")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "site")
