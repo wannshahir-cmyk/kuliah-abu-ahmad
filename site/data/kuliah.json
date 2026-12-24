@@ -1,5 +1,64 @@
 [
  {
+  "id": 559,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_hak_suami",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 4) Bab Hak Suami Ke Atas Isteri",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-08-07",
+  "s": "riyadh-khamis",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-559/2025-08-07-riyadh-as-salihin-kuliah-4-bab-hak-suami-ke-atas-isteri.mp3",
+  "tg": "https://t.me/kuliahabuahmad/559"
+ },
+ {
+  "id": 557,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_34_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 196-199",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-08-06",
+  "s": "umdah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-557/2025-08-06-misk-al-khitam-syarh-umdat-al-ahkam-hal-196-199.mp3",
+  "tg": "https://t.me/kuliahabuahmad/557"
+ },
+ {
+  "id": 555,
+  "bidang": "Tauhid",
+  "tags": [
+   "bukit_keteri",
+   "fasal_7",
+   "mengenal_allah",
+   "tauhid"
+  ],
+  "tajuk": "Mengenal Allah Melalui Ilmu Tauhid",
+  "hal": "Hal. 70-74",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2025-08-05",
+  "s": "mengenal-allah",
+  "minit": 51,
+  "audio": "https://archive.org/download/kuliahabuahmad-555/2025-08-05-mengenal-allah-melalui-ilmu-tauhid-hal-70-74.mp3",
+  "tg": "https://t.me/kuliahabuahmad/555"
+ },
+ {
   "id": 551,
   "bidang": "Tafsir Al-Quran",
   "tags": [
