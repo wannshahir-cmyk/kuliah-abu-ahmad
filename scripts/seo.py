@@ -9,6 +9,7 @@ Dijalankan oleh pages.yml sebelum laman diterbitkan, selepas carian.py:
     tajuk kuliah boleh dijumpai di Google (laman utama dilukis oleh JavaScript);
   * pautan dan senarai buku dimasukkan terus ke dalam HTML laman utama;
   * canonical, og:url, gambar kongsi dan data berstruktur untuk setiap buku;
+  * kotak "Suka naskhah cetak?" (Shopee atau WhatsApp) pada setiap halaman buku;
   * site/sitemap.xml.
 
 Hasilnya tidak disimpan dalam repo. Selamat dijalankan berulang kali.
@@ -19,6 +20,7 @@ import sys
 from datetime import date
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 ASAS = "https://kuliahabuahmad.halaqah.space/"
 NAMA = "Kuliah Abu Ahmad"
@@ -26,6 +28,15 @@ HARI = ["Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu", "Ahad"]
 BULAN = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos",
          "September", "Oktober", "November", "Disember"]
 MULA, TAMAT = "<!-- seo -->", "<!-- /seo -->"
+BELI, BELI_TAMAT = "<!-- beli -->", "<!-- /beli -->"
+WA_KEDAI = "60194790952"        # sama seperti WA_KEDAI dalam index.html
+GAYA_BELI = """<style>
+.beli{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;font:.9375rem/1.5 Montserrat,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0}
+.beli div{flex:1 1 15em}.beli b{display:block;font-size:1.0625rem}.beli span{color:var(--mut)}
+.beli a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 20px;border-radius:999px;background:var(--deep);color:#fff;font-weight:600;text-decoration:none}
+.beli.akhir{margin:48px 0 0}
+@media(max-width:520px){.beli a{flex:1 1 100%}}
+</style>"""
 ORANG = {"@type": "Person", "@id": ASAS + "#abu-ahmad", "name": "Abu Ahmad Wan Shahir bin Wan Perwira"}
 
 
@@ -197,6 +208,28 @@ def ganti_seo(html, blok):
     return html.replace("</head>", f"{MULA}\n{blok}\n{TAMAT}\n</head>", 1)
 
 
+def kotak_beli(b, akhir=False):
+    """Peraturan stok sama seperti laman utama: ada pautan Shopee = ada stok."""
+    shopee = b.get("shopee") or ""
+    if shopee.startswith("https://shopee.com.my/") and b.get("stok") is not False:
+        nota, url, butang = "Beli buku ini dan dihantar ke rumah anda.", shopee, "Beli di Shopee ↗"
+    else:
+        teks = f'Assalamu\'alaikum, saya berminat dengan naskhah cetak buku "{b["t"]}". Boleh saya tempah?'
+        nota, butang = "Tiada stok buat masa ini. Tanya kami jika mahu tempah.", "Tanya di WhatsApp ↗"
+        url = f"https://wa.me/{WA_KEDAI}?text={quote(teks)}"
+    kelas, tajuk = ("beli akhir", "Sudah habis membaca? Dapatkan naskhah cetak") if akhir else ("beli", "Suka naskhah cetak?")
+    return (f'{BELI}<aside class="{kelas}" aria-label="Naskhah cetak"><div><b>{tajuk}</b><span>{nota}</span></div>'
+            f'<a href="{escape(url)}" target="_blank" rel="noopener">{butang}</a></aside>{BELI_TAMAT}')
+
+
+def letak_beli(b, html):
+    """Satu kotak sebelum isi kandungan dan satu lagi di hujung buku."""
+    html = re.sub(re.escape(BELI) + r".*?" + re.escape(BELI_TAMAT), "", html, flags=re.S)
+    html = re.sub(r'<p class="notice">.*?</p>', lambda m: m[0] + kotak_beli(b), html, count=1, flags=re.S)
+    i = html.rindex("</main>")
+    return html[:i] + kotak_beli(b, True) + html[i:]
+
+
 def halaman_buku(b, html):
     url = ASAS + b["baca"]
     gambar = url + "kulit.jpg"
@@ -210,11 +243,11 @@ def halaman_buku(b, html):
         "author": penulis, "translator": ORANG, "datePublished": th and th[0],
         "publisher": {"@type": "Organization", "name": "Maktabah Ahmad Publisher"},
         "isAccessibleForFree": True})
-    return ganti_seo(html, "\n".join([
+    return ganti_seo(letak_beli(b, html), "\n".join([
         f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">',
         '<meta property="og:type" content="book">', f'<meta property="og:site_name" content="{NAMA}">',
         '<meta property="og:locale" content="ms_MY">', '<meta name="twitter:card" content="summary">',
-        ld(remah(b["t"], url), buku)]))
+        ld(remah(b["t"], url), buku), GAYA_BELI]))
 
 
 def isi_bekas(html, buka, isi):
