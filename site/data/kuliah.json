@@ -1,5 +1,40 @@
 [
  {
+  "id": 563,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_memberi_petunjuk_kepada_kebaikan",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 6) Bab Tentang Memberi Petunjuk Kepada Kebaikan Dan Menyeru Kepada Hidayah Atau Kesesatan",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-08-10",
+  "s": "riyadh",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-563/2025-08-10-riyadh-as-salihin-kuliah-6-bab-tentang-memberi-petunjuk-kepa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/563"
+ },
+ {
+  "id": 561,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 85-86",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-08-08",
+  "s": "baqarah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-561/2025-08-08-surah-al-baqarah-ayat-85-86.mp3",
+  "tg": "https://t.me/kuliahabuahmad/561"
+ },
+ {
   "id": 559,
   "bidang": "Hadis",
   "tags": [
@@ -4033,6 +4068,27 @@
   "minit": 45,
   "audio": "https://archive.org/download/kuliahabuahmad-227/2024-06-04-surah-al-haaqah-14-24.mp3",
   "tg": "https://t.me/kuliahabuahmad/227"
+ },
+ {
+  "id": 567,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah2",
+   "hadis_48_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 268-269",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2024-06-03",
+  "s": "umdah-isnin",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-567/2024-06-03-misk-al-khitam-syarh-umdat-al-ahkam-hal-268-269.mp3",
+  "tg": "https://t.me/kuliahabuahmad/567"
  },
  {
   "id": 51,
