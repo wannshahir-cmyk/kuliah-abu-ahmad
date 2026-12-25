@@ -1764,6 +1764,27 @@
   "tg": "https://t.me/kuliahabuahmad/142"
  },
  {
+  "id": 633,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah2",
+   "hadis_68_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 373-375",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2025-02-10",
+  "s": "umdah-isnin",
+  "minit": 50,
+  "audio": "https://archive.org/download/kuliahabuahmad-633/2025-02-10-misk-al-khitam-syarh-umdat-al-ahkam-hal-373-375.mp3",
+  "tg": "https://t.me/kuliahabuahmad/633"
+ },
+ {
   "id": 361,
   "bidang": "Hadis",
   "tags": [
@@ -1855,6 +1876,27 @@
   "minit": 44,
   "audio": "https://archive.org/download/kuliahabuahmad-191/2025-02-04-mengenal-allah-melalui-ilmu-tauhid-hal-51-52-bah-1.mp3",
   "tg": "https://t.me/kuliahabuahmad/191"
+ },
+ {
+  "id": 631,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah2",
+   "hadis_68_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 367-372",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2025-02-03",
+  "s": "umdah-isnin",
+  "minit": 36,
+  "audio": "https://archive.org/download/kuliahabuahmad-631/2025-02-03-misk-al-khitam-syarh-umdat-al-ahkam-hal-367-372.mp3",
+  "tg": "https://t.me/kuliahabuahmad/631"
  },
  {
   "id": 359,
