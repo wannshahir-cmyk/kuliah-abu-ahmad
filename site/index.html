@@ -76,21 +76,29 @@ html{scroll-padding-top:72px}
 .r2{background:var(--deep2);color:#f8f2e4;max-width:none;padding-block:6px 10px}
 }
 
-.hero{padding-bottom:clamp(28px,4vw,48px)}
-.hero h1{font-size:clamp(2.4rem,6vw,3.6rem);color:var(--deep)}
+.hero{padding-block:clamp(24px,3.5vw,44px) clamp(22px,3vw,36px)}
+.hero h1{font-size:clamp(1.9rem,4.5vw,2.75rem);color:var(--deep)}
 :root[data-theme=dark] .hero h1{color:#e9f3ec}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#e9f3ec}}
 .hero .ar{font-size:2rem;color:var(--accInk);margin-top:10px;text-align:left}
-.letter{margin-top:28px;max-width:38em;font-size:1.0625rem;border-left:3px solid var(--acc);padding-left:20px}
-.letter p{margin:0 0 12px}
+.letter{margin-top:16px;max-width:56em;font-size:.9375rem;line-height:1.6;border-left:3px solid var(--acc);padding-left:16px}
+.letter p{margin:0 0 8px}
+.letter p.sign{margin:0}
+#aluanB{display:none}
+@media(max-width:720px){
+#aluanB{display:inline-flex;padding:0;font-size:.875rem}
+.letter:not(.penuh) .lagi{display:none}
+.letter p{margin-bottom:4px}
+.letter.penuh p{margin-bottom:10px}
+}
 .sign{font-weight:600}
 
-#seterusnya{background:var(--deep);color:#f8f2e4}
-.nxt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+#seterusnya{background:var(--deep);color:#f8f2e4;padding-block:clamp(24px,3.5vw,44px) clamp(12px,1.8vw,22px)}
+.nxt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}
 .nxt .lbl{font-size:.875rem;color:#bfd8c9;font-weight:600}
 .nxt h2{margin:6px 0 4px}
 .nxt .kt{font-size:1.25rem;font-weight:600;color:var(--acc)}
-.nxt .pl{color:#d6e6db;margin:6px 0 20px}
+.nxt .pl{color:#d6e6db;margin:6px 0 0}
 .nxt .acts{display:flex;gap:10px;flex-wrap:wrap}
 .nxt .acts .btn{border-color:#ffffff40;background:transparent;color:#fff}
 .nxt .acts .btn.pri{background:var(--acc);border-color:var(--acc);color:#1b1404}
@@ -102,7 +110,17 @@ html{scroll-padding-top:72px}
 .wk li.on{background:#f8f2e4;color:#0b3d2c;border-radius:12px;padding:12px 14px;margin:6px -14px;border-bottom-color:transparent}
 .wk li.on span{color:#0b3d2c;font-weight:700}
 .wk li.on small{color:#4d6b5c}
-@media(max-width:720px){.nxt{grid-template-columns:1fr}}
+.jw{margin-top:clamp(16px,2.4vw,28px);border-top:1px solid #ffffff26}
+.jw summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:52px;font-weight:600;font-size:.9375rem}
+.jw summary::-webkit-details-marker{display:none}
+.jw summary svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.jw[open] summary svg{transform:rotate(180deg)}
+.jw .b2,.jw[open] .b1{display:none}
+.jw[open] .b2{display:inline}
+.jw .note{color:#a9c7b6;margin:14px 0 0}
+.jw .note a{color:#f8f2e4;font-weight:600}
+.jw .wk{margin-inline:14px;border-top:0}
+@media(max-width:560px){.nxt .acts .btn{padding:0 15px;font-size:.875rem}}
 
 /* Kad menu. Panel mengikut kadnya dalam HTML; "dense" mengisi baki baris supaya panel sentiasa terbuka tepat di bawah baris kad itu. */
 .kad{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(9rem,(100% - 28px)/3),1fr));grid-auto-flow:dense;gap:14px;margin-top:22px}
@@ -312,27 +330,33 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
     <h1>Kuliah Abu Ahmad</h1>
     <div class="letter">
       <p>Assalamu'alaikum warahmatullah. Selamat datang ke arkib kuliah pengajian Abu Ahmad yang diadakan di masjid dan surau sekitar negeri Perlis.</p>
-      <p>Setiap kuliah dirakam dan disimpan di sini supaya sesiapa yang terlepas boleh mendengar semula, mengikuti kitab dari bab ke bab, dan mengambil manfaat daripada ilmu yang disampaikan. Semoga Allah mengampuni penceramah dan kedua-dua ibu bapanya serta menjadikan amalan ini ikhlas kerana-Nya.</p>
-      <p class="sign">— Abu Ahmad</p>
+      <p class="lagi" id="aluan2">Setiap kuliah dirakam dan disimpan di sini supaya sesiapa yang terlepas boleh mendengar semula, mengikuti kitab dari bab ke bab, dan mengambil manfaat daripada ilmu yang disampaikan. Semoga Allah mengampuni penceramah dan kedua-dua ibu bapanya serta menjadikan amalan ini ikhlas kerana-Nya.</p>
+      <p class="sign lagi">— Abu Ahmad</p>
+      <button class="link" id="aluanB" aria-controls="aluan2" aria-expanded="false">Baca seterusnya</button>
     </div>
   </div>
 </section>
 
 <section class="band" id="seterusnya">
-  <div class="wrap nxt">
-    <div>
-      <div class="lbl">Kuliah seterusnya</div>
-      <h2 id="nxDay"></h2>
-      <div class="kt" id="nxKitab"></div>
-      <div class="pl" id="nxPlace"></div>
+  <div class="wrap">
+    <div class="nxt">
+      <div>
+        <div class="lbl">Kuliah seterusnya</div>
+        <h2 id="nxDay"></h2>
+        <div class="kt" id="nxKitab"></div>
+        <div class="pl" id="nxPlace"></div>
+      </div>
       <div class="acts">
         <a class="btn pri" href="https://t.me/kuliahabuahmad">Sertai saluran Telegram</a>
         <button class="btn" data-open="jemput">Jemput rakan</button>
       </div>
-      <p class="note" style="color:#a9c7b6;margin-top:16px">Semua kuliah bermula selepas solat Maghrib. Kuliah Selasa diadakan pada minggu pertama dan ketiga sahaja.</p>
-      <p class="note" style="margin-top:8px"><a href="#kelas" style="color:#f8f2e4;font-weight:600">Kelas al-Quran, tahfiz dan bahasa Arab ↓</a></p>
     </div>
-    <ul class="wk" id="week" aria-label="Jadual mingguan"></ul>
+    <details class="jw" id="jadual">
+      <summary><span class="b1">Lihat jadual seminggu</span><span class="b2">Tutup jadual</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <ul class="wk" id="week" aria-label="Jadual mingguan"></ul>
+      <p class="note">Semua kuliah bermula selepas solat Maghrib. Kuliah Selasa diadakan pada minggu pertama dan ketiga sahaja.</p>
+      <p class="note"><a href="#kelas">Kelas al-Quran, tahfiz dan bahasa Arab ↓</a></p>
+    </details>
   </div>
 </section>
 
@@ -683,6 +707,7 @@ crq.addEventListener('input',()=>{crOpen={};clearTimeout(crT);crT=setTimeout(crD
 document.getElementById('crf').addEventListener('submit',e=>{e.preventDefault();clearTimeout(crT);crDraw()});
 crr.addEventListener('click',e=>{const t=e.target.closest('[data-crm]');if(t){crOpen[t.dataset.crm]=1;crDraw()}});
 
+document.getElementById('aluanB').addEventListener('click',e=>{const o=e.target.closest('.letter').classList.toggle('penuh');e.target.textContent=o?'Tutup':'Baca seterusnya';e.target.setAttribute('aria-expanded',o)});
 if(!document.getElementById('tanya'))document.querySelector('.kd[href="#tanya"]').remove();
 document.addEventListener('click',e=>{
  if(e.target===ov){close();return}
