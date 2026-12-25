@@ -18,8 +18,8 @@ import tanya
 
 DATA = sync.ROOT / "site" / "data" / "tanya.json"
 ITEM = os.environ.get("TANYA_ITEM", "kuliahabuahmad-tanyasyeikh")
-MAX = int(os.environ.get("TANYA_MAX") or 30)      # audio baharu paling banyak bagi satu larian
-REHAT = int(os.environ.get("TANYA_PAUSE") or 10)
+MAX = int(os.environ.get("TANYA_MAX") or 10)      # audio baharu paling banyak bagi satu larian
+REHAT = int(os.environ.get("TANYA_PAUSE") or 60)    # saat; akaun Archive.org ini dikongsi dengan sync.py
 
 
 def muat_naik(path, nama):
@@ -33,7 +33,7 @@ def muat_naik(path, nama):
                       "creator": "Tanya Syeikh", "subject": ["soal jawab", "fatwa", "Yaman"],
                       "description": f"Rakaman jawapan dalam bahasa Arab. Sumber: https://t.me/{tanya.SALURAN}"},
             access_key=os.environ["IA_ACCESS"], secret_key=os.environ["IA_SECRET"],
-            queue_derive=False, retries=4, retries_sleep=30, verbose=False,
+            queue_derive=False, retries=0, verbose=False,
         ):
             r.raise_for_status()
     except Exception as e:  # noqa: BLE001
@@ -82,12 +82,14 @@ async def main():
                 if sync.DRY_RUN:
                     continue
                 if not muat_naik(out, nama):
-                    gagal += 1
-                    continue
+                    # Jangan desak Archive.org: salinan kuliah menggunakan akaun yang sama.
+                    print("Berhenti dahulu; sambung pada larian seterusnya.")
+                    break
             x["audio"] = f"https://archive.org/download/{ITEM}/{nama}"
             siap += 1
             sync.save(DATA, senarai)      # simpan setiap kali supaya kerja tidak hilang
-            time.sleep(REHAT)
+            if x is not perlu[:MAX][-1]:
+                time.sleep(REHAT)
         print(f"Selesai: {siap} audio baharu.")
     finally:
         await client.disconnect()
