@@ -52,6 +52,11 @@ def kemas_tajuk(t):
     return t
 
 
+def tanpa_nombor(t):
+    """"Tajuk 1" menjadi "tajuk"; None jika tajuk tidak berakhir dengan nombor."""
+    return kunci(re.sub(r"\s+\d$", "", t)) if re.search(r"\s\d$", t) else None
+
+
 def slug(s, n=80):
     s = unicodedata.normalize("NFKD", re.sub(r"['‘’`]", "", s)).encode("ascii", "ignore").decode().lower()
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
@@ -114,6 +119,7 @@ def susun(pos, lama=()):
     dulu = {x["id"]: x for x in lama}
     guna = {x["url"] for x in lama}
     siap = []
+    asas_nombor = [tanpa_nombor(q["t"]) for q in hasil]
     for q in hasil:
         kaki = " \n".join(q.pop("kaki"))
         aid = q.pop("aid")
@@ -130,7 +136,8 @@ def susun(pos, lama=()):
         x = dulu.get(q["id"], {})
         url = x.get("url")
         if not url:
-            asas = url = slug(q["t"])
+            a = tanpa_nombor(q["t"])
+            asas = url = slug(a if a and asas_nombor.count(a) > 1 else q["t"])
             n = 2
             while url in guna:
                 url, n = f"{asas}-{n}", n + 1
@@ -150,7 +157,7 @@ def susun(pos, lama=()):
 def pasang(senarai):
     """Kumpulkan soalan sama yang dijawab beberapa syeikh ("… 1", "… 2").
     Pulangkan [(tajuk, url, [soal jawab])] ikut turutan asal."""
-    asas = [kunci(re.sub(r"\s+\d$", "", x["t"])) if re.search(r"\s\d$", x["t"]) else None for x in senarai]
+    asas = [tanpa_nombor(x["t"]) for x in senarai]
     r, ikut = [], {}
     for x, a in zip(senarai, asas):
         if a and asas.count(a) > 1:

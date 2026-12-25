@@ -34,7 +34,7 @@ def ringkas(s, n=155):
 
 def tanda(s):
     """Tanda baca guna fon lain: fon Hafs melukis ، sebagai bulatan."""
-    return re.sub(r"([^\u0610-\u061a\u0620-\u065f\u0670-\u06ed\s\ufd3e\ufd3f]+)", r'<span class="pk">\1</span>', s)
+    return re.sub(r"([^\u0610-\u061a\u0620-\u065f\u0670-\u06ed\s]+)", r'<span class="pk">\1</span>', s)
 
 
 def arab_dalam(s):

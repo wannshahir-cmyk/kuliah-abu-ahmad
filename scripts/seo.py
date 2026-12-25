@@ -264,7 +264,7 @@ def isi_bekas(html, buka, isi):
 
 def letak_tanya(html, bahagian):
     """Bahagian Tanya Syeikh dan pautannya pada menu laman utama."""
-    menu = '<!-- menu-tanya --><a href="#tanya">Soal jawab</a><!-- /menu-tanya -->' if bahagian else ""
+    menu = '<!-- menu-tanya --><a href="#tanya">Tanya</a><!-- /menu-tanya -->' if bahagian else ""
     html = re.sub(r"<!-- menu-tanya -->(?:.*?<!-- /menu-tanya -->)?", lambda _: menu or "<!-- menu-tanya -->", html, count=1)
     isi = f"<!-- tanya -->{bahagian}<!-- /tanya -->" if bahagian else "<!-- tanya -->"
     return re.sub(r"<!-- tanya -->(?:.*?<!-- /tanya -->)?", lambda _: isi, html, count=1, flags=re.S)
