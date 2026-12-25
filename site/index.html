@@ -628,7 +628,8 @@ const all=k=>{const tabs=S.filter(s=>L.some(x=>x.s===s.k)).map(s=>`<button role=
  open('Semua kuliah',hd+`<ol class="ol">${gs.map(g=>(g.n?`<li class="olh">${esc(g.n)}</li>`:'')+g.it.map(x=>`<li><button data-l="${x.id}"><b>${++n}</b><span><span style="font-weight:600">${esc(noOf(x))}</span> · ${esc(ttOf(x))}<br><span class="note">${md(pd(x.d))}</span></span><span aria-hidden="true">›</span></button></li>`).join('')).join('')}</ol>`)};
 const byId=id=>L.find(x=>x.id===+id);
 /* Kad menu: satu panel terbuka pada satu masa */
-const atas=()=>document.querySelector('.top .r1').getBoundingClientRect().bottom;
+/* Telefon: hanya baris menu melekat (.top tiada kotak); komputer: seluruh kepala laman */
+const atas=()=>document.querySelector(getComputedStyle(document.querySelector('.top')).display==='contents'?'.top .r1':'.top').getBoundingClientRect().bottom;
 const panel=(id,on)=>{const k=document.getElementById('kd-'+id),y=k.getBoundingClientRect().top;
  document.querySelectorAll('.pn').forEach(p=>{const o=on&&p.id===id;p.hidden=!o;document.getElementById('kd-'+p.id).setAttribute('aria-expanded',o)});
  /* Panel lain di atas mungkin baru ditutup: kekalkan kad di tempatnya pada skrin */
