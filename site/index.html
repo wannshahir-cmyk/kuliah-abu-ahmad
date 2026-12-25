@@ -149,7 +149,7 @@ html{scroll-padding-top:72px}
 .pn .tt1{margin-top:10px}
 .sb{font-size:1.125rem;margin-top:26px}
 .lg{margin-top:22px}
-.ringkas#series,.ringkas .ad,.ringkas .soon,.ringkas .bk:nth-child(n+7){display:none}
+#series.ringkas{display:none}
 @media(max-width:560px){
 .kad{gap:12px}
 .kd{padding:16px 14px}
@@ -159,7 +159,6 @@ html{scroll-padding-top:72px}
 .kd .go{font-size:.8125rem}
 .pn{padding:18px 16px}
 .pn .kr{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
-.ringkas .bk:nth-child(n+5){display:none}
 }
 
 .srch{display:flex;gap:8px;margin:20px 0 8px;max-width:560px}
@@ -468,9 +467,8 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
     <div class="cr"><form class="srch" id="crf" role="search"><input id="crq" type="search" placeholder="Cari dalam buku: hijab, isbal, maulid…" aria-label="Cari dalam buku terjemahan dan tajuk kuliah" autocomplete="off"></form>
     <div class="sum" id="crs" aria-live="polite"></div><div id="crr"></div></div>
     <div id="bkall">    <div class="books" id="books"></div>
-    <h3 class="ad" style="margin-top:44px;font-size:1.25rem">Akan datang</h3>
+    <h3 style="margin-top:44px;font-size:1.25rem">Akan datang</h3>
     <ul class="soon" id="soon"></ul>
-    <button class="btn pri lg" id="bLagi" aria-controls="bkall" aria-expanded="false" hidden></button>
     </div>
     <p class="note" style="margin-top:20px">Edaran percuma. Dilarang mencetak atau menjual tanpa izin bertulis Maktabah Ahmad Publisher.</p>
   </div>
@@ -575,10 +573,7 @@ const shopUrl=b=>/^https:\/\/shopee\.com\.my\//.test(b.shopee||'')?b.shopee:'';
 const bacaUrl=b=>/^buku\/[\w-]+\/$/.test(b.baca||'')?b.baca:'';
 const drawBooks=()=>{
  document.getElementById('books').innerHTML=B.filter(b=>b.st==='terbit').map(b=>`<${bacaUrl(b)?`a href="${esc(bacaUrl(b))}"`:'button'} class="bk" data-bk="${esc(b.k)}">${cover(b)}<span class="tt">${esc(b.t)}</span><span class="st">${bacaUrl(b)||pdfUrl(b)?'Baca percuma':'Akan dimuat naik'}</span></${bacaUrl(b)?'a':'button'}>`).join('');
- document.getElementById('soon').innerHTML=B.filter(b=>b.st!=='terbit').map(b=>`<li><span>${esc(b.t)}${b.pengarang?`<small>${esc(b.pengarang)}</small>`:''}</span><em class="${b.st==='hampir'?'h':''}">${b.st==='hampir'?'Hampir siap':'Dalam proses'}</em></li>`).join('');ringkasBuku()};
-const bLagi=document.getElementById('bLagi');
-const ringkasBuku=()=>{const n=B.filter(b=>b.st==='terbit').length;document.getElementById('bkall').classList.toggle('ringkas',!bSemua&&n>0);
- bLagi.hidden=!n;bLagi.textContent=bSemua?'Tunjuk sebahagian sahaja':`Lihat semua ${n} buku`;bLagi.setAttribute('aria-expanded',bSemua)};
+ document.getElementById('soon').innerHTML=B.filter(b=>b.st!=='terbit').map(b=>`<li><span>${esc(b.t)}${b.pengarang?`<small>${esc(b.pengarang)}</small>`:''}</span><em class="${b.st==='hampir'?'h':''}">${b.st==='hampir'?'Hampir siap':'Dalam proses'}</em></li>`).join('')};
 const buku=b=>{if(!b)return;const u=pdfUrl(b);
  open('Buku terjemahan',`<div class="bkp">${cover(b)}<div><div style="font-weight:700;font-size:1.25rem;line-height:1.25">${esc(b.t)}</div>
  <dl class="meta" style="margin-top:12px">${b.asal?`<dt>Tajuk asal</dt><dd class="ar" style="text-align:start;font-size:1.25rem">${esc(b.asal).replace(/([\u060C\u061B\u061F])/g,'<span class="pk">$1</span>')}</dd>`:''}${b.pengarang?`<dt>Pengarang</dt><dd>${esc(b.pengarang)}</dd>`:''}${b.penterjemah?`<dt>Terjemahan</dt><dd>${esc(b.penterjemah)}</dd>`:''}${b.tahun?`<dt>Terbit</dt><dd>${esc(b.tahun)}</dd>`:''}${b.hlm?`<dt>Halaman</dt><dd>${esc(b.hlm)}</dd>`:''}<dt>Penerbit</dt><dd>Maktabah Ahmad Publisher</dd></dl></div></div>
@@ -600,7 +595,7 @@ const groups=(s,it)=>{const bh=s.bahagian||[];if(!bh.length)return[{n:'',it}];
 const jdOf=s=>[s.hari,s.tempat,s.jadual].filter(Boolean).map(esc).join(' · ');
 const card=(x,latest,kitab)=>{const d=pd(x.d);return `<button class="card" data-l="${x.id}"><span class="no">${esc(noOf(x))}${x===latest?'<span class="new">Baru</span>':''}</span><span class="tt">${esc(ttOf(x))}</span><span class="dt">${kitab?esc(sOf(x.s).n)+'<br>':''}${HARI[d.getDay()]}, ${md(d)}${hij(d)?' · '+esc(hij(d)):''}</span><span class="ch" aria-hidden="true">›</span></button>`};
 const ser=document.getElementById('series'),baru=document.getElementById('baru'),baruR=document.getElementById('r-baru'),kLagi=document.getElementById('kLagi');
-let kSemua=false,bSemua=false;
+let kSemua=false;
 const draw=q=>{
  if(!L.length){ser.innerHTML=`<div class="empty">Rakaman sedang dipindahkan dari Telegram. Sementara itu, dengar di <a href="${CH}">saluran Telegram</a>.</div>`;return}
  q=(q||'').toLowerCase().trim();let any=0;const latest=L[0];
@@ -721,7 +716,6 @@ document.addEventListener('click',e=>{
  if(t.dataset.all)return all(t.dataset.all);
  if(t.dataset.pn)return panel(t.dataset.pn,document.getElementById(t.dataset.pn).hidden);
  if(t===kLagi){kSemua=!kSemua;draw('');if(!kSemua)document.getElementById('kuliah').scrollIntoView();return}
- if(t===bLagi){bSemua=!bSemua;ringkasBuku();if(!bSemua)document.getElementById('terjemahan').scrollIntoView();return}
  if(t.dataset.bk)return buku(bOf(t.dataset.bk));
  if(t.dataset.tab)return all(t.dataset.tab);
  if(t.dataset.share){const x=byId(t.dataset.share);return jemput(`Kuliah Abu Ahmad: ${noOf(x)}, ${ttOf(x)} (${md(pd(x.d))}). Dengar di sini: ${SITE}/#k${x.id}`)}
