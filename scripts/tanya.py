@@ -36,6 +36,9 @@ KAKI = re.compile(r"^(?:_{3,}$|#\w|Dijawab oleh\b|Transkrip\b.*\bterjemahan\b|Te
 BETUL = {"Penuntut Imu ": "Penuntut Ilmu "}
 
 
+SUSULAN = re.compile(r"\(\s*Soalan Susulan\s*(\d*)\s*\)\s*[-–:]?\s*(.+)", re.I)
+
+
 def bersih(s):
     return s.replace("\u200f", "").replace("\u200e", "").replace("\xa0", " ").replace("\ufe0f", "")
 
@@ -155,11 +158,16 @@ def susun(pos, lama=()):
 
 
 def pasang(senarai):
-    """Kumpulkan soalan sama yang dijawab beberapa syeikh ("… 1", "… 2").
+    """Kumpulkan soalan sama yang dijawab beberapa syeikh ("… 1", "… 2"), dan
+    letakkan "(Soalan Susulan n) - …" di bawah soalan utamanya.
     Pulangkan [(tajuk, url, [soal jawab])] ikut turutan asal."""
     asas = [tanpa_nombor(x["t"]) for x in senarai]
-    r, ikut = [], {}
+    r, ikut, utama = [], {}, {}
     for x, a in zip(senarai, asas):
+        m = SUSULAN.match(x["t"])
+        if m and kunci(m[2]) in utama:
+            utama[kunci(m[2])][2].append(x)
+            continue
         if a and asas.count(a) > 1:
             if a in ikut:
                 ikut[a][2].append(x)
@@ -168,5 +176,6 @@ def pasang(senarai):
             ikut[a] = g
         else:
             g = (x["t"], x["url"], [x])
+        utama[kunci(g[0])] = g
         r.append(g)
     return r

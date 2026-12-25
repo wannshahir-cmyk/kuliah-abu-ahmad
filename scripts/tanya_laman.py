@@ -109,17 +109,24 @@ def isi_templat(templat, nilai):
 def halaman(g, semua, templat, seo):
     tajuk, alamat, xs = g
     url = seo.ASAS + AKAR + alamat + "/"
-    satu = len(xs) == 1
+    susulan = [x for x in xs[1:] if tanya.SUSULAN.match(x["t"])]
+    jawab = [x for x in xs if x not in susulan]
+    satu = len(jawab) == 1
     isi = []
     if satu:
         isi.append(pemain(xs[0], "Dengar jawapan syeikh"))
     isi.append(f'<h2>Soalan</h2>\n<div class="soal">{perenggan(xs[0]["soalan"])}</div>')
-    for x in xs:
+    for x in jawab:
         if satu:
             isi.append("<h2>Jawapan</h2>")
         else:
             isi.append(f'<h2 class="jj">Jawapan {escape(x["syeikh"])}</h2>' + pemain(x, "Dengar jawapan ini"))
         isi.append(f'<div class="jw">{perenggan(x["jawapan"])}</div>' + kredit(x))
+    for x in susulan:
+        n = tanya.SUSULAN.match(x["t"])[1]
+        isi.append(f'<h2 class="jj">Soalan susulan {n}</h2>\n<div class="soal">{perenggan(x["soalan"])}</div>'
+                   + pemain(x, "Dengar jawapan ini")
+                   + f'<h2>Jawapan</h2><div class="jw">{perenggan(x["jawapan"])}</div>' + kredit(x))
     topik = list(dict.fromkeys(t for x in xs for t in x["topik"]))
     isi.append('<div class="tp">' + "".join(f'<a href="../#{kunci_topik(t)}">{escape(t)}</a>' for t in topik) + "</div>")
     lain = berkaitan(g, semua)
@@ -179,7 +186,7 @@ def senarai(semua, templat, seo):
     li = []
     for g in semua:
         tp = " ".join(kunci_topik(t) for t in dict.fromkeys(t for x in g[2] for t in x["topik"]))
-        cari = " ".join(g[2][0]["soalan"].split() + [t.replace("_", " ") for x in g[2] for t in x.get("tags", [])])
+        cari = " ".join(" ".join(x["soalan"] for x in g[2]).split() + [t.replace("_", " ") for x in g[2] for t in x.get("tags", [])])
         li.append(f'<li data-t="{tp}" data-c="{escape(cari)}">{baris(g)}</li>')
     desc = (f"{len(semua)} soal jawab agama bersama masyaikh di Yaman: jawapan dalam bahasa Melayu "
             "berserta rakaman asal bahasa Arab.")
@@ -222,4 +229,11 @@ def bina(akar, seo):
     tulis = {Path(akar) / AKAR / "index.html": senarai(semua, templat, seo)}
     for g in semua:
         tulis[Path(akar) / AKAR / g[1] / "index.html"] = halaman(g, semua, templat, seo)
+        for x in g[2][1:]:
+            if tanya.SUSULAN.match(x["t"]):      # alamat lama soalan susulan
+                url = seo.ASAS + AKAR + g[1] + "/"
+                tulis[Path(akar) / AKAR / x["url"] / "index.html"] = (
+                    f'<!DOCTYPE html><html lang="ms"><meta charset="utf-8"><title>{escape(g[0])}</title>'
+                    f'<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0;url=../{g[1]}/">'
+                    f'<a href="../{g[1]}/">{escape(g[0])}</a></html>\n')
     return tulis, [AKAR] + [f"{AKAR}{g[1]}/" for g in semua], bahagian_utama(semua)
