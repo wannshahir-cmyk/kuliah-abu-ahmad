@@ -10,6 +10,7 @@ Dijalankan oleh pages.yml sebelum laman diterbitkan, selepas carian.py:
   * pautan dan senarai buku dimasukkan terus ke dalam HTML laman utama;
   * canonical, og:url, gambar kongsi dan data berstruktur untuk setiap buku;
   * kotak "Suka naskhah cetak?" (Shopee atau WhatsApp) pada setiap halaman buku;
+  * site/tanya-syeikh/: soal jawab daripada data/tanya.json (lihat tanya_laman.py);
   * site/sitemap.xml.
 
 Hasilnya tidak disimpan dalam repo. Selamat dijalankan berulang kali.
@@ -21,6 +22,8 @@ from datetime import date
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
+
+import tanya_laman
 
 ASAS = "https://kuliahabuahmad.halaqah.space/"
 NAMA = "Kuliah Abu Ahmad"
@@ -259,6 +262,14 @@ def isi_bekas(html, buka, isi):
     return baru
 
 
+def letak_tanya(html, bahagian):
+    """Bahagian Tanya Syeikh dan pautannya pada menu laman utama."""
+    menu = '<!-- menu-tanya --><a href="#tanya">Tanya</a><!-- /menu-tanya -->' if bahagian else ""
+    html = re.sub(r"<!-- menu-tanya -->(?:.*?<!-- /menu-tanya -->)?", lambda _: menu or "<!-- menu-tanya -->", html, count=1)
+    isi = f"<!-- tanya -->{bahagian}<!-- /tanya -->" if bahagian else "<!-- tanya -->"
+    return re.sub(r"<!-- tanya -->(?:.*?<!-- /tanya -->)?", lambda _: isi, html, count=1, flags=re.S)
+
+
 def main(akar):
     akar = Path(akar)
     siri, buku = baca(akar / "data/siri.json"), baca(akar / "data/buku.json")
@@ -284,9 +295,15 @@ def main(akar):
     utama = isi_bekas(utama, '<div class="books" id="books">', "".join(
         f'<a class="bk" href="{b["baca"]}"><span class="tt">{escape(b["t"])}</span>'
         f'<span class="st">{escape(b.get("pengarang") or "")}</span></a>' for b in buku))
-    tulis[akar / "index.html"] = utama
+    try:
+        halaman_tanya, alamat_tanya, bahagian_tanya = tanya_laman.bina(akar, sys.modules[__name__])
+    except Exception as e:  # noqa: BLE001  (masalah di sini tidak patut menahan halaman lain)
+        print(f"::warning::tanya: halaman tidak dijana ({type(e).__name__}: {e})")
+        halaman_tanya, alamat_tanya, bahagian_tanya = {}, [], ""
+    tulis.update(halaman_tanya)
+    tulis[akar / "index.html"] = letak_tanya(utama, bahagian_tanya)
 
-    alamat = [""] + [url_siri(s) for s in siri] + [b["baca"] for b in buku]
+    alamat = [""] + [url_siri(s) for s in siri] + [b["baca"] for b in buku] + alamat_tanya
     tulis[akar / "sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{ASAS}{escape(u)}</loc></url>\n" for u in alamat) + "</urlset>\n")
@@ -294,7 +311,7 @@ def main(akar):
     for f, t in tulis.items():       # tulis di akhir: jika ada ralat, laman asal tidak terjejas
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(t, encoding="utf-8")
-    print(f"seo: {len(siri)} siri, {len(buku)} buku, {len(alamat)} alamat dalam sitemap")
+    print(f"seo: {len(siri)} siri, {len(buku)} buku, {len(halaman_tanya)} halaman soal jawab, {len(alamat)} alamat dalam sitemap")
 
 
 if __name__ == "__main__":

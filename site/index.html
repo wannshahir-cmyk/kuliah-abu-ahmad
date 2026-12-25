@@ -141,6 +141,13 @@ html{scroll-padding-top:72px}
 .swipe button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:1.1rem}
 .empty{padding:24px 0;color:var(--mut)}
 
+#tanya{padding-top:0}
+#tanya>.wrap{border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+.sj{list-style:none;margin:16px 0 22px;padding:0}
+.sj li{border-bottom:1px solid var(--line)}
+.sj a{display:block;padding:14px 0;text-decoration:none}
+.sj b{display:block;font-weight:600;line-height:1.4;color:var(--accInk)}
+.sj small{display:block;font-size:.8125rem;color:var(--mut);margin-top:2px}
 #terjemahan{background:var(--soft)}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42%,150px),1fr));gap:22px 16px;margin-top:24px}
 .bk{color:inherit;text-decoration:none;background:none;border:0;padding:0;text-align:left;display:grid;gap:8px;align-content:start}
@@ -251,7 +258,7 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
 <header class="top">
   <div class="r1">
     <a class="brand" href="#utama"><img src="logo.jpg" alt="Logo Kuliah Abu Ahmad" width="38" height="38"><span>Kuliah Abu Ahmad</span></a>
-    <nav><a href="#kuliah">Kuliah</a><a href="#terjemahan">Buku</a><button data-open="paparan">Paparan</button><button data-open="jemput">Kongsi</button></nav>
+    <nav><a href="#kuliah">Kuliah</a><!-- menu-tanya --><a href="#terjemahan">Buku</a><button data-open="paparan">Paparan</button><button data-open="jemput">Kongsi</button></nav>
   </div>
   <div class="r2">
     <div class="nx" id="nxTop"></div>
@@ -340,6 +347,8 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
     <div id="series"><div class="empty">Memuatkan senarai kuliah…</div></div>
   </div>
 </section>
+
+<!-- tanya -->
 
 <section class="band" id="terjemahan">
   <div class="wrap">

@@ -45,6 +45,20 @@ jobs:
           MAX_ITEMS: ${{ github.event.inputs.max_items || '3' }}
         run: python scripts/sync.py
 
+      - name: Salin soal jawab Tanya Syeikh
+        # Selepas kuliah, supaya sesi Telegram tidak digunakan serentak.
+        # Jika gagal, salinan kuliah tidak terjejas.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 60
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+          IA_ACCESS: ${{ secrets.IA_ACCESS }}
+          IA_SECRET: ${{ secrets.IA_SECRET }}
+        run: python scripts/tanya_sync.py
+
       - name: Simpan senarai kuliah
         if: always()
         run: |
