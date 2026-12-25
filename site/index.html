@@ -34,9 +34,9 @@ h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.1;margin:0}
 h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
 a{color:inherit}
 .band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
-#kelas{padding-bottom:clamp(24px,3vw,40px)}
-#kelas+#kuliah{padding-top:0}
-#kelas+#kuliah>.wrap{border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+#menu{padding-bottom:clamp(28px,4vw,48px)}
+#kuliah{padding-top:0}
+#kuliah>.wrap{border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
 .wrap{max-width:1040px;margin:0 auto}
 .ar{font-family:'KFGQPC Hafs','Amiri Quran',serif;direction:rtl;line-height:1.9}
 .pk{font-family:Arial,'Noto Naskh Arabic',sans-serif}
@@ -104,6 +104,46 @@ html{scroll-padding-top:72px}
 .wk li.on small{color:#4d6b5c}
 @media(max-width:720px){.nxt{grid-template-columns:1fr}}
 
+/* Kad menu. Panel mengikut kadnya dalam HTML; "dense" mengisi baki baris supaya panel sentiasa terbuka tepat di bawah baris kad itu. */
+.kad{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(9rem,(100% - 28px)/3),1fr));grid-auto-flow:dense;gap:14px;margin-top:22px}
+.kd{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.kd:hover{border-color:var(--deep)}
+.kd svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.kd .ik{width:34px;height:34px;color:var(--acc);margin-bottom:14px}
+.kd b{font-size:1.125rem;font-weight:700;line-height:1.25}
+.kd .ds{font-size:.9375rem;line-height:1.5;color:var(--mut);margin:6px 0 14px}
+.kd .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:.875rem;font-weight:600;color:var(--accInk)}
+.kd .an{width:16px;height:16px;stroke-width:2.2;transition:transform .2s}
+.kd[aria-expanded=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.kd[aria-expanded=true] .ds{color:#d6e6db}
+.kd[aria-expanded=true] .go{color:#fff}
+.kd[aria-expanded=true] .ik{color:#e3b84f}
+.kd .b2,.kd[aria-expanded=true] .b1{display:none}
+.kd[aria-expanded=true] .b2{display:inline}
+.kd[aria-expanded=true] .an{transform:rotate(180deg)}
+.kd[aria-expanded=true]::after{content:"";position:absolute;left:50%;top:100%;margin-left:-11px;border:11px solid #0000;border-top-color:var(--deep);border-bottom:0}
+.pn{grid-column:1/-1;background:var(--soft);border:1px solid var(--line);border-top:3px solid var(--deep);border-radius:16px;padding:clamp(18px,3vw,32px);animation:buka .22s ease-out}
+.pn[hidden]{display:none}
+@keyframes buka{from{opacity:0;transform:translateY(-8px)}}
+.pn .kr{margin-inline:calc(-1*clamp(18px,3vw,32px));padding-inline:clamp(18px,3vw,32px);scroll-padding-inline:clamp(18px,3vw,32px)}
+.pn .pt1{font-size:1.375rem}
+.pn .kw,.pn .tg span{background:var(--bg)}
+.pn .tt1{margin-top:10px}
+.sb{font-size:1.125rem;margin-top:26px}
+.lg{margin-top:22px}
+.ringkas#series,.ringkas .ad,.ringkas .soon,.ringkas .bk:nth-child(n+7){display:none}
+@media(max-width:560px){
+.kad{gap:12px}
+.kd{padding:16px 14px}
+.kd .ik{width:30px;height:30px;margin-bottom:10px}
+.kd b{font-size:1rem}
+.kd .ds{font-size:.8125rem;margin:4px 0 12px}
+.kd .go{font-size:.8125rem}
+.pn{padding:18px 16px}
+.pn .kr{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+.ringkas .bk:nth-child(n+5){display:none}
+}
+
 .srch{display:flex;gap:8px;margin:20px 0 8px;max-width:560px}
 .srch input{flex:1;font:16px Montserrat,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;min-height:46px}
 .ser{margin-top:36px}
@@ -133,7 +173,7 @@ html{scroll-padding-top:72px}
 .card .no{font-weight:800;color:var(--deep);font-size:.9375rem;display:flex;gap:8px;align-items:center}
 :root[data-theme=dark] .card .no{color:#6fd3a9}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card .no{color:#6fd3a9}}
-.new{font-size:.6875rem;font-weight:700;background:var(--acc);color:#1b1404;border-radius:999px;padding:1px 8px}
+.new{flex:none;font-size:.6875rem;font-weight:700;background:var(--acc);color:#1b1404;border-radius:999px;padding:1px 8px}
 .card .tt{grid-column:1;font-weight:600;line-height:1.35}
 .card .dt{grid-column:1;font-size:.8125rem;color:var(--mut)}
 .card .ch{grid-row:1/4;grid-column:2;align-self:center;color:var(--mut);font-size:1.4rem}
@@ -180,21 +220,21 @@ html{scroll-padding-top:72px}
 .crl mark{background:light-dark(#f2dfa6,#5a4a1c);color:inherit;border-radius:3px;padding:0 1px}
 .crm{font:600 .8125rem Montserrat,sans-serif;color:var(--accInk);background:none;border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px}
 @media(max-width:420px){.bkp{grid-template-columns:1fr}.bkp .cv{width:140px}}
-#hubung{background:var(--bg)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:22px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .box h3{font-size:1.125rem;margin-bottom:6px}
 .box p{margin:0 0 14px;color:var(--mut)}
 
-.bio p{max-width:40em}
-.bio details{margin-top:14px;border-top:1px solid var(--line)}
-.bio summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
-.bio ul{margin:0 0 14px;padding-left:20px}
+#ustaz>p{max-width:40em}
+#ustaz details{margin-top:14px;border-top:1px solid var(--line)}
+#ustaz summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
+#ustaz ul:not(.teach){margin:0 0 14px;padding-left:20px}
 .teach{columns:2 260px;column-gap:24px;margin:0 0 14px;padding:0;list-style:none}
 .teach li{break-inside:avoid;padding:4px 0;font-size:.9375rem}
 .teach span{color:var(--mut);font-size:.8125rem}
 .teach a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
-blockquote{margin:40px auto 0;text-align:center;max-width:44em;padding:28px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#hadis{padding-block:clamp(28px,4vw,48px)}
+blockquote{margin:0 auto;text-align:center;max-width:44em;padding:28px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 blockquote .ar{font-size:1.75rem;line-height:2;color:var(--accInk)}
 blockquote p{margin:12px 0 6px;font-size:1.0625rem}
 blockquote cite{font-style:normal;font-size:.875rem;color:var(--mut)}
@@ -296,9 +336,16 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
   </div>
 </section>
 
-<section class="band" id="kelas">
+<section class="band" id="menu">
   <div class="wrap">
-    <h2>Kelas Pengajian</h2>
+    <h2>Apa yang anda cari?</h2>
+    <div class="kad">
+      <a class="kd" href="#kuliah"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><b>Kuliah</b><span class="ds">Rakaman kuliah, ikut kitab dari bab ke bab.</span><span class="go">Dengar kuliah<svg class="an" viewBox="0 0 24 24" aria-hidden="true"><path d='M12 5v14m-6-6 6 6 6-6'/></svg></span></a>
+      <a class="kd" href="#tanya"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4.5 4v-4H4Z"/><path d="M8 9h8M8 12.3h5"/></svg><b>Tanya Syeikh</b><span class="ds">Soal jawab agama bersama masyaikh di Yaman.</span><span class="go">Baca soal jawab<svg class="an" viewBox="0 0 24 24" aria-hidden="true"><path d='M12 5v14m-6-6 6 6 6-6'/></svg></span></a>
+      <a class="kd" href="#terjemahan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13.5c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2V4.5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5V20"/></svg><b>Buku</b><span class="ds">Buku terjemahan, percuma dibaca di sini.</span><span class="go">Baca buku<svg class="an" viewBox="0 0 24 24" aria-hidden="true"><path d='M12 5v14m-6-6 6 6 6-6'/></svg></span></a>
+      <button class="kd" id="kd-kelas" data-pn="kelas" aria-expanded="false" aria-controls="kelas"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 5l9.5 4L12 13Z"/><path d="M6.5 11v5c1.5 1.300 3.300 2 5.5 2s4-.7 5.5-2v-5M21.5 9v5.5"/></svg><b>Kelas Pengajian</b><span class="ds">Tahfiz, bimbingan al-Quran dan bahasa Arab.</span><span class="go"><span class="b1">Lihat maklumat</span><span class="b2">Tutup</span><svg class="an" viewBox="0 0 24 24" aria-hidden="true"><path d='m6 9 6 6 6-6'/></svg></span></button>
+      <div class="pn" id="kelas" role="region" aria-labelledby="kd-kelas" hidden>
+    <h3 class="pt1">Kelas Pengajian</h3>
     <p class="muted" style="margin:8px 0 0">Kelas al-Quran dan bahasa Arab bersama Abu Ahmad. Tidak dirakam.</p>
     <div class="row kr" id="r-kelas">
       <article class="kc" id="tahfiz">
@@ -336,48 +383,11 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
     </div>
     <div class="swipe"><button data-sw="kelas" data-dir="-1" aria-label="Sebelum">‹</button><button data-sw="kelas" data-dir="1" aria-label="Seterusnya">›</button><span>Seret untuk kelas lain</span></div>
     <p class="note" style="margin-top:10px">Boleh juga telefon <a href="tel:+60194790952" style="font-weight:600;color:var(--accInk)">019-479 0952</a>.</p>
-  </div>
-</section>
-
-<section class="band" id="kuliah">
-  <div class="wrap">
-    <h2>Semua kuliah</h2>
-    <p class="muted" style="margin:8px 0 0">Setiap kuliah boleh didengar terus di sini. Terbaru di hadapan.</p>
-    <form class="srch" id="srch" role="search"><input id="q" type="search" placeholder="Cari: amanah, al-Baqarah, Panggas…" aria-label="Cari kuliah"></form>
-    <div id="series"><div class="empty">Memuatkan senarai kuliah…</div></div>
-  </div>
-</section>
-
-<!-- tanya -->
-
-<section class="band" id="terjemahan">
-  <div class="wrap">
-    <h2>Buku terjemahan</h2>
-    <p class="muted" style="margin:8px 0 0">Karya terjemahan Abu Ahmad terbitan Maktabah Ahmad Publisher. Boleh dibaca secara percuma.</p>
-    <div class="cr"><form class="srch" id="crf" role="search"><input id="crq" type="search" placeholder="Cari dalam buku: hijab, isbal, maulid…" aria-label="Cari dalam buku terjemahan dan tajuk kuliah" autocomplete="off"></form>
-    <div class="sum" id="crs" aria-live="polite"></div><div id="crr"></div></div>
-    <div id="bkall">    <div class="books" id="books"></div>
-    <h3 style="margin-top:44px;font-size:1.25rem">Akan datang</h3>
-    <ul class="soon" id="soon"></ul>
-    </div>
-    <p class="note" style="margin-top:20px">Edaran percuma. Dilarang mencetak atau menjual tanpa izin bertulis Maktabah Ahmad Publisher.</p>
-  </div>
-</section>
-
-<section class="band" id="hubung">
-  <div class="wrap">
-    <h2>Kekal berhubung</h2>
-    <div class="two">
-      <div class="box"><h3>Ada soalan?</h3><p>Hantar soalan berkaitan isi kuliah melalui Telegram.</p><a class="btn pri" href="https://t.me/wann_shahir">Tanya di Telegram</a></div>
-      <div class="box"><h3>Jumpa kesilapan?</h3><p>Laporkan sebarang kesilapan dalam rakaman, ringkasan atau nota supaya dapat dibetulkan.</p><a class="btn" href="https://t.me/wann_shahir">Laporkan kepada @wann_shahir</a></div>
-    </div>
-    <p class="muted" style="margin-top:18px">Mahu peringatan setiap kali kuliah baru dimuat naik? <a href="https://t.me/kuliahabuahmad">Sertai saluran Telegram Kuliah Abu Ahmad</a>.</p>
-  </div>
-</section>
-
-<section class="band bio" id="ustaz">
-  <div class="wrap">
-    <h2>Tentang Abu Ahmad</h2>
+    <button class="link tt1" data-pn="kelas">Tutup bahagian ini</button>
+      </div>
+      <button class="kd" id="kd-ustaz" data-pn="ustaz" aria-expanded="false" aria-controls="ustaz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></svg><b>Tentang Abu Ahmad</b><span class="ds">Pengajian di Yaman dan guru-guru beliau.</span><span class="go"><span class="b1">Lihat maklumat</span><span class="b2">Tutup</span><svg class="an" viewBox="0 0 24 24" aria-hidden="true"><path d='m6 9 6 6 6-6'/></svg></span></button>
+      <div class="pn" id="ustaz" role="region" aria-labelledby="kd-ustaz" hidden>
+    <h3 class="pt1">Tentang Abu Ahmad</h3>
     <p style="margin-top:14px"><b>Abu Ahmad Wan Shahir bin Wan Perwira</b> menuntut ilmu di Dar al-Hadith, Dammaj, Yaman dari tahun 2009 hingga 2013, kemudian di Masjid al-Fath, Sanaa. Sepanjang pengajian di Yaman, beliau berguru dengan 17 orang guru dalam pelbagai bidang ilmu. Kini beliau mengajar kitab di masjid dan surau sekitar Perlis.</p>
     <details>
       <summary>Pengajian di Yaman</summary>
@@ -394,6 +404,56 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
       <summary>Terjemahan</summary>
       <p class="muted">14 karya telah diterbitkan dan beberapa lagi sedang diusahakan. <a href="#terjemahan">Lihat senarai buku terjemahan</a>.</p>
     </details>
+    <button class="link tt1" data-pn="ustaz">Tutup bahagian ini</button>
+      </div>
+      <button class="kd" id="kd-hubung" data-pn="hubung" aria-expanded="false" aria-controls="hubung"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.300L18 7l-6.500 7.800V20l3-3.700 3.500 2Z"/></svg><b>Hubungi</b><span class="ds">Hantar soalan atau laporkan kesilapan.</span><span class="go"><span class="b1">Lihat maklumat</span><span class="b2">Tutup</span><svg class="an" viewBox="0 0 24 24" aria-hidden="true"><path d='m6 9 6 6 6-6'/></svg></span></button>
+      <div class="pn" id="hubung" role="region" aria-labelledby="kd-hubung" hidden>
+    <h3 class="pt1">Kekal berhubung</h3>
+    <div class="two">
+      <div class="box"><h3>Ada soalan?</h3><p>Hantar soalan berkaitan isi kuliah melalui Telegram.</p><a class="btn pri" href="https://t.me/wann_shahir">Tanya di Telegram</a></div>
+      <div class="box"><h3>Jumpa kesilapan?</h3><p>Laporkan sebarang kesilapan dalam rakaman, ringkasan atau nota supaya dapat dibetulkan.</p><a class="btn" href="https://t.me/wann_shahir">Laporkan kepada @wann_shahir</a></div>
+    </div>
+    <p class="muted" style="margin-top:18px">Mahu peringatan setiap kali kuliah baru dimuat naik? <a href="https://t.me/kuliahabuahmad">Sertai saluran Telegram Kuliah Abu Ahmad</a>.</p>
+    <button class="link tt1" data-pn="hubung">Tutup bahagian ini</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kuliah">
+  <div class="wrap">
+    <h2>Kuliah</h2>
+    <p class="muted" style="margin:8px 0 0">Setiap kuliah boleh didengar terus di sini.</p>
+    <form class="srch" id="srch" role="search"><input id="q" type="search" placeholder="Cari: amanah, al-Baqarah, Panggas…" aria-label="Cari kuliah"></form>
+    <div id="baru" hidden>
+      <h3 class="sb">Terbaru</h3>
+      <div class="row" id="r-baru"></div>
+      <div class="swipe"><button data-sw="baru" data-dir="-1" aria-label="Sebelum">‹</button><button data-sw="baru" data-dir="1" aria-label="Seterusnya">›</button><span>Seret untuk kuliah terdahulu</span></div>
+    </div>
+    <div id="series"><p class="empty">Memuatkan senarai kuliah…</p></div>
+    <button class="btn pri lg" id="kLagi" aria-controls="series" aria-expanded="false" hidden></button>
+  </div>
+</section>
+
+<!-- tanya -->
+
+<section class="band" id="terjemahan">
+  <div class="wrap">
+    <h2>Buku terjemahan</h2>
+    <p class="muted" style="margin:8px 0 0">Karya terjemahan Abu Ahmad terbitan Maktabah Ahmad Publisher. Boleh dibaca secara percuma.</p>
+    <div class="cr"><form class="srch" id="crf" role="search"><input id="crq" type="search" placeholder="Cari dalam buku: hijab, isbal, maulid…" aria-label="Cari dalam buku terjemahan dan tajuk kuliah" autocomplete="off"></form>
+    <div class="sum" id="crs" aria-live="polite"></div><div id="crr"></div></div>
+    <div id="bkall">    <div class="books" id="books"></div>
+    <h3 class="ad" style="margin-top:44px;font-size:1.25rem">Akan datang</h3>
+    <ul class="soon" id="soon"></ul>
+    <button class="btn pri lg" id="bLagi" aria-controls="bkall" aria-expanded="false" hidden></button>
+    </div>
+    <p class="note" style="margin-top:20px">Edaran percuma. Dilarang mencetak atau menjual tanpa izin bertulis Maktabah Ahmad Publisher.</p>
+  </div>
+</section>
+
+<section class="band" id="hadis">
+  <div class="wrap">
     <blockquote>
       <div class="ar">إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ أَوْ عِلْمٍ يُنْتَفَعُ بِهِ أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ</div>
       <p>"Apabila seseorang manusia meninggal dunia, terputuslah amalannya kecuali tiga perkara: sedekah jariah, ilmu yang dimanfaatkan, atau anak soleh yang mendoakannya."</p>
@@ -491,7 +551,10 @@ const shopUrl=b=>/^https:\/\/shopee\.com\.my\//.test(b.shopee||'')?b.shopee:'';
 const bacaUrl=b=>/^buku\/[\w-]+\/$/.test(b.baca||'')?b.baca:'';
 const drawBooks=()=>{
  document.getElementById('books').innerHTML=B.filter(b=>b.st==='terbit').map(b=>`<${bacaUrl(b)?`a href="${esc(bacaUrl(b))}"`:'button'} class="bk" data-bk="${esc(b.k)}">${cover(b)}<span class="tt">${esc(b.t)}</span><span class="st">${bacaUrl(b)||pdfUrl(b)?'Baca percuma':'Akan dimuat naik'}</span></${bacaUrl(b)?'a':'button'}>`).join('');
- document.getElementById('soon').innerHTML=B.filter(b=>b.st!=='terbit').map(b=>`<li><span>${esc(b.t)}${b.pengarang?`<small>${esc(b.pengarang)}</small>`:''}</span><em class="${b.st==='hampir'?'h':''}">${b.st==='hampir'?'Hampir siap':'Dalam proses'}</em></li>`).join('')};
+ document.getElementById('soon').innerHTML=B.filter(b=>b.st!=='terbit').map(b=>`<li><span>${esc(b.t)}${b.pengarang?`<small>${esc(b.pengarang)}</small>`:''}</span><em class="${b.st==='hampir'?'h':''}">${b.st==='hampir'?'Hampir siap':'Dalam proses'}</em></li>`).join('');ringkasBuku()};
+const bLagi=document.getElementById('bLagi');
+const ringkasBuku=()=>{const n=B.filter(b=>b.st==='terbit').length;document.getElementById('bkall').classList.toggle('ringkas',!bSemua&&n>0);
+ bLagi.hidden=!n;bLagi.textContent=bSemua?'Tunjuk sebahagian sahaja':`Lihat semua ${n} buku`;bLagi.setAttribute('aria-expanded',bSemua)};
 const buku=b=>{if(!b)return;const u=pdfUrl(b);
  open('Buku terjemahan',`<div class="bkp">${cover(b)}<div><div style="font-weight:700;font-size:1.25rem;line-height:1.25">${esc(b.t)}</div>
  <dl class="meta" style="margin-top:12px">${b.asal?`<dt>Tajuk asal</dt><dd class="ar" style="text-align:start;font-size:1.25rem">${esc(b.asal).replace(/([\u060C\u061B\u061F])/g,'<span class="pk">$1</span>')}</dd>`:''}${b.pengarang?`<dt>Pengarang</dt><dd>${esc(b.pengarang)}</dd>`:''}${b.penterjemah?`<dt>Terjemahan</dt><dd>${esc(b.penterjemah)}</dd>`:''}${b.tahun?`<dt>Terbit</dt><dd>${esc(b.tahun)}</dd>`:''}${b.hlm?`<dt>Halaman</dt><dd>${esc(b.hlm)}</dd>`:''}<dt>Penerbit</dt><dd>Maktabah Ahmad Publisher</dd></dl></div></div>
@@ -511,11 +574,16 @@ const bOfL=(s,x)=>{const bh=s.bahagian||[];if(!bh.length)return null;const tg=x.
 const groups=(s,it)=>{const bh=s.bahagian||[];if(!bh.length)return[{n:'',it}];
  const g=bh.map(b=>({n:b.n,it:it.filter(x=>bOfL(s,x)===b)})),r=it.filter(x=>!bOfL(s,x));if(r.length)g.push({n:'Lain-lain',it:r});return g.filter(x=>x.it.length)};
 const jdOf=s=>[s.hari,s.tempat,s.jadual].filter(Boolean).map(esc).join(' · ');
-const card=(x,latest)=>{const d=pd(x.d);return `<button class="card" data-l="${x.id}"><span class="no">${esc(noOf(x))}${x===latest?'<span class="new">Baru</span>':''}</span><span class="tt">${esc(ttOf(x))}</span><span class="dt">${HARI[d.getDay()]}, ${md(d)}${hij(d)?' · '+esc(hij(d)):''}</span><span class="ch" aria-hidden="true">›</span></button>`};
-const ser=document.getElementById('series');
+const card=(x,latest,kitab)=>{const d=pd(x.d);return `<button class="card" data-l="${x.id}"><span class="no">${esc(noOf(x))}${x===latest?'<span class="new">Baru</span>':''}</span><span class="tt">${esc(ttOf(x))}</span><span class="dt">${kitab?esc(sOf(x.s).n)+'<br>':''}${HARI[d.getDay()]}, ${md(d)}${hij(d)?' · '+esc(hij(d)):''}</span><span class="ch" aria-hidden="true">›</span></button>`};
+const ser=document.getElementById('series'),baru=document.getElementById('baru'),baruR=document.getElementById('r-baru'),kLagi=document.getElementById('kLagi');
+let kSemua=false,bSemua=false;
 const draw=q=>{
  if(!L.length){ser.innerHTML=`<div class="empty">Rakaman sedang dipindahkan dari Telegram. Sementara itu, dengar di <a href="${CH}">saluran Telegram</a>.</div>`;return}
  q=(q||'').toLowerCase().trim();let any=0;const latest=L[0];
+ /* Tanpa carian: tunjuk 6 terbaru sahaja; senarai penuh dibuka dengan butang */
+ baru.hidden=!!q||kSemua;kLagi.hidden=!!q;ser.classList.toggle('ringkas',!q&&!kSemua);
+ baruR.innerHTML=L.slice(0,6).map(x=>card(x,latest,1)).join('');
+ kLagi.textContent=kSemua?'Tunjuk yang terbaru sahaja':`Lihat semua ${L.length} kuliah ikut kitab`;kLagi.setAttribute('aria-expanded',kSemua);
  ser.innerHTML=S.map(s=>{const all=L.filter(x=>x.s===s.k);let it=all.filter(x=>!q||[x.tajuk,x.hal,x.bab,x.tempat,x.pengarang,x.bidang,(x.tags||[]).join(' '),s.n,s.by,s.hari,s.tempat].join(' ').toLowerCase().includes(q));if(!it.length)return'';any=1;
   if(s.tamat)it=it.slice().reverse();
   const gs=groups(s,it),sub=gs.length>1||gs[0].n;
@@ -559,7 +627,19 @@ const all=k=>{const tabs=S.filter(s=>L.some(x=>x.s===s.k)).map(s=>`<button role=
  const gs=groups(s,it);let n=0;
  open('Semua kuliah',hd+`<ol class="ol">${gs.map(g=>(g.n?`<li class="olh">${esc(g.n)}</li>`:'')+g.it.map(x=>`<li><button data-l="${x.id}"><b>${++n}</b><span><span style="font-weight:600">${esc(noOf(x))}</span> · ${esc(ttOf(x))}<br><span class="note">${md(pd(x.d))}</span></span><span aria-hidden="true">›</span></button></li>`).join('')).join('')}</ol>`)};
 const byId=id=>L.find(x=>x.id===+id);
-const fromHash=()=>{const m=/^#k(\d+)$/.exec(location.hash);if(m)lec(byId(m[1]))};
+/* Kad menu: satu panel terbuka pada satu masa */
+const atas=()=>document.querySelector('.top .r1').getBoundingClientRect().bottom;
+const panel=(id,on)=>{const k=document.getElementById('kd-'+id),y=k.getBoundingClientRect().top;
+ document.querySelectorAll('.pn').forEach(p=>{const o=on&&p.id===id;p.hidden=!o;document.getElementById('kd-'+p.id).setAttribute('aria-expanded',o)});
+ /* Panel lain di atas mungkin baru ditutup: kekalkan kad di tempatnya pada skrin */
+ scrollBy({top:k.getBoundingClientRect().top-y,behavior:'instant'});
+ const r=k.getBoundingClientRect();
+ if(on?r.bottom+260>innerHeight:r.top<atas())scrollBy({top:r.top-atas()-14});
+ if(!on)k.focus({preventScroll:true})};
+/* Pautan seperti #kelas atau #tahfiz membuka panel yang mengandunginya */
+const keBahagian=h=>{const e=/^#[a-z][\w-]*$/.test(h)?document.getElementById(h.slice(1)):null,p=e&&e.closest('.pn');if(!p)return false;
+ panel(p.id,true);(e===p?document.getElementById('kd-'+p.id):e).scrollIntoView();return true};
+const fromHash=()=>{const m=/^#k(\d+)$/.exec(location.hash);if(m)lec(byId(m[1]));else keBahagian(location.hash)};
 
 Promise.all(['data/siri.json','data/kuliah.json','data/buku.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]))).then(([s,l,bk])=>{
  B=Array.isArray(bk)?bk:[];drawBooks();
@@ -602,8 +682,10 @@ crq.addEventListener('input',()=>{crOpen={};clearTimeout(crT);crT=setTimeout(crD
 document.getElementById('crf').addEventListener('submit',e=>{e.preventDefault();clearTimeout(crT);crDraw()});
 crr.addEventListener('click',e=>{const t=e.target.closest('[data-crm]');if(t){crOpen[t.dataset.crm]=1;crDraw()}});
 
+if(!document.getElementById('tanya'))document.querySelector('.kd[href="#tanya"]').remove();
 document.addEventListener('click',e=>{
  if(e.target===ov){close();return}
+ const pa=e.target.closest('a[href^="#"]');if(pa&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&pa.hash!=='#'&&keBahagian(pa.hash)){e.preventDefault();history.replaceState(null,'',pa.hash);return}
  /* Pautan data-bk / data-all membuka panel; pautan sebenar kekal untuk Google dan "buka di tab baharu" */
  const t=e.target.closest('button,a[data-bk],a[data-all]');
  if(!t)return;
@@ -611,6 +693,9 @@ document.addEventListener('click',e=>{
  if(t.dataset.close!==undefined)return close();
  if(t.dataset.l!==undefined)return lec(byId(t.dataset.l));
  if(t.dataset.all)return all(t.dataset.all);
+ if(t.dataset.pn)return panel(t.dataset.pn,document.getElementById(t.dataset.pn).hidden);
+ if(t===kLagi){kSemua=!kSemua;draw('');if(!kSemua)document.getElementById('kuliah').scrollIntoView();return}
+ if(t===bLagi){bSemua=!bSemua;ringkasBuku();if(!bSemua)document.getElementById('terjemahan').scrollIntoView();return}
  if(t.dataset.bk)return buku(bOf(t.dataset.bk));
  if(t.dataset.tab)return all(t.dataset.tab);
  if(t.dataset.share){const x=byId(t.dataset.share);return jemput(`Kuliah Abu Ahmad: ${noOf(x)}, ${ttOf(x)} (${md(pd(x.d))}). Dengar di sini: ${SITE}/#k${x.id}`)}
