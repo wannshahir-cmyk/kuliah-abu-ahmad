@@ -4,7 +4,7 @@
      buka-kuliah-…, buka-bahagian-…, dengar-…, muat-turun-…, pdf-…, shopee-…, whatsapp-…, telegram-…
    Pada papan pemuka, taip perkataan itu dalam kotak tapisan untuk lihat jumlahnya. */
 {
-const KOD='';
+const KOD='kuliahabuahmad';
 if(KOD){
   const giliran=[];
   const hantar=(path,title)=>{
