@@ -1,5 +1,52 @@
 [
  {
+  "id": 713,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_34_ua",
+   "hadis_35_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 199-202",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-08-13",
+  "s": "umdah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-713/2025-08-13-misk-al-khitam-syarh-umdat-al-ahkam-hal-199-202.mp3",
+  "tg": "https://t.me/kuliahabuahmad/713"
+ },
+ {
+  "id": 701,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_imamah",
+   "fiqah2",
+   "hadis_77_ua",
+   "hadis_78_ua",
+   "hadis_79_ua",
+   "hadis_80_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 421-423",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2025-08-11",
+  "s": "umdah-isnin",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-701/2025-08-11-misk-al-khitam-syarh-umdat-al-ahkam-hal-421-423.mp3",
+  "tg": "https://t.me/kuliahabuahmad/701"
+ },
+ {
   "id": 563,
   "bidang": "Hadis",
   "tags": [
