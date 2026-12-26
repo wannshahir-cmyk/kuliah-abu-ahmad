@@ -1,5 +1,59 @@
 [
  {
+  "id": 732,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_memberi_petunjuk_kepada_kebaikan",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 7) Bab Tentang Memberi Petunjuk Kepada Kebaikan Dan Menyeru Kepada Hidayah Atau Kesesatan",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-08-24",
+  "s": "riyadh",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-732/2025-08-24-riyadh-as-salihin-kuliah-7-bab-tentang-memberi-petunjuk-kepa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/732"
+ },
+ {
+  "id": 730,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 89-90",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-08-22",
+  "s": "baqarah",
+  "minit": 42,
+  "audio": "https://archive.org/download/kuliahabuahmad-730/2025-08-22-surah-al-baqarah-ayat-89-90.mp3",
+  "tg": "https://t.me/kuliahabuahmad/730"
+ },
+ {
+  "id": 728,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_hak_suami",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 6) Bab Hak Suami Ke Atas Isteri",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-08-21",
+  "s": "riyadh-khamis",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-728/2025-08-21-riyadh-as-salihin-kuliah-6-bab-hak-suami-ke-atas-isteri.mp3",
+  "tg": "https://t.me/kuliahabuahmad/728"
+ },
+ {
   "id": 726,
   "bidang": "Fiqah",
   "tags": [
