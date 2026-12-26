@@ -28,6 +28,12 @@ Laman web arkib rakaman kuliah Abu Ahmad: https://kuliahabuahmad.halaqah.space
 
 `scripts/seo.py` dijalankan oleh `pages.yml` setiap kali laman diterbitkan. Ia menjana satu halaman bagi setiap siri (`/kuliah/<url>/`, medan `url` dalam `siri.json`; jangan ubah selepas terbit), data berstruktur buku dan `sitemap.xml`. Fail yang dijana tidak disimpan dalam repo.
 
+## Kiraan pelawat (GoatCounter)
+
+`site/kira.js` mengira halaman yang dibuka, kuliah yang dibuka dan didengar, serta klik Shopee, WhatsApp dan Telegram. Nama akaun GoatCounter ada pada `KOD` di dalam fail itu; jika kosong, tiada apa dikira. `scripts/seo.py` memautkannya pada semua halaman semasa laman diterbitkan.
+
+Untuk tidak mengira lawatan sendiri, buka `https://kuliahabuahmad.halaqah.space/#toggle-goatcounter` sekali pada setiap pelayar.
+
 ## Rahsia GitHub Actions
 
 `TG_API_ID`, `TG_API_HASH`, `TG_SESSION` (jana dengan `python scripts/login.py`), `IA_ACCESS`, `IA_SECRET` (dari https://archive.org/account/s3.php).

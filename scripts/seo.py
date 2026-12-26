@@ -11,7 +11,8 @@ Dijalankan oleh pages.yml sebelum laman diterbitkan, selepas carian.py:
   * canonical, og:url, gambar kongsi dan data berstruktur untuk setiap buku;
   * kotak "Suka naskhah cetak?" (Shopee atau WhatsApp) pada setiap halaman buku;
   * site/tanya-syeikh/: soal jawab daripada data/tanya.json (lihat tanya_laman.py);
-  * site/sitemap.xml.
+  * site/sitemap.xml;
+  * skrip kiraan pelawat (site/kira.js) pada semua halaman.
 
 Hasilnya tidak disimpan dalam repo. Selamat dijalankan berulang kali.
 """
@@ -31,6 +32,7 @@ HARI = ["Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu", "Ahad"]
 BULAN = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos",
          "September", "Oktober", "November", "Disember"]
 MULA, TAMAT = "<!-- seo -->", "<!-- /seo -->"
+KIRA = '<script defer src="/kira.js"></script>'
 BELI, BELI_TAMAT = "<!-- beli -->", "<!-- /beli -->"
 WA_KEDAI = "60194790952"        # sama seperti WA_KEDAI dalam index.html
 GAYA_BELI = """<style>
@@ -270,6 +272,18 @@ def letak_tanya(html, bahagian):
     return re.sub(r"<!-- tanya -->(?:.*?<!-- /tanya -->)?", lambda _: isi, html, count=1, flags=re.S)
 
 
+def letak_kira(akar):
+    """Pautkan kira.js pada setiap halaman, termasuk yang baru dijana."""
+    n = 0
+    for f in sorted(akar.rglob("*.html")):
+        t = f.read_text(encoding="utf-8")
+        if KIRA not in t and "</body>" in t:
+            kepala, ekor = t.rsplit("</body>", 1)
+            f.write_text(f"{kepala}{KIRA}\n</body>{ekor}", encoding="utf-8")
+        n += KIRA in t or "</body>" in t
+    return n
+
+
 def main(akar):
     akar = Path(akar)
     siri, buku = baca(akar / "data/siri.json"), baca(akar / "data/buku.json")
@@ -311,6 +325,7 @@ def main(akar):
     for f, t in tulis.items():       # tulis di akhir: jika ada ralat, laman asal tidak terjejas
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(t, encoding="utf-8")
+    print(f"kira: skrip kiraan pada {letak_kira(akar)} halaman")
     print(f"seo: {len(siri)} siri, {len(buku)} buku, {len(halaman_tanya)} halaman soal jawab, {len(alamat)} alamat dalam sitemap")
 
 

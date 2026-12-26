@@ -612,6 +612,7 @@ const draw=q=>{
 
 const lec=x=>{if(!x)return;const d=pd(x.d),s=sOf(x.s),tg=safeUrl(x.tg)||CH,au=safeUrl(x.audio),nota=safeUrl(x.nota);
  if(location.hash!=='#k'+x.id)history.replaceState(null,'','#k'+x.id);
+ (window.kiraGiliran=window.kiraGiliran||[]).push(['buka-kuliah-'+x.id,s.n+' · '+noOf(x)+': '+ttOf(x)]); /* kiraan pelawat: kira.js */
  const rk=(x.ringkasan||'').trim();
  open(s.n,`<div style="font-weight:700;font-size:1.125rem">${esc(noOf(x))}: ${esc(ttOf(x))}</div>
  ${au?`<audio controls preload="none" src="${esc(au)}"></audio><div class="note">${x.minit?esc(x.minit)+' minit · ':''}<a href="${esc(au)}">Muat turun MP3</a></div>`:''}
