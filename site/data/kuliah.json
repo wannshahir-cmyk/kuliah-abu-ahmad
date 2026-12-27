@@ -1,5 +1,67 @@
 [
  {
+  "id": 1050,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_39_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 220-223",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-10-01",
+  "s": "umdah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1050/2025-10-01-misk-al-khitam-syarh-umdat-al-ahkam-hal-220-223.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1050"
+ },
+ {
+  "id": 1048,
+  "bidang": "Tauhid",
+  "tags": [
+   "bukit_keteri",
+   "fasal_7",
+   "mengenal_allah",
+   "tauhid"
+  ],
+  "tajuk": "Mengenal Allah Melalui Ilmu Tauhid",
+  "hal": "Hal. 82-85",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2025-09-30",
+  "s": "mengenal-allah",
+  "minit": 42,
+  "audio": "https://archive.org/download/kuliahabuahmad-1048/2025-09-30-mengenal-allah-melalui-ilmu-tauhid-hal-82-85.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1048"
+ },
+ {
+  "id": 1046,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_sifat_solat_nabi",
+   "fiqah2",
+   "hadis_85_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 436-437",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Surau Kg. Baru, Panggas",
+  "d": "2025-09-29",
+  "s": "umdah-isnin",
+  "minit": 42,
+  "audio": "https://archive.org/download/kuliahabuahmad-1046/2025-09-29-misk-al-khitam-syarh-umdat-al-ahkam-hal-436-437.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1046"
+ },
+ {
   "id": 1044,
   "bidang": "Hadis",
   "tags": [
