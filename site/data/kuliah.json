@@ -1,5 +1,57 @@
 [
  {
+  "id": 769,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_almumtahanah",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Mumtahanah ayat 2-3",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-09-13",
+  "s": "tafsir",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-769/2025-09-13-surah-al-mumtahanah-ayat-2-3.mp3",
+  "tg": "https://t.me/kuliahabuahmad/769"
+ },
+ {
+  "id": 767,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 94-96",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-09-12",
+  "s": "baqarah",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-767/2025-09-12-surah-al-baqarah-ayat-94-96.mp3",
+  "tg": "https://t.me/kuliahabuahmad/767"
+ },
+ {
+  "id": 765,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_hak_suami",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 8) Bab Hak Suami Ke Atas Isteri",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-09-11",
+  "s": "riyadh-khamis",
+  "minit": 42,
+  "audio": "https://archive.org/download/kuliahabuahmad-765/2025-09-11-riyadh-as-salihin-kuliah-8-bab-hak-suami-ke-atas-isteri.mp3",
+  "tg": "https://t.me/kuliahabuahmad/765"
+ },
+ {
   "id": 763,
   "bidang": "Fiqah",
   "tags": [
