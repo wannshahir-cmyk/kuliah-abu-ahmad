@@ -1,5 +1,61 @@
 [
  {
+  "id": 757,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 92-93",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-09-05",
+  "s": "baqarah",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-757/2025-09-05-surah-al-baqarah-ayat-92-93.mp3",
+  "tg": "https://t.me/kuliahabuahmad/757"
+ },
+ {
+  "id": 755,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_hak_suami",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 7) Bab Hak Suami Ke Atas Isteri",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-09-04",
+  "s": "riyadh-khamis",
+  "minit": 38,
+  "audio": "https://archive.org/download/kuliahabuahmad-755/2025-09-04-riyadh-as-salihin-kuliah-7-bab-hak-suami-ke-atas-isteri.mp3",
+  "tg": "https://t.me/kuliahabuahmad/755"
+ },
+ {
+  "id": 753,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_36_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 207-211",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-09-03",
+  "s": "umdah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-753/2025-09-03-misk-al-khitam-syarh-umdat-al-ahkam-hal-207-211.mp3",
+  "tg": "https://t.me/kuliahabuahmad/753"
+ },
+ {
   "id": 751,
   "bidang": "Tauhid",
   "tags": [
