@@ -1,5 +1,65 @@
 [
  {
+  "id": 739,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 90-91",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-08-29",
+  "s": "baqarah",
+  "minit": 42,
+  "audio": "https://archive.org/download/kuliahabuahmad-739/2025-08-29-surah-al-baqarah-ayat-90-91.mp3",
+  "tg": "https://t.me/kuliahabuahmad/739"
+ },
+ {
+  "id": 737,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_36_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 204-207",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-08-27",
+  "s": "umdah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-737/2025-08-27-misk-al-khitam-syarh-umdat-al-ahkam-hal-204-207.mp3",
+  "tg": "https://t.me/kuliahabuahmad/737"
+ },
+ {
+  "id": 735,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_imamah",
+   "fiqah2",
+   "hadis_82_ua",
+   "hadis_83_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 428-430",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2025-08-25",
+  "s": "umdah-isnin",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-735/2025-08-25-misk-al-khitam-syarh-umdat-al-ahkam-hal-428-430.mp3",
+  "tg": "https://t.me/kuliahabuahmad/735"
+ },
+ {
   "id": 732,
   "bidang": "Hadis",
   "tags": [
