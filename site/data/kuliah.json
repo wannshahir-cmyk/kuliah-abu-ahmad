@@ -1,5 +1,62 @@
 [
  {
+  "id": 763,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_37_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 212-214",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-09-10",
+  "s": "umdah",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-763/2025-09-10-misk-al-khitam-syarh-umdat-al-ahkam-hal-212-214.mp3",
+  "tg": "https://t.me/kuliahabuahmad/763"
+ },
+ {
+  "id": 761,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_memberi_petunjuk_kepada_kebaikan",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 9) Bab Tentang Memberi Petunjuk Kepada Kebaikan Dan Menyeru Kepada Hidayah Atau Kesesatan",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-09-07",
+  "s": "riyadh",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-761/2025-09-07-riyadh-as-salihin-kuliah-9-bab-tentang-memberi-petunjuk-kepa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/761"
+ },
+ {
+  "id": 759,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_almumtahanah",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Mumtahanah ayat 1 (bah. 2)",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-09-06",
+  "s": "tafsir",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-759/2025-09-06-surah-al-mumtahanah-ayat-1-bah-2.mp3",
+  "tg": "https://t.me/kuliahabuahmad/759"
+ },
+ {
   "id": 757,
   "bidang": "Tadabbur al-Quran",
   "tags": [
