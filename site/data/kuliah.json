@@ -1,5 +1,63 @@
 [
  {
+  "id": 751,
+  "bidang": "Tauhid",
+  "tags": [
+   "bukit_keteri",
+   "fasal_7",
+   "mengenal_allah",
+   "tauhid"
+  ],
+  "tajuk": "Mengenal Allah Melalui Ilmu Tauhid",
+  "hal": "Hal. 79-82",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2025-09-02",
+  "s": "mengenal-allah",
+  "minit": 51,
+  "audio": "https://archive.org/download/kuliahabuahmad-751/2025-09-02-mengenal-allah-melalui-ilmu-tauhid-hal-79-82.mp3",
+  "tg": "https://t.me/kuliahabuahmad/751"
+ },
+ {
+  "id": 747,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_sifat_solat_nabi",
+   "fiqah2",
+   "hadis_84_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 431-434",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2025-09-01",
+  "s": "umdah-isnin",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-747/2025-09-01-misk-al-khitam-syarh-umdat-al-ahkam-hal-431-434.mp3",
+  "tg": "https://t.me/kuliahabuahmad/747"
+ },
+ {
+  "id": 741,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_almumtahanah",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Mumtahanah ayat 1",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-08-30",
+  "s": "tafsir",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-741/2025-08-30-surah-al-mumtahanah-ayat-1.mp3",
+  "tg": "https://t.me/kuliahabuahmad/741"
+ },
+ {
   "id": 739,
   "bidang": "Tadabbur al-Quran",
   "tags": [
