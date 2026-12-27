@@ -1,5 +1,57 @@
 [
  {
+  "id": 1044,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_tolong_menolong_atas_kebaikan",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 3) Bab Saling Tolong Menolong Di Atas Kebaikan Dan Takwa",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-09-28",
+  "s": "riyadh",
+  "minit": 41,
+  "audio": "https://archive.org/download/kuliahabuahmad-1044/2025-09-28-riyadh-as-salihin-kuliah-3-bab-saling-tolong-menolong-di-ata.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1044"
+ },
+ {
+  "id": 1042,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_almumtahanah",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Mumtahanah ayat 4 (Bah. 2)",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-09-27",
+  "s": "tafsir",
+  "minit": 40,
+  "audio": "https://archive.org/download/kuliahabuahmad-1042/2025-09-27-surah-al-mumtahanah-ayat-4-bah-2.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1042"
+ },
+ {
+  "id": 1040,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 98",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-09-26",
+  "s": "baqarah",
+  "minit": 42,
+  "audio": "https://archive.org/download/kuliahabuahmad-1040/2025-09-26-surah-al-baqarah-ayat-98.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1040"
+ },
+ {
   "id": 1038,
   "bidang": "Hadis",
   "tags": [
