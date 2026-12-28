@@ -1,5 +1,61 @@
 [
  {
+  "id": 1089,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 99-101",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-10-17",
+  "s": "baqarah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1089/2025-10-17-surah-al-baqarah-ayat-99-101.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1089"
+ },
+ {
+  "id": 1087,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_nafkah_keluarga",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 4) Bab Memberi Nafkah Kepada Keluarga",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-10-16",
+  "s": "riyadh-khamis",
+  "minit": 41,
+  "audio": "https://archive.org/download/kuliahabuahmad-1087/2025-10-16-riyadh-as-salihin-kuliah-4-bab-memberi-nafkah-kepada-keluarg.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1087"
+ },
+ {
+  "id": 1085,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_39_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 226-229",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-10-15",
+  "s": "umdah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1085/2025-10-15-misk-al-khitam-syarh-umdat-al-ahkam-hal-226-229.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1085"
+ },
+ {
   "id": 1083,
   "bidang": "Fiqah",
   "tags": [
