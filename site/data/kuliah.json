@@ -1,5 +1,27 @@
 [
  {
+  "id": 1103,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_sifat_solat_nabi",
+   "fiqah2",
+   "hadis_86_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 440-445",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Surau Kg. Baru, Panggas",
+  "d": "2025-10-27",
+  "s": "umdah-isnin",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1103/2025-10-27-misk-al-khitam-syarh-umdat-al-ahkam-hal-440-445.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1103"
+ },
+ {
   "id": 1101,
   "bidang": "Hadis",
   "tags": [
