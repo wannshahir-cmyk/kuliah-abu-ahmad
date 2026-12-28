@@ -1,5 +1,66 @@
 [
  {
+  "id": 1123,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_39_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 235-237",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-11-05",
+  "s": "umdah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1123/2025-11-05-misk-al-khitam-syarh-umdat-al-ahkam-hal-235-237.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1123"
+ },
+ {
+  "id": 1121,
+  "bidang": "Tafsir",
+  "tags": [
+   "bukit_keteri",
+   "tafsir_alfatihah",
+   "tafsir_quran2"
+  ],
+  "tajuk": "Tafsir Surah al-Fatihah",
+  "hal": "Hal. 6-7 (Kuliah Pertama)",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2025-11-04",
+  "s": "fatihah",
+  "minit": 41,
+  "audio": "https://archive.org/download/kuliahabuahmad-1121/2025-11-04-tafsir-surah-al-fatihah-hal-6-7-kuliah-pertama.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1121"
+ },
+ {
+  "id": 1119,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_sifat_solat_nabi",
+   "fiqah2",
+   "hadis_87_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 446-449",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Surau Kg. Baru, Panggas",
+  "d": "2025-11-03",
+  "s": "umdah-isnin",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1119/2025-11-03-misk-al-khitam-syarh-umdat-al-ahkam-hal-446-449.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1119"
+ },
+ {
   "id": 1117,
   "bidang": "Hadis",
   "tags": [
