@@ -1,5 +1,62 @@
 [
  {
+  "id": 1111,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_nafkah_keluarga",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 5) Bab Memberi Nafkah Kepada Keluarga",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-10-30",
+  "s": "riyadh-khamis",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1111/2025-10-30-riyadh-as-salihin-kuliah-5-bab-memberi-nafkah-kepada-keluarg.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1111"
+ },
+ {
+  "id": 1107,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_39_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 231-235",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-10-29",
+  "s": "umdah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1107/2025-10-29-misk-al-khitam-syarh-umdat-al-ahkam-hal-231-235.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1107"
+ },
+ {
+  "id": 1105,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_almumtahanah",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Mumtahanah ayat 8-10",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-10-28",
+  "s": "tafsir",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1105/2025-10-28-surah-al-mumtahanah-ayat-8-10.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1105"
+ },
+ {
   "id": 1103,
   "bidang": "Fiqah",
   "tags": [
