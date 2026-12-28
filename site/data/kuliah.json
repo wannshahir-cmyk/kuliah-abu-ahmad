@@ -1,5 +1,64 @@
 [
  {
+  "id": 1161,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_sifat_solat_nabi",
+   "fiqah2",
+   "hadis_87_ua",
+   "hadis_88_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 449-451",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Surau Kg. Baru, Panggas",
+  "d": "2025-11-10",
+  "s": "umdah-isnin",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1161/2025-11-10-misk-al-khitam-syarh-umdat-al-ahkam-hal-449-451.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1161"
+ },
+ {
+  "id": 1159,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_nasihat",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 3) Bab Nasihat",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-11-09",
+  "s": "riyadh",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-1159/2025-11-09-riyadh-as-salihin-kuliah-3-bab-nasihat.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1159"
+ },
+ {
+  "id": 1157,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_almumtahanah",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Mumtahanah ayat 11-12",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-11-08",
+  "s": "tafsir",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1157/2025-11-08-surah-al-mumtahanah-ayat-11-12.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1157"
+ },
+ {
   "id": 1127,
   "bidang": "Tadabbur al-Quran",
   "tags": [
