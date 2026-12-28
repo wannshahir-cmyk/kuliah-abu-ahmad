@@ -1,5 +1,64 @@
 [
  {
+  "id": 1101,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_nasihat",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 1) Bab Nasihat",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-10-26",
+  "s": "riyadh",
+  "minit": 42,
+  "audio": "https://archive.org/download/kuliahabuahmad-1101/2025-10-26-riyadh-as-salihin-kuliah-1-bab-nasihat.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1101"
+ },
+ {
+  "id": 1099,
+  "bidang": "Tauhid",
+  "tags": [
+   "bukit_keteri",
+   "fasal_8",
+   "mengenal_allah",
+   "tauhid"
+  ],
+  "tajuk": "Mengenal Allah Melalui Ilmu Tauhid",
+  "hal": "Hal. 89-95 (Akhir)",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2025-10-22",
+  "s": "mengenal-allah",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1099/2025-10-22-mengenal-allah-melalui-ilmu-tauhid-hal-89-95-akhir.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1099"
+ },
+ {
+  "id": 1097,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_39_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 229-231",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-10-21",
+  "s": "umdah",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-1097/2025-10-21-misk-al-khitam-syarh-umdat-al-ahkam-hal-229-231.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1097"
+ },
+ {
   "id": 1095,
   "bidang": "Fiqah",
   "tags": [
