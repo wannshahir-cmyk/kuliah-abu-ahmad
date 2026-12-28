@@ -1,5 +1,40 @@
 [
  {
+  "id": 1127,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 102 (2)",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-11-07",
+  "s": "baqarah",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-1127/2025-11-07-surah-al-baqarah-ayat-102-2.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1127"
+ },
+ {
+  "id": 1125,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_infak_daripada_yang_baik",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 1) Bab Infak Daripada Yang Baik",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-11-06",
+  "s": "riyadh-khamis",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-1125/2025-11-06-riyadh-as-salihin-kuliah-1-bab-infak-daripada-yang-baik.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1125"
+ },
+ {
   "id": 1123,
   "bidang": "Fiqah",
   "tags": [
