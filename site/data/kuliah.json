@@ -1,5 +1,61 @@
 [
  {
+  "id": 1187,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 103-104",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-11-28",
+  "s": "baqarah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1187/2025-11-28-surah-al-baqarah-ayat-103-104.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1187"
+ },
+ {
+  "id": 1185,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_41_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 245",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-11-26",
+  "s": "umdah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1185/2025-11-26-misk-al-khitam-syarh-umdat-al-ahkam-hal-245.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1185"
+ },
+ {
+  "id": 1183,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_nasihat",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 4) Bab Nasihat",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-11-23",
+  "s": "riyadh",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-1183/2025-11-23-riyadh-as-salihin-kuliah-4-bab-nasihat.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1183"
+ },
+ {
   "id": 1179,
   "bidang": "Tafsir Al-Quran",
   "tags": [
