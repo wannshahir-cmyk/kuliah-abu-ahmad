@@ -1,5 +1,66 @@
 [
  {
+  "id": 1356,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_42_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 256-259",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-12-24",
+  "s": "umdah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1356/2025-12-24-misk-al-khitam-syarh-umdat-al-ahkam-hal-256-259.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1356"
+ },
+ {
+  "id": 1354,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_kewajipan_mendidik_keluarga",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 4) Bab Kewajipan Mendidik Ahli Keluarga",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-12-18",
+  "s": "riyadh-khamis",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-1354/2025-12-18-riyadh-as-salihin-kuliah-4-bab-kewajipan-mendidik-ahli-kelua.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1354"
+ },
+ {
+  "id": 1352,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_41_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 251-255",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-12-17",
+  "s": "umdah",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-1352/2025-12-17-misk-al-khitam-syarh-umdat-al-ahkam-hal-251-255.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1352"
+ },
+ {
   "id": 1350,
   "bidang": "Tafsir",
   "tags": [
