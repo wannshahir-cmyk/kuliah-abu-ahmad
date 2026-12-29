@@ -1,5 +1,69 @@
 [
  {
+  "id": 1368,
+  "bidang": "Hadis",
+  "tags": [
+   "hadis2",
+   "hak_jiran",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 1) Bab Hak Jiran",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-01-01",
+  "s": "riyadh-khamis",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1368/2026-01-01-riyadh-as-salihin-kuliah-1-bab-hak-jiran.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1368"
+ },
+ {
+  "id": 1366,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_43_ua",
+   "hadis_44_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 260-263",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-12-31",
+  "s": "umdah",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-1366/2025-12-31-misk-al-khitam-syarh-umdat-al-ahkam-hal-260-263.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1366"
+ },
+ {
+  "id": 1364,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_sifat_solat_nabi",
+   "fiqah2",
+   "hadis_90_ua",
+   "hadis_91_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 463-466",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2025-12-29",
+  "s": "umdah-isnin",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1364/2025-12-29-misk-al-khitam-syarh-umdat-al-ahkam-hal-463-466.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1364"
+ },
+ {
   "id": 1362,
   "bidang": "Hadis",
   "tags": [
