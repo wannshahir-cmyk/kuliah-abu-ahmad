@@ -1,5 +1,61 @@
 [
  {
+  "id": 1323,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 104-105",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-12-05",
+  "s": "baqarah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1323/2025-12-05-surah-al-baqarah-ayat-104-105.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1323"
+ },
+ {
+  "id": 1265,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_kewajipan_mendidik_keluarga",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 2) Bab Kewajipan Mendidik Ahli Keluarga",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-12-04",
+  "s": "riyadh-khamis",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1265/2025-12-04-riyadh-as-salihin-kuliah-2-bab-kewajipan-mendidik-ahli-kelua.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1265"
+ },
+ {
+  "id": 1263,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_41_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 245-248",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2025-12-03",
+  "s": "umdah",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-1263/2025-12-03-misk-al-khitam-syarh-umdat-al-ahkam-hal-245-248.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1263"
+ },
+ {
   "id": 1261,
   "bidang": "Tafsir",
   "tags": [
