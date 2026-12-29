@@ -1,5 +1,57 @@
 [
  {
+  "id": 1362,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_nasihat",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 6) Bab Nasihat",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-12-28",
+  "s": "riyadh",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1362/2025-12-28-riyadh-as-salihin-kuliah-6-bab-nasihat.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1362"
+ },
+ {
+  "id": 1360,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_alhasyr",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Hasyr ayat 5-6",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2025-12-27",
+  "s": "tafsir",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1360/2025-12-27-surah-al-hasyr-ayat-5-6.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1360"
+ },
+ {
+  "id": 1358,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 107-108",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-12-26",
+  "s": "baqarah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1358/2025-12-26-surah-al-baqarah-ayat-107-108.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1358"
+ },
+ {
   "id": 1356,
   "bidang": "Fiqah",
   "tags": [
