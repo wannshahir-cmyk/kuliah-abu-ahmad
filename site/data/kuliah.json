@@ -1,5 +1,63 @@
 [
  {
+  "id": 1380,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 109-110",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-01-09",
+  "s": "baqarah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1380/2026-01-09-surah-al-baqarah-ayat-109-110.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1380"
+ },
+ {
+  "id": 1378,
+  "bidang": "Hadis",
+  "tags": [
+   "hadis2",
+   "hak_jiran",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 2) Bab Hak Jiran",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-01-08",
+  "s": "riyadh-khamis",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1378/2026-01-08-riyadh-as-salihin-kuliah-2-bab-hak-jiran.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1378"
+ },
+ {
+  "id": 1376,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_45_ua",
+   "hadis_46_ua",
+   "hadis_47_ua",
+   "kitab_taharah",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 264-267",
+  "bab": "Kitab Taharah",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2026-01-07",
+  "s": "umdah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1376/2026-01-07-misk-al-khitam-syarh-umdat-al-ahkam-hal-264-267.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1376"
+ },
+ {
   "id": 1374,
   "bidang": "Tafsir",
   "tags": [
