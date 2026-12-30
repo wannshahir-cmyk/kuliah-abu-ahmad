@@ -1,5 +1,63 @@
 [
  {
+  "id": 1406,
+  "bidang": "Hadis",
+  "tags": [
+   "hadis2",
+   "hak_jiran",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 4) Bab Hak Jiran",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-01-22",
+  "s": "riyadh-khamis",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1406/2026-01-22-riyadh-as-salihin-kuliah-4-bab-hak-jiran.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1406"
+ },
+ {
+  "id": 1404,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_48_ua",
+   "kitab_solat2",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 269-270",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2026-01-21",
+  "s": "umdah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1404/2026-01-21-misk-al-khitam-syarh-umdat-al-ahkam-hal-269-270.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1404"
+ },
+ {
+  "id": 1402,
+  "bidang": "Tafsir",
+  "tags": [
+   "bukit_keteri",
+   "tafsir_alfatihah",
+   "tafsir_quran2"
+  ],
+  "tajuk": "Tafsir Surah al-Fatihah",
+  "hal": "Hal. 17-21",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2026-01-20",
+  "s": "fatihah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1402/2026-01-20-tafsir-surah-al-fatihah-hal-17-21.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1402"
+ },
+ {
   "id": 1400,
   "bidang": "Fiqah",
   "tags": [
