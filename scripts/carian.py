@@ -26,7 +26,7 @@ TAJUK = {"h2", "h3", "h4", "h5"}
 KOSONG = {"br", "img", "hr", "wbr", "input", "meta", "link", "source"}
 PENANDA = "<!-- carian -->"
 TAMBAHAN = PENANDA + """
-<style>.cr-on{background:light-dark(#dceafb,#233a60);border-radius:6px;box-shadow:0 0 0 6px light-dark(#dceafb,#233a60)}</style>
+<style>.cr-on{background:light-dark(#dceafb,#b3cff3);border-radius:6px;box-shadow:0 0 0 6px light-dark(#dceafb,#b3cff3)}</style>
 <script>{const f=()=>{const h=decodeURIComponent(location.hash.slice(1));const e=h&&document.getElementById(h);if(!e||!e.matches('article :is(p,li,h2,h3,h4,h5,td)'))return;document.querySelectorAll('.cr-on').forEach(x=>x.classList.remove('cr-on'));if(/^c\\d+$/.test(h))e.classList.add('cr-on');const n=e.closest('.nota.lipat');if(n&&!n.classList.contains('buka')){const b=n.querySelector('.bp');if(b)b.click();else n.classList.add('buka')}const d=e.closest('details');if(d)d.open=true;if(!m){let u=0;['wheel','touchstart','keydown','mousedown'].forEach(t=>addEventListener(t,()=>u=1,{once:true,passive:true}));const g=()=>{if(!u)e.scrollIntoView({block:/^H/.test(e.tagName)?'start':'center',behavior:'instant'})};requestAnimationFrame(g);if(document.readyState!=='complete')addEventListener('load',()=>setTimeout(g,60),{once:true});document.fonts.ready.then(()=>requestAnimationFrame(g))}m=0};let m=(performance.getEntriesByType('navigation')[0]||{}).type==='reload';addEventListener('hashchange',()=>{m=0;f()});if(document.readyState==='loading')addEventListener('DOMContentLoaded',f);else f()}</script>
 """
 

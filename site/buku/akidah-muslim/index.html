@@ -15,8 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'KFGQPC Hafs';src:url(../../fonts/hafs.woff2) format('woff2');font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1626);--ink:light-dark(#11213b,#ece5d3);--mut:light-dark(#566175,#a9b5c8);--deep:#263e69;--deep2:#182a4b;--line:light-dark(#dde4ed,#263a5a);--card:light-dark(#fff,#152238);--acc:#4a8de0;--accInk:light-dark(#294b85,#9dbcf0);--fs:16px}
-.top,.r2,#seterusnya,.wira,.kd[aria-expanded=true]{--acc:#9cc8fb}/*navy*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#cddbee);--ink:light-dark(#11213b,#11213b);--mut:light-dark(#566175,#44526a);--deep:#263e69;--deep2:#182a4b;--line:light-dark(#dde4ed,#a9bedb);--card:light-dark(#fff,#dfe9f6);--acc:light-dark(#4a8de0,#2a62ad);--accInk:light-dark(#294b85,#234579);--fs:16px}
+.top,.r2,#seterusnya,.wira,.kd[aria-expanded=true]{--acc:#9cc8fb}
+audio,input,textarea{color-scheme:light}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{font-size:var(--fs);scroll-padding-top:72px;scroll-behavior:smooth}
@@ -59,7 +60,7 @@ sup.nr a{text-decoration:none;padding:0 2px}
 ol.notes{list-style:none;margin:1em 0 2em;padding:12px 0 0;border-top:1px solid var(--line);font-size:.875rem;line-height:1.6;color:var(--mut)}
 ol.notes li{margin:0 0 .5em}
 ol.notes .bk{font:700 .75rem Montserrat,sans-serif;text-decoration:none;margin-right:6px}
-ol.notes li:target{background:light-dark(#dceafb,#233a60);border-radius:6px}
+ol.notes li:target{background:light-dark(#dceafb,#b3cff3);border-radius:6px}
 figure{margin:1.5em 0;text-align:center}figure img{max-width:100%;height:auto;border-radius:6px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;margin:1em 0}td{border:1px solid var(--line);padding:6px 10px;vertical-align:top}
 .ov{position:fixed;inset:0;z-index:20;background:#070f1dcc;display:none;align-items:center;justify-content:center;font-family:Montserrat,sans-serif}
@@ -94,7 +95,7 @@ p.ar{direction:rtl;text-align:center;font:1.4rem/2 Amiri,'KFGQPC Hafs',serif;col
 body.noar .arb{display:none}body.noar .qa{grid-template-columns:1fr;max-width:720px;margin:0 auto}
 .arb hr.fnl{border:0;border-top:1px solid var(--line);width:40%;margin:1.2em 0 .6em auto}.arb p.afn{font-size:.8em;line-height:1.9;color:var(--mut)}
 img.gl{height:1.6em;vertical-align:middle}@media (prefers-color-scheme:dark){.arb hr.fnl{border:0;border-top:1px solid var(--line);width:40%;margin:1.2em 0 .6em auto}.arb p.afn{font-size:.8em;line-height:1.9;color:var(--mut)}
-img.gl{filter:invert(1)}}
+}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media print{body>*{display:none!important}body::after{content:"Edaran percuma. Buku ini tidak boleh dicetak tanpa izin bertulis Maktabah Ahmad Publisher.";display:block;font:16px/1.6 sans-serif;padding:40px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
