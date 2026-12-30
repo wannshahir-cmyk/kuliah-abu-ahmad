@@ -19,6 +19,7 @@ Laman web arkib rakaman kuliah Abu Ahmad: https://kuliahabuahmad.halaqah.space
 | `site/data/siri.json` | Senarai siri/kitab. Kuliah dipadankan ke siri ikut `tags` (hashtag) atau `kata` (perkataan dalam kapsyen). |
 | `site/data/kuliah.json` | Senarai kuliah (dikemas kini oleh skrip). Boleh tambah `ringkasan` (teks) dan `nota` (pautan PDF) secara manual. |
 | `site/index.html` | Rupa laman, jadual mingguan, biodata. |
+| `site/kedai/index.html` | Kedai buku (pratonton, belum dibuka). Harga ikut `harga` dalam `site/data/buku.json`; stok ikut pautan `shopee`, atau `stok` (true/false) jika ditetapkan. |
 
 ## Lipatan tajuk dalam buku
 
