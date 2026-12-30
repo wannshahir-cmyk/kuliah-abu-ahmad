@@ -1,5 +1,238 @@
 [
  {
+  "id": 1418,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_sifat_solat_nabi",
+   "fiqah2",
+   "hadis_94_ua",
+   "hadis_95_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 471-475",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2026-02-02",
+  "s": "umdah-isnin",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-1418/2026-02-02-misk-al-khitam-syarh-umdat-al-ahkam-hal-471-475.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1418"
+ },
+ {
+  "id": 1416,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_nasihat",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 10) Bab Nasihat",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2026-02-01",
+  "s": "riyadh",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1416/2026-02-01-riyadh-as-salihin-kuliah-10-bab-nasihat.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1416"
+ },
+ {
+  "id": 1414,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_alhasyr",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Hasyr ayat 10-12",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2026-01-31",
+  "s": "tafsir",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1414/2026-01-31-surah-al-hasyr-ayat-10-12.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1414"
+ },
+ {
+  "id": 1412,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_48_ua",
+   "hadis_49_ua",
+   "kitab_solat2",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 270-272",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2026-01-28",
+  "s": "umdah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1412/2026-01-28-misk-al-khitam-syarh-umdat-al-ahkam-hal-270-272.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1412"
+ },
+ {
+  "id": 1410,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_nasihat",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 9) Bab Nasihat",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2026-01-25",
+  "s": "riyadh",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1410/2026-01-25-riyadh-as-salihin-kuliah-9-bab-nasihat.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1410"
+ },
+ {
+  "id": 1408,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_alhasyr",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Hasyr ayat 9-10",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2026-01-24",
+  "s": "tafsir",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1408/2026-01-24-surah-al-hasyr-ayat-9-10.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1408"
+ },
+ {
+  "id": 1406,
+  "bidang": "Hadis",
+  "tags": [
+   "hadis2",
+   "hak_jiran",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 4) Bab Hak Jiran",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-01-22",
+  "s": "riyadh-khamis",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1406/2026-01-22-riyadh-as-salihin-kuliah-4-bab-hak-jiran.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1406"
+ },
+ {
+  "id": 1404,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_48_ua",
+   "kitab_solat2",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 269-270",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2026-01-21",
+  "s": "umdah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1404/2026-01-21-misk-al-khitam-syarh-umdat-al-ahkam-hal-269-270.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1404"
+ },
+ {
+  "id": 1402,
+  "bidang": "Tafsir",
+  "tags": [
+   "bukit_keteri",
+   "tafsir_alfatihah",
+   "tafsir_quran2"
+  ],
+  "tajuk": "Tafsir Surah al-Fatihah",
+  "hal": "Hal. 17-21",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2026-01-20",
+  "s": "fatihah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1402/2026-01-20-tafsir-surah-al-fatihah-hal-17-21.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1402"
+ },
+ {
+  "id": 1400,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_sifat_solat_nabi",
+   "fiqah2",
+   "hadis_93_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 468-470",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2026-01-19",
+  "s": "umdah-isnin",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1400/2026-01-19-misk-al-khitam-syarh-umdat-al-ahkam-hal-468-470.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1400"
+ },
+ {
+  "id": 1398,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_nasihat",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 8) Bab Nasihat",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2026-01-18",
+  "s": "riyadh",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1398/2026-01-18-riyadh-as-salihin-kuliah-8-bab-nasihat.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1398"
+ },
+ {
+  "id": 1396,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_alhasyr",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Hasyr ayat 9",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2026-01-17",
+  "s": "tafsir",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-1396/2026-01-17-surah-al-hasyr-ayat-9.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1396"
+ },
+ {
   "id": 1392,
   "bidang": "Tadabbur al-Quran",
   "tags": [
