@@ -1,5 +1,57 @@
 [
  {
+  "id": 1426,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_alhasyr",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Hasyr ayat 13-16",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2026-02-07",
+  "s": "tafsir",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1426/2026-02-07-surah-al-hasyr-ayat-13-16.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1426"
+ },
+ {
+  "id": 1424,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 112-113",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-02-06",
+  "s": "baqarah",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1424/2026-02-06-surah-al-baqarah-ayat-112-113.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1424"
+ },
+ {
+  "id": 1422,
+  "bidang": "Hadis",
+  "tags": [
+   "hadis2",
+   "hak_jiran",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 5) Bab Hak Jiran",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-02-05",
+  "s": "riyadh-khamis",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1422/2026-02-05-riyadh-as-salihin-kuliah-5-bab-hak-jiran.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1422"
+ },
+ {
   "id": 1420,
   "bidang": "Tafsir",
   "tags": [
