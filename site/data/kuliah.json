@@ -1,5 +1,23 @@
 [
  {
+  "id": 1420,
+  "bidang": "Tafsir",
+  "tags": [
+   "bukit_keteri",
+   "tafsir_alfatihah",
+   "tafsir_quran2"
+  ],
+  "tajuk": "Tafsir Surah al-Fatihah",
+  "hal": "Hal. 22-28",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2026-02-03",
+  "s": "fatihah",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1420/2026-02-03-tafsir-surah-al-fatihah-hal-22-28.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1420"
+ },
+ {
   "id": 1418,
   "bidang": "Fiqah",
   "tags": [
