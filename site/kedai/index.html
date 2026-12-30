@@ -140,7 +140,7 @@ footer a{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display
 </style>
 </head>
 <body>
-<div class="sample">Pratonton: kedai belum dibuka. Berat buku masih anggaran, dan tiada pesanan atau bayaran dibuat.</div>
+<div class="sample">Pratonton: kedai belum dibuka. Tiada pesanan atau bayaran dibuat.</div>
 <header><div>
   <a class="brand" href="#kedai" aria-label="Kuliah Abu Ahmad"><img src="../logo.jpg" alt="" width="38" height="38"><span>Kuliah Abu Ahmad</span></a>
   <a class="n x2" href="../#kuliah">Kuliah</a>
@@ -227,7 +227,7 @@ footer a{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display
 /* Kos pos: [berat maksimum kg, RM]. Kadar ahli EasyParcel dari Perlis pada 30 Dis 2026 (J&T; Pos MELPlus untuk
    2 kg ke Borneo) + cukai 6%, dibundarkan naik dengan sekitar RM1.50 hingga RM2 untuk pembungkusan. */
 const POS={semenanjung:[[3,8],[5,11]],borneo:[[1,17],[2,23],[3,42]]};
-const BERAT=.25, BUNGKUS=.1;   /* kg. BERAT hanya ANGGARAN bagi buku tanpa medan berat dalam buku.json */
+const BERAT=.25, BUNGKUS=.1;   /* kg. Medan berat dalam buku.json ialah anggaran ikut muka surat dan saiz; BERAT untuk buku yang tiada medan itu */
 const WA='60194790952', A='../';
 let BUKU=[];
 const NEGERI=['Johor','Kedah','Kelantan','Melaka','Negeri Sembilan','Pahang','Perak','Perlis','Pulau Pinang','Selangor','Terengganu','Kuala Lumpur','Putrajaya','Sabah','Sarawak','Labuan'];
