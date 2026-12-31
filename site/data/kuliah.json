@@ -1,5 +1,70 @@
 [
  {
+  "id": 1468,
+  "bidang": "Hadis",
+  "tags": [
+   "berbuat_baik_ibu_bapa",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 3) Bab Berbuat Baik Kepada Ibu Bapa",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-04-16",
+  "s": "riyadh-khamis",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1468/2026-04-16-riyadh-as-salihin-kuliah-3-bab-berbuat-baik-kepada-ibu-bapa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1468"
+ },
+ {
+  "id": 1466,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_48_ua",
+   "hadis_49_ua",
+   "hadis_50_ua",
+   "hadis_51_ua",
+   "kitab_solat2",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 281-283",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2026-04-15",
+  "s": "umdah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1466/2026-04-15-misk-al-khitam-syarh-umdat-al-ahkam-hal-281-283.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1466"
+ },
+ {
+  "id": 1464,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_tamakninah",
+   "fiqah2",
+   "hadis_98_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 480",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2026-04-13",
+  "s": "umdah-isnin",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-1464/2026-04-13-misk-al-khitam-syarh-umdat-al-ahkam-hal-480.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1464"
+ },
+ {
   "id": 1462,
   "bidang": "Hadis",
   "tags": [
