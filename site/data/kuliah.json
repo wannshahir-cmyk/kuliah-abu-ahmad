@@ -1,5 +1,63 @@
 [
  {
+  "id": 1444,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_sifat_solat_nabi",
+   "fiqah2",
+   "hadis_97_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 479",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2026-03-30",
+  "s": "umdah-isnin",
+  "minit": 40,
+  "audio": "https://archive.org/download/kuliahabuahmad-1444/2026-03-30-misk-al-khitam-syarh-umdat-al-ahkam-hal-479.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1444"
+ },
+ {
+  "id": 1442,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_amar_makruf_nahi_mungkar",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 1) Bab Amar Makruf Nahi Mungkar",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2026-03-29",
+  "s": "riyadh",
+  "minit": 42,
+  "audio": "https://archive.org/download/kuliahabuahmad-1442/2026-03-29-riyadh-as-salihin-kuliah-1-bab-amar-makruf-nahi-mungkar.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1442"
+ },
+ {
+  "id": 1440,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_alhasyr",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Hasyr ayat 16-19",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2026-03-28",
+  "s": "tafsir",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1440/2026-03-28-surah-al-hasyr-ayat-16-19.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1440"
+ },
+ {
   "id": 1438,
   "bidang": "Fiqah",
   "tags": [
