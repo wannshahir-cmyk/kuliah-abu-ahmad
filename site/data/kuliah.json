@@ -1,5 +1,29 @@
 [
  {
+  "id": 1438,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_48_ua",
+   "hadis_49_ua",
+   "hadis_50_ua",
+   "hadis_51_ua",
+   "kitab_solat2",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 272-276",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2026-03-25",
+  "s": "umdah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1438/2026-03-25-misk-al-khitam-syarh-umdat-al-ahkam-hal-272-276.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1438"
+ },
+ {
   "id": 1430,
   "bidang": "Fiqah",
   "tags": [
@@ -4571,6 +4595,25 @@
   "tg": "https://t.me/kuliahabuahmad/299"
  },
  {
+  "id": 1436,
+  "bidang": "Ceramah Tentang Hukum-Hakam Dan Sunnah-Sunnah Hari Raya",
+  "tags": [
+   "ceramah",
+   "fiqah",
+   "hari_raya",
+   "panggas",
+   "syawal"
+  ],
+  "tajuk": "Kutipan Daripada Risalah \"Ahkam al-'Aid wa Al-Sunan allati fih\"",
+  "pengarang": "Syeikh Muhammad bin Soleh al-'Uthaimin",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2025-03-16",
+  "s": "lain",
+  "minit": 27,
+  "audio": "https://archive.org/download/kuliahabuahmad-1436/2025-03-16-kutipan-daripada-risalah-ahkam-al-aid-wa-al-sunan-allati-fih.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1436"
+ },
+ {
   "id": 146,
   "bidang": "Ceramah Tentang Bulan Ramadan dan Al-Quran",
   "tags": [
@@ -4776,6 +4819,24 @@
   "minit": 43,
   "audio": "https://archive.org/download/kuliahabuahmad-36/2025-02-14-surah-al-baqarah-ayat-50.mp3",
   "tg": "https://t.me/kuliahabuahmad/36"
+ },
+ {
+  "id": 1434,
+  "bidang": "Ceramah Tentang Perkara Yang Membatalkan Puasa",
+  "tags": [
+   "ceramah",
+   "fiqah",
+   "ramadan",
+   "tok_kayaman"
+  ],
+  "tajuk": "Kutipan Daripada Kitab \"Fath al-Salam bi Muhimmat Ahkam al-Siyam\" (Hal Yang Penting Tentang Hukum-Hakam Puasa)",
+  "pengarang": "Syeikh 'Abd al-Hamid al-Zu'kuri",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2025-02-12",
+  "s": "lain",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1434/2025-02-12-kutipan-daripada-kitab-fath-al-salam-bi-muhimmat-ahkam-al-si.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1434"
  },
  {
   "id": 142,
