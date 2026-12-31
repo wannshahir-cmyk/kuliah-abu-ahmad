@@ -1,5 +1,69 @@
 [
  {
+  "id": 1480,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_48_ua",
+   "hadis_49_ua",
+   "hadis_50_ua",
+   "hadis_51_ua",
+   "kitab_solat2",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 283-288",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2026-04-22",
+  "s": "umdah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1480/2026-04-22-misk-al-khitam-syarh-umdat-al-ahkam-hal-283-288.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1480"
+ },
+ {
+  "id": 1478,
+  "bidang": "Tafsir",
+  "tags": [
+   "bukit_keteri",
+   "tafsir_alfatihah",
+   "tafsir_quran2"
+  ],
+  "tajuk": "Tafsir Surah al-Fatihah",
+  "hal": "Hal. 31-34",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2026-04-21",
+  "s": "fatihah",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-1478/2026-04-21-tafsir-surah-al-fatihah-hal-31-34.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1478"
+ },
+ {
+  "id": 1476,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_tamakninah",
+   "fiqah2",
+   "hadis_98_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 481-484",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2026-04-20",
+  "s": "umdah-isnin",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1476/2026-04-20-misk-al-khitam-syarh-umdat-al-ahkam-hal-481-484.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1476"
+ },
+ {
   "id": 1474,
   "bidang": "Hadis",
   "tags": [
