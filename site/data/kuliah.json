@@ -1,5 +1,67 @@
 [
  {
+  "id": 1462,
+  "bidang": "Hadis",
+  "tags": [
+   "berbuat_baik_ibu_bapa",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 2) Bab Berbuat Baik Kepada Ibu Bapa",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-04-09",
+  "s": "riyadh-khamis",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-1462/2026-04-09-riyadh-as-salihin-kuliah-2-bab-berbuat-baik-kepada-ibu-bapa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1462"
+ },
+ {
+  "id": 1460,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_48_ua",
+   "hadis_49_ua",
+   "hadis_50_ua",
+   "hadis_51_ua",
+   "kitab_solat2",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 280-281",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2026-04-08",
+  "s": "umdah",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1460/2026-04-08-misk-al-khitam-syarh-umdat-al-ahkam-hal-280-281.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1460"
+ },
+ {
+  "id": 1456,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_amar_makruf_nahi_mungkar",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 2) Bab Amar Makruf Nahi Mungkar",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2026-04-05",
+  "s": "riyadh",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1456/2026-04-05-riyadh-as-salihin-kuliah-2-bab-amar-makruf-nahi-mungkar.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1456"
+ },
+ {
   "id": 1454,
   "bidang": "Tafsir Al-Quran",
   "tags": [
