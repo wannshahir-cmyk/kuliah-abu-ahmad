@@ -1,5 +1,38 @@
 [
  {
+  "id": 1454,
+  "bidang": "Tafsir Al-Quran",
+  "tags": [
+   "bukit_chabang",
+   "juzuk_28",
+   "surah_alhasyr",
+   "tafsir_quran"
+  ],
+  "tajuk": "Surah al-Hasyr ayat 19-21",
+  "tempat": "Masjid Al-Mustaghfirin, Bukit Chabang",
+  "d": "2026-04-04",
+  "s": "tafsir",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1454/2026-04-04-surah-al-hasyr-ayat-19-21.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1454"
+ },
+ {
+  "id": 1452,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 114",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-04-03",
+  "s": "baqarah",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-1452/2026-04-03-surah-al-baqarah-ayat-114.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1452"
+ },
+ {
   "id": 1450,
   "bidang": "Hadis",
   "tags": [
@@ -141,6 +174,61 @@
   "minit": 44,
   "audio": "https://archive.org/download/kuliahabuahmad-1438/2026-03-25-misk-al-khitam-syarh-umdat-al-ahkam-hal-272-276.mp3",
   "tg": "https://t.me/kuliahabuahmad/1438"
+ },
+ {
+  "id": 1436,
+  "bidang": "Ceramah Tentang Hukum-Hakam Dan Sunnah-Sunnah Hari Raya",
+  "tags": [
+   "ceramah",
+   "fiqah",
+   "hari_raya",
+   "panggas",
+   "syawal"
+  ],
+  "tajuk": "Kutipan Daripada Risalah \"Ahkam al-'Aid wa Al-Sunan allati fih\"",
+  "pengarang": "Syeikh Muhammad bin Soleh al-'Uthaimin",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2026-03-16",
+  "s": "lain",
+  "minit": 27,
+  "audio": "https://archive.org/download/kuliahabuahmad-1436/2025-03-16-kutipan-daripada-risalah-ahkam-al-aid-wa-al-sunan-allati-fih.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1436"
+ },
+ {
+  "id": 1434,
+  "bidang": "Ceramah Tentang Perkara Yang Membatalkan Puasa",
+  "tags": [
+   "ceramah",
+   "fiqah",
+   "ramadan",
+   "tok_kayaman"
+  ],
+  "tajuk": "Kutipan Daripada Kitab \"Fath al-Salam bi Muhimmat Ahkam al-Siyam\" (Hal Yang Penting Tentang Hukum-Hakam Puasa)",
+  "pengarang": "Syeikh 'Abd al-Hamid al-Zu'kuri",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-02-12",
+  "s": "lain",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1434/2025-02-12-kutipan-daripada-kitab-fath-al-salam-bi-muhimmat-ahkam-al-si.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1434"
+ },
+ {
+  "id": 1432,
+  "bidang": "Ceramah Tentang Perkara Yang Mengurangkan Pahala Puasa",
+  "tags": [
+   "ceramah",
+   "fiqah",
+   "kok_kelang",
+   "ramadan"
+  ],
+  "tajuk": "Kutipan Daripada Kitab \"Min Akhta' al-Sa'imin\" (Kesalahan Orang Berpuasa)",
+  "pengarang": "Syeikh Faisal al-Hasyidi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2026-02-11",
+  "s": "lain",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1432/2025-02-11-kutipan-daripada-kitab-min-akhta-al-sa-imin-kesalahan-orang-.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1432"
  },
  {
   "id": 1430,
@@ -2523,6 +2611,25 @@
   "tg": "https://t.me/kuliahabuahmad/747"
  },
  {
+  "id": 745,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_memberi_petunjuk_kepada_kebaikan",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 8) Bab Tentang Memberi Petunjuk Kepada Kebaikan Dan Menyeru Kepada Hidayah Atau Kesesatan",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2025-08-31",
+  "s": "riyadh",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-745/2025-08-31-riyadh-as-salihin-kuliah-8-bab-tentang-memberi-petunjuk-kepa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/745"
+ },
+ {
   "id": 741,
   "bidang": "Tafsir Al-Quran",
   "tags": [
@@ -4714,25 +4821,6 @@
   "tg": "https://t.me/kuliahabuahmad/299"
  },
  {
-  "id": 1436,
-  "bidang": "Ceramah Tentang Hukum-Hakam Dan Sunnah-Sunnah Hari Raya",
-  "tags": [
-   "ceramah",
-   "fiqah",
-   "hari_raya",
-   "panggas",
-   "syawal"
-  ],
-  "tajuk": "Kutipan Daripada Risalah \"Ahkam al-'Aid wa Al-Sunan allati fih\"",
-  "pengarang": "Syeikh Muhammad bin Soleh al-'Uthaimin",
-  "tempat": "Masjid Al-Ridza, Panggas",
-  "d": "2025-03-16",
-  "s": "lain",
-  "minit": 27,
-  "audio": "https://archive.org/download/kuliahabuahmad-1436/2025-03-16-kutipan-daripada-risalah-ahkam-al-aid-wa-al-sunan-allati-fih.mp3",
-  "tg": "https://t.me/kuliahabuahmad/1436"
- },
- {
   "id": 146,
   "bidang": "Ceramah Tentang Bulan Ramadan dan Al-Quran",
   "tags": [
@@ -4940,24 +5028,6 @@
   "tg": "https://t.me/kuliahabuahmad/36"
  },
  {
-  "id": 1434,
-  "bidang": "Ceramah Tentang Perkara Yang Membatalkan Puasa",
-  "tags": [
-   "ceramah",
-   "fiqah",
-   "ramadan",
-   "tok_kayaman"
-  ],
-  "tajuk": "Kutipan Daripada Kitab \"Fath al-Salam bi Muhimmat Ahkam al-Siyam\" (Hal Yang Penting Tentang Hukum-Hakam Puasa)",
-  "pengarang": "Syeikh 'Abd al-Hamid al-Zu'kuri",
-  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
-  "d": "2025-02-12",
-  "s": "lain",
-  "minit": 46,
-  "audio": "https://archive.org/download/kuliahabuahmad-1434/2025-02-12-kutipan-daripada-kitab-fath-al-salam-bi-muhimmat-ahkam-al-si.mp3",
-  "tg": "https://t.me/kuliahabuahmad/1434"
- },
- {
   "id": 142,
   "bidang": "Fiqah",
   "tags": [
@@ -4978,24 +5048,6 @@
   "minit": 46,
   "audio": "https://archive.org/download/kuliahabuahmad-142/2025-02-12-misk-al-khitam-syarh-umdat-al-ahkam-hal-146-150.mp3",
   "tg": "https://t.me/kuliahabuahmad/142"
- },
- {
-  "id": 1432,
-  "bidang": "Ceramah Tentang Perkara Yang Mengurangkan Pahala Puasa",
-  "tags": [
-   "ceramah",
-   "fiqah",
-   "kok_kelang",
-   "ramadan"
-  ],
-  "tajuk": "Kutipan Daripada Kitab \"Min Akhta' al-Sa'imin\" (Kesalahan Orang Berpuasa)",
-  "pengarang": "Syeikh Faisal al-Hasyidi",
-  "tempat": "Masjid Al-Hakam, Kok Kelang",
-  "d": "2025-02-11",
-  "s": "lain",
-  "minit": 47,
-  "audio": "https://archive.org/download/kuliahabuahmad-1432/2025-02-11-kutipan-daripada-kitab-min-akhta-al-sa-imin-kesalahan-orang-.mp3",
-  "tg": "https://t.me/kuliahabuahmad/1432"
  },
  {
   "id": 633,
