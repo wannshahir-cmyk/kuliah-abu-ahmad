@@ -1,5 +1,66 @@
 [
  {
+  "id": 1450,
+  "bidang": "Hadis",
+  "tags": [
+   "berbuat_baik_ibu_bapa",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 1) Bab Berbuat Baik Kepada Ibu Bapa",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-04-02",
+  "s": "riyadh-khamis",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1450/2026-04-02-riyadh-as-salihin-kuliah-1-bab-berbuat-baik-kepada-ibu-bapa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1450"
+ },
+ {
+  "id": 1448,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah",
+   "hadis_48_ua",
+   "hadis_49_ua",
+   "hadis_50_ua",
+   "hadis_51_ua",
+   "kitab_solat2",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 277-280",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2026-04-01",
+  "s": "umdah",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-1448/2026-04-01-misk-al-khitam-syarh-umdat-al-ahkam-hal-277-280.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1448"
+ },
+ {
+  "id": 1446,
+  "bidang": "Tafsir",
+  "tags": [
+   "bukit_keteri",
+   "tafsir_alfatihah",
+   "tafsir_quran2"
+  ],
+  "tajuk": "Tafsir Surah al-Fatihah",
+  "hal": "Hal. 29-30",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2026-03-31",
+  "s": "fatihah",
+  "minit": 43,
+  "audio": "https://archive.org/download/kuliahabuahmad-1446/2026-03-31-tafsir-surah-al-fatihah-hal-29-30.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1446"
+ },
+ {
   "id": 1444,
   "bidang": "Fiqah",
   "tags": [
