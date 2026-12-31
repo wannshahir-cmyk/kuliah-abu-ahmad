@@ -257,14 +257,36 @@ async def main():
                 changed = True
                 print(f"kemas kini kapsyen #{m.id}")
 
-    # 2. Rakaman baharu (paling lama dahulu).
+    # 2. Rakaman yang pernah dilangkau tetapi kemudian disunting di Telegram
+    #    (contohnya media diganti dengan "Change media"): cuba sekali lagi.
+    langkau = state.setdefault("langkau", {})
+    cuba = state.setdefault("langkau_cuba", {})
+    ulang = []
+    if langkau:
+        for m in await client.get_messages(CHANNEL, ids=[int(i) for i in langkau]):
+            if not m or not is_audio(m) or not m.edit_date or m.id in by_id:
+                continue
+            if m.edit_date.timestamp() > cuba.get(str(m.id), 0):
+                ulang.append(m)
+
+    async def giliran():
+        for m in ulang:
+            yield m, True
+        async for m in client.iter_messages(CHANNEL, min_id=state["last_id"], reverse=True):
+            yield m, False
+
+    def maju(mid):
+        state["last_id"] = max(state["last_id"], mid)
+
+    # 3. Rakaman baharu (paling lama dahulu).
     done = 0
     fails = 0
-    async for m in client.iter_messages(CHANNEL, min_id=state["last_id"], reverse=True):
+    async for m, semula in giliran():
         if done >= MAX_ITEMS:
             break
         if not is_audio(m) or m.id in by_id:
-            state["last_id"] = m.id
+            if not semula:
+                maju(m.id)
             continue
         if done:
             print(f"   rehat {PAUSE} saat…", flush=True)
@@ -273,7 +295,8 @@ async def main():
         link = f"https://t.me/{CHANNEL}/{m.id}"
         ident = f"{IA_PREFIX}-{m.id}"
         fname = f"{info['d']}-{slug(info['tajuk'] + ' ' + info.get('hal', ''))}.mp3"
-        print(f"#{m.id}: {info['tajuk']} ({info['d']}) → {ident}/{fname}", flush=True)
+        print(f"#{m.id}: {info['tajuk']} ({info['d']}) → {ident}/{fname}"
+              + ("  [cuba semula, media disunting]" if semula else ""), flush=True)
         with tempfile.TemporaryDirectory() as tmp:
             src = await download(client, m, os.path.join(tmp, "asal"))
             out = Path(tmp) / fname
@@ -282,6 +305,12 @@ async def main():
                     raise RuntimeError("tiada fail")
                 minit = compress(src, str(out))
             except Exception:  # noqa: BLE001
+                if semula:
+                    # Masih gagal: tunggu sehingga disunting lagi.
+                    cuba[str(m.id)] = m.edit_date.timestamp()
+                    save(STATE, state)
+                    print(f"   #{m.id} masih tidak dapat dimuat turun.", flush=True)
+                    continue
                 if fails:
                     # Dua gagal dalam satu larian: mungkin Telegram sendiri bermasalah.
                     # Berhenti dan cuba lagi nanti, jangan langkau lebih banyak.
@@ -289,9 +318,8 @@ async def main():
                     break
                 fails += 1
                 # Jangan biar satu fail rosak menahan semua rakaman lain.
-                langkau = state.setdefault("langkau", {})
                 langkau[str(m.id)] = f"{info['tajuk']} ({info['d']})"
-                state["last_id"] = m.id
+                maju(m.id)
                 save(STATE, state)
                 print(f"   LANGKAU #{m.id}: tidak dapat dimuat turun dari Telegram. "
                       f"Teruskan ke rakaman seterusnya.", flush=True)
@@ -312,16 +340,24 @@ async def main():
             "audio": f"https://archive.org/download/{ident}/{fname}",
             "tg": link,
         }
-        state["last_id"] = m.id
+        if semula:
+            langkau.pop(str(m.id), None)
+            cuba.pop(str(m.id), None)
+        else:
+            maju(m.id)
         changed = True
         done += 1
         # simpan selepas setiap kuliah supaya kerja tidak hilang jika terhenti
         save(KULIAH, sorted(by_id.values(), key=lambda k: (k["d"], k["id"]), reverse=True))
         save(STATE, state)
 
+    if not langkau:
+        state.pop("langkau", None)
+    if not cuba:
+        state.pop("langkau_cuba", None)
     save(STATE, state)
     if state.get("langkau"):
-        print("Rakaman yang dilangkau (cuba hantar semula di Telegram):")
+        print("Rakaman yang dilangkau (ganti media di Telegram untuk cuba semula):")
         for mid, t in state["langkau"].items():
             print(f"   {link_of(mid)}  {t}")
     if changed:
