@@ -59,6 +59,17 @@ jobs:
           IA_SECRET: ${{ secrets.IA_SECRET }}
         run: python scripts/tanya_sync.py
 
+      - name: Salin isi kandungan kuliah
+        # Teks sahaja dari balasan pada mesej audio. Jika gagal, yang lain tidak terjejas.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+        run: python scripts/isi_sync.py
+
       - name: Simpan senarai kuliah
         if: always()
         run: |
