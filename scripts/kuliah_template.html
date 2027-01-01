@@ -49,6 +49,8 @@ audio{display:block;width:100%;margin-top:10px}
 .lain a{display:inline-flex;align-items:center;min-height:44px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .isi p{margin:0 0 12px}
+.isi p.ar{font-size:1.5rem;line-height:2;text-align:right;margin:4px 0 14px}
+.pk{font-family:Arial,'Noto Naskh Arabic',sans-serif}
 .ts{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:none;color:var(--accInk);border-radius:999px;padding:1px 10px;font:600 .8125rem/1.6 Montserrat,sans-serif;min-height:30px;cursor:pointer;white-space:nowrap;vertical-align:baseline}
 .ts:hover{border-color:var(--acc)}
 .dengar{position:sticky;top:52px;z-index:4;background:var(--bg);padding:6px 0 10px;border-bottom:1px solid var(--line)}
@@ -64,8 +66,7 @@ audio{display:block;width:100%;margin-top:10px}
 {AUDIO}
 <h2>Isi kandungan</h2>
 <div class="isi">{ISI}</div>
-<p class="m">Tekan masa untuk mendengar dari bahagian itu.</p>
-{TG}
+{TEKAN}{TG}
 <h2>Kuliah lain dalam siri ini</h2>
 <ul class="lain">{LAIN}<li><a href="../">Semua kuliah {SIRI}</a></li></ul>
 </main>

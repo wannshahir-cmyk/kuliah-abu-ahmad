@@ -169,18 +169,41 @@ def saat(a, b, c):
     return int(a) * 3600 + int(b) * 60 + int(c) if c else int(a) * 60 + int(b)
 
 
+def arab(l):
+    return len(re.findall(r"[\u0600-\u06FF]", l)) > len(re.findall(r"[A-Za-z]", l))
+
+
 def isi_html(t):
-    """Teks isi kandungan -> HTML; (04:41) menjadi butang yang melompat ke minit itu."""
+    """Teks isi kandungan -> HTML. Baris Arab (matan hadis) dipapar kanan ke kiri;
+    (04:41) menjadi butang yang melompat ke minit itu."""
     def butang(m):
         a, b, c = m.groups()
         n = f"{a}:{b}" + (f":{c}" if c else "")
         return f'<button class="ts" data-ts="{saat(a, b, c)}" aria-label="Dengar dari {n}">▶ {n}</button>'
-    return "\n".join("<p>" + MASA.sub(butang, escape(p).replace("\n", "<br>")) + "</p>"
-                     for p in re.split(r"\n\s*\n+", t.strip()) if p.strip())
+    blok, cur = [], None
+    for l in t.splitlines():
+        l = l.strip()
+        if not l:
+            cur = None
+            continue
+        ar = arab(l)
+        if not cur or cur[0] != ar:
+            cur = (ar, [])
+            blok.append(cur)
+        cur[1].append(l)
+    out = []
+    for ar, ls in blok:
+        if ar:
+            out.append('<p class="ar" dir="rtl" lang="ar">'
+                       + "<br>".join(re.sub(r"([\u060C\u061B\u061F])", r'<span class="pk">\1</span>', escape(l)) for l in ls) + "</p>")
+        else:
+            out.append("<p>" + MASA.sub(butang, "<br>".join(escape(l) for l in ls)) + "</p>")
+    return "\n".join(out)
 
 
 def isi_teks(t):
     """Teks biasa tanpa masa, untuk meta description."""
+    t = "\n".join(l for l in t.splitlines() if not arab(l))
     return re.sub(r"\s+", " ", MASA.sub("", t)).strip()
 
 
@@ -216,6 +239,7 @@ def halaman_kuliah(s, x, isi, jiran, templat):
         "AUDIO": (f'<div class="dengar"><audio controls preload="none" src="{escape(au)}"></audio></div>'
                   if au.startswith("https://") else ""),
         "ISI": isi_html(isi),
+        "TEKAN": '<p class="m">Tekan masa untuk mendengar dari bahagian itu.</p>\n' if MASA.search(isi) else "",
         "TG": f'<p><a href="{escape(tg)}">Buka di Telegram</a></p>' if tg.startswith("https://") else "",
         "LAIN": "".join(f'<li><a href="../{y["id"]}/">{escape(label(s, y))}</a></li>' for y in jiran),
     }

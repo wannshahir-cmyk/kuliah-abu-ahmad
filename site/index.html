@@ -286,6 +286,7 @@ audio{width:100%;margin:14px 0 4px}
 textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:inherit;min-height:130px}
 .rk p{margin:0 0 10px}
 .isi p{margin:0 0 10px}
+.isi p.ar{font-size:1.375rem;line-height:2;text-align:right;margin:4px 0 12px}
 .ts{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--accInk);border-radius:999px;padding:1px 10px;font:600 .8125rem/1.6 Montserrat,sans-serif;min-height:30px;cursor:pointer;white-space:nowrap;vertical-align:baseline}
 .ts:hover{border-color:var(--acc)}
 .wk a.pt,.nxt a.pt{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -615,8 +616,10 @@ const draw=q=>{
 let ISI=null,ISIp=null;
 const isiLoad=()=>ISIp||(ISIp=fetch('data/isi.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>ISI=d&&typeof d==='object'?d:{}));
 const tsS=(a,b,c)=>c?a*3600+b*60+ +c:a*60+ +b;
-const isiHtml=t=>String(t).trim().split(/\n\s*\n+/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>').replace(/\(\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*\)/g,(m,a,b,c)=>{const n=a+':'+b+(c?':'+c:'');return `<button class="ts" data-ts="${tsS(+a,+b,c)}" aria-label="Dengar dari ${n}">▶ ${n}</button>`})+'</p>').join('');
-const isiBlok=x=>{const t=ISI&&ISI[x.id],s=sOf(x.s);return t?`<h4 style="margin:20px 0 6px">Isi kandungan</h4><div class="isi">${isiHtml(t)}</div><p class="note">Tekan masa untuk mendengar dari bahagian itu. <a href="kuliah/${esc(s.url||s.k)}/${x.id}/">Buka sebagai halaman</a></p>`:''};
+const isAr=l=>{const a=(l.match(/[\u0600-\u06FF]/g)||[]).length,z=(l.match(/[A-Za-z]/g)||[]).length;return a>z};
+const isiHtml=t=>{const B=[];let cur=null;String(t).split(/\n/).forEach(l=>{l=l.trim();if(!l){cur=null;return}const ar=isAr(l);if(!cur||cur.ar!==ar)B.push(cur={ar,ls:[]});cur.ls.push(l)});
+ return B.map(b=>b.ar?`<p class="ar" dir="rtl" lang="ar">${b.ls.map(l=>esc(l).replace(/([\u060C\u061B\u061F])/g,'<span class="pk">$1</span>')).join('<br>')}</p>`:'<p>'+b.ls.map(esc).join('<br>').replace(/\(\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*\)/g,(m,a,b,c)=>{const n=a+':'+b+(c?':'+c:'');return `<button class="ts" data-ts="${tsS(+a,+b,c)}" aria-label="Dengar dari ${n}">▶ ${n}</button>`})+'</p>').join('')};
+const isiBlok=x=>{const t=ISI&&ISI[x.id],s=sOf(x.s);return t?`<h4 style="margin:20px 0 6px">Isi kandungan</h4><div class="isi">${isiHtml(t)}</div><p class="note">${/\(\s*\d{1,2}:\d{2}/.test(t)?'Tekan masa untuk mendengar dari bahagian itu. ':''}<a href="kuliah/${esc(s.url||s.k)}/${x.id}/">Buka sebagai halaman</a></p>`:''};
 const lec=x=>{if(!x)return;const d=pd(x.d),s=sOf(x.s),tg=safeUrl(x.tg)||CH,au=safeUrl(x.audio),nota=safeUrl(x.nota);
  if(location.hash!=='#k'+x.id)history.replaceState(null,'','#k'+x.id);
  (window.kiraGiliran=window.kiraGiliran||[]).push(['buka-kuliah-'+x.id,s.n+' · '+noOf(x)+': '+ttOf(x)]); /* kiraan pelawat: kira.js */
