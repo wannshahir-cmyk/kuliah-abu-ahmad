@@ -615,7 +615,7 @@ const draw=q=>{
 
 /* Isi kandungan kuliah (data/isi.json, dari balasan pada mesej audio di Telegram) */
 let ISI=null,ISIp=null,ADA=new Set;
-const ik=x=>ADA.has(x.id)?'<span class="ik">Ada isi kandungan</span>':'';
+const ik=x=>ADA.has(x.id)?'<span class="ik">Lihat isi kandungan</span>':'';
 const isiLoad=()=>ISIp||(ISIp=fetch('data/isi.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>ISI=d&&typeof d==='object'?d:{}));
 const tsS=(a,b,c)=>c?a*3600+b*60+ +c:a*60+ +b;
 const isAr=l=>{const a=(l.match(/[\u0600-\u06FF]/g)||[]).length,z=(l.match(/[A-Za-z]/g)||[]).length;return a>z};
