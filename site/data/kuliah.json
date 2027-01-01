@@ -1,5 +1,70 @@
 [
  {
+  "id": 1536,
+  "bidang": "Tafsir",
+  "tags": [
+   "bukit_keteri",
+   "tafsir_alfatihah",
+   "tafsir_quran2"
+  ],
+  "tajuk": "Tafsir Surah al-Fatihah",
+  "hal": "Hal. 41-44",
+  "pengarang": "Ustaz Zulhizam bin Mohd Hashim",
+  "tempat": "Surau Ikram Muslimin, Taman Mas, Bukit Keteri",
+  "d": "2026-06-02",
+  "s": "fatihah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1536/2026-06-02-tafsir-surah-al-fatihah-hal-41-44.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1536"
+ },
+ {
+  "id": 1534,
+  "bidang": "Fiqah",
+  "tags": [
+   "bacaan_dalam_solat",
+   "fiqah2",
+   "hadis_103_ua",
+   "hadis_104_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 495-496",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2026-06-01",
+  "s": "umdah-isnin",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-1534/2026-06-01-misk-al-khitam-syarh-umdat-al-ahkam-hal-495-496.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1534"
+ },
+ {
+  "id": 1532,
+  "bidang": "Fiqah",
+  "tags": [
+   "bacaan_dalam_solat",
+   "fiqah2",
+   "hadis_101_ua",
+   "hadis_102_ua",
+   "hadis_103_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 493-495",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2026-05-25",
+  "s": "umdah-isnin",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1532/2026-05-25-misk-al-khitam-syarh-umdat-al-ahkam-hal-493-495.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1532"
+ },
+ {
   "id": 1530,
   "bidang": "Hadis",
   "tags": [
