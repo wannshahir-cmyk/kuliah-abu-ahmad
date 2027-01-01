@@ -285,6 +285,10 @@ audio{width:100%;margin:14px 0 4px}
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
 textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:inherit;min-height:130px}
 .rk p{margin:0 0 10px}
+.isi p{margin:0 0 10px}
+.isi p.ar{font-size:1.375rem;line-height:2;text-align:right;margin:4px 0 12px}
+.ts{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--accInk);border-radius:999px;padding:1px 10px;font:600 .8125rem/1.6 Montserrat,sans-serif;min-height:30px;cursor:pointer;white-space:nowrap;vertical-align:baseline}
+.ts:hover{border-color:var(--acc)}
 .wk a.pt,.nxt a.pt{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .wk li.on a.pt{color:#182a4b}
 .kr{gap:14px;padding-top:18px}
@@ -608,6 +612,14 @@ const draw=q=>{
   return `<div class="ser"><div class="hd"><h3>${esc(s.n)}</h3>${s.ar?`<span class="ar">${esc(s.ar)}</span>`:''}<a class="link" href="kuliah/${esc(s.url||s.k)}/" data-all="${esc(s.k)}">Lihat semua ${all.length} ›</a></div><div class="by">${esc(s.by)}</div>${s.hari||s.tempat?`<div class="jd">${jdOf(s)}</div>`:''}${rows}</div>`}).join('');
  if(!any)ser.innerHTML='<div class="empty">Tiada kuliah sepadan. Cuba perkataan lain.</div>'};
 
+/* Isi kandungan kuliah (data/isi.json, dari balasan pada mesej audio di Telegram) */
+let ISI=null,ISIp=null;
+const isiLoad=()=>ISIp||(ISIp=fetch('data/isi.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>ISI=d&&typeof d==='object'?d:{}));
+const tsS=(a,b,c)=>c?a*3600+b*60+ +c:a*60+ +b;
+const isAr=l=>{const a=(l.match(/[\u0600-\u06FF]/g)||[]).length,z=(l.match(/[A-Za-z]/g)||[]).length;return a>z};
+const isiHtml=t=>{const B=[];let cur=null;String(t).split(/\n/).forEach(l=>{l=l.trim();if(!l){cur=null;return}const ar=isAr(l);if(!cur||cur.ar!==ar)B.push(cur={ar,ls:[]});cur.ls.push(l)});
+ return B.map(b=>b.ar?`<p class="ar" dir="rtl" lang="ar">${b.ls.map(l=>esc(l).replace(/([\u060C\u061B\u061F])/g,'<span class="pk">$1</span>')).join('<br>')}</p>`:'<p>'+b.ls.map(esc).join('<br>').replace(/\(\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*\)/g,(m,a,b,c)=>{const n=a+':'+b+(c?':'+c:'');return `<button class="ts" data-ts="${tsS(+a,+b,c)}" aria-label="Dengar dari ${n}">▶ ${n}</button>`})+'</p>').join('')};
+const isiBlok=x=>{const t=ISI&&ISI[x.id],s=sOf(x.s);return t?`<h4 style="margin:20px 0 6px">Isi kandungan</h4><div class="isi">${isiHtml(t)}</div><p class="note">${/\(\s*\d{1,2}:\d{2}/.test(t)?'Tekan masa untuk mendengar dari bahagian itu. ':''}<a href="kuliah/${esc(s.url||s.k)}/${x.id}/">Buka sebagai halaman</a></p>`:''};
 const lec=x=>{if(!x)return;const d=pd(x.d),s=sOf(x.s),tg=safeUrl(x.tg)||CH,au=safeUrl(x.audio),nota=safeUrl(x.nota);
  if(location.hash!=='#k'+x.id)history.replaceState(null,'','#k'+x.id);
  (window.kiraGiliran=window.kiraGiliran||[]).push(['buka-kuliah-'+x.id,s.n+' · '+noOf(x)+': '+ttOf(x)]); /* kiraan pelawat: kira.js */
@@ -615,8 +627,10 @@ const lec=x=>{if(!x)return;const d=pd(x.d),s=sOf(x.s),tg=safeUrl(x.tg)||CH,au=sa
  open(s.n,`<div style="font-weight:700;font-size:1.125rem">${esc(noOf(x))}: ${esc(ttOf(x))}</div>
  ${au?`<audio controls preload="none" src="${esc(au)}"></audio><div class="note">${x.minit?esc(x.minit)+' minit · ':''}<a href="${esc(au)}">Muat turun MP3</a></div>`:''}
  <dl class="meta" style="margin-top:14px"><dt>Tarikh</dt><dd>${HARI[d.getDay()]}, ${md(d)}${hij(d)?'<br>'+esc(hij(d)):''}</dd>${x.tempat?`<dt>Tempat</dt><dd>${esc(x.tempat)}</dd>`:''}<dt>Kitab</dt><dd>${esc(x.tajuk)}${x.pengarang?'<br>'+esc(x.pengarang):''}</dd></dl>
+ <div id="isi-${x.id}">${isiBlok(x)}</div>
  ${rk?`<h4 style="margin:20px 0 6px">Ringkasan faedah</h4><div class="rk">${rk.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}
- <div class="acts2"><a class="btn pri" href="${esc(tg)}">Buka di Telegram</a>${nota?`<a class="btn" href="${esc(nota)}">Nota PDF</a>`:''}<button class="btn" data-share="${x.id}">Kongsi kuliah ini</button></div>`)};
+ <div class="acts2"><a class="btn pri" href="${esc(tg)}">Buka di Telegram</a>${nota?`<a class="btn" href="${esc(nota)}">Nota PDF</a>`:''}<button class="btn" data-share="${x.id}">Kongsi kuliah ini</button></div>`);
+ if(!ISI)isiLoad().then(()=>{const e=document.getElementById('isi-'+x.id);if(e)e.innerHTML=isiBlok(x)})};
 /* Kumpulan dalam "Semua kuliah": ikut bab (Riyadh) atau kitab > hadis (Umdah) */
 const babOf=x=>{const t=[x.hal,x.bab].filter(Boolean).join(' & ').replace(/\(\s*kuliah\s*\d+\s*\)/ig,' ');
  const r=[];t.split(/\s*(?:,|&|\+|\/|\bdan\b)\s*(?=bab\b)/i).forEach(b=>{b=b.replace(/\s+/g,' ').trim();if(/^bab\b/i.test(b)&&!r.some(y=>y.toLowerCase()===b.toLowerCase()))r.push(b)});return r};
@@ -689,14 +703,18 @@ const crDraw=()=>{
  const hits=[];CX.n.forEach((n,i)=>{if(!ws.every(w=>n.includes(w)))return;const r=CX.r[i],b=CX.b[r[0]];let sc=0;if(n.includes(q))sc+=4;if(rx.test(n))sc+=2;if(b.h[r[1]]&&nrm(b.h[r[1]]).endsWith(n))sc+=3;hits.push({i,sc})});
  const byB=new Map();hits.forEach(h=>{const k=CX.r[h.i][0];if(!byB.has(k))byB.set(k,[]);byB.get(k).push(h)});
  const grp=[...byB.entries()].map(([k,a])=>({k,a:a.slice().sort((x,y)=>y.sc-x.sc||x.i-y.i),best:Math.max(...a.map(h=>h.sc))})).sort((x,y)=>y.best-x.best||y.a.length-x.a.length);
- const lw=L.filter(x=>{const n=nrm([x.tajuk,x.hal,x.bab,x.bidang].join(' '));return ws.every(w=>n.includes(w))});
+ if(!ISI){isiLoad().then(crDraw)}
+ const isiT=x=>(ISI&&ISI[x.id]||'').replace(/\(\s*\d{1,2}:\d{2}(?::\d{2})?\s*\)/g,'');
+ const lw=L.filter(x=>{const n=nrm([x.tajuk,x.hal,x.bab,x.bidang,isiT(x)].join(' '));return ws.every(w=>n.includes(w))});
+ /* Baris isi kandungan yang paling sepadan, untuk dipaparkan di bawah tajuk */
+ const isiBaris=x=>{const tt=nrm([x.tajuk,x.hal,x.bab,x.bidang].join(' '));if(ws.every(w=>tt.includes(w)))return'';let best='',bn=0;isiT(x).split(/\n+/).forEach(l=>{const n=nrm(l),k=ws.filter(w=>n.includes(w)).length;if(k>bn){bn=k;best=l.trim()}});return best};
  crs.textContent=hits.length||lw.length?[hits.length?`${hits.length} tempat dalam ${grp.length} buku`:'',lw.length?`${lw.length} kuliah`:''].filter(Boolean).join(' · '):'Tiada hasil. Cuba perkataan lain atau ejaan lain.';
  let h='';
  grp.forEach(g=>{const b=CX.b[g.k],lim=crOpen['b'+g.k]?g.a.length:3;
   h+=`<div class="crb"><h3>${esc(b.t)} <small>${g.a.length} tempat</small></h3><ul class="crl">${g.a.slice(0,lim).map(x=>{const r=CX.r[x.i],h0=b.h[r[1]]||'',hd=h0===r[3]||h0.endsWith(' › '+r[3])?'':h0;return `<li><a href="${esc(b.u)}#${encodeURIComponent(r[2])}">${hd?`<span class="bb">${esc(hd)}</span>`:''}${snip(r[3],ws)}</a></li>`}).join('')}</ul>${g.a.length>lim?`<button class="crm" data-crm="b${g.k}">Lihat ${g.a.length-lim} lagi dalam buku ini</button>`:''}</div>`});
- if(lw.length){const lim=crOpen.k?lw.length:5;h+=`<div class="crb"><h3>Tajuk kuliah <small>${lw.length} kuliah</small></h3><ul class="crl">${lw.slice(0,lim).map(x=>`<li><button data-l="${x.id}"><span class="bb">${esc(sOf(x.s).n)} · ${md(pd(x.d))}</span>${snip(noOf(x)+': '+ttOf(x),ws)}</button></li>`).join('')}</ul>${lw.length>lim?`<button class="crm" data-crm="k">Lihat ${lw.length-lim} lagi</button>`:''}</div>`}
+ if(lw.length){const lim=crOpen.k?lw.length:5;h+=`<div class="crb"><h3>Kuliah <small>${lw.length} kuliah</small></h3><ul class="crl">${lw.slice(0,lim).map(x=>`<li><button data-l="${x.id}"><span class="bb">${esc(sOf(x.s).n)} · ${md(pd(x.d))}</span>${snip(noOf(x)+': '+ttOf(x),ws)}${(b=>b?`<br><span class="note">Isi kandungan: ${snip(b,ws)}</span>`:'')(isiBaris(x))}</button></li>`).join('')}</ul>${lw.length>lim?`<button class="crm" data-crm="k">Lihat ${lw.length-lim} lagi</button>`:''}</div>`}
  crr.innerHTML=h};
-crq.addEventListener('focus',cxLoad,{once:true});
+crq.addEventListener('focus',()=>{cxLoad();isiLoad()},{once:true});
 crq.addEventListener('input',()=>{crOpen={};clearTimeout(crT);crT=setTimeout(crDraw,160)});
 document.getElementById('crf').addEventListener('submit',e=>{e.preventDefault();clearTimeout(crT);crDraw()});
 crr.addEventListener('click',e=>{const t=e.target.closest('[data-crm]');if(t){crOpen[t.dataset.crm]=1;crDraw()}});
@@ -712,6 +730,7 @@ document.addEventListener('click',e=>{
  if(t.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault()}
  if(t.dataset.close!==undefined)return close();
  if(t.dataset.l!==undefined)return lec(byId(t.dataset.l));
+ if(t.dataset.ts!==undefined){const a=ovB.querySelector('audio'),n=+t.dataset.ts;if(!a)return;if(a.readyState>=1)a.currentTime=n;else{a.addEventListener('loadedmetadata',()=>{a.currentTime=n},{once:true});a.preload='metadata'}a.play().catch(()=>{});return}
  if(t.dataset.all)return all(t.dataset.all);
  if(t.dataset.pn)return panel(t.dataset.pn,document.getElementById(t.dataset.pn).hidden);
  if(t===kLagi){kSemua=!kSemua;draw('');if(!kSemua)document.getElementById('kuliah').scrollIntoView();return}

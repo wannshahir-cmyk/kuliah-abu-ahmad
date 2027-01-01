@@ -10,6 +10,8 @@ Dijalankan oleh pages.yml sebelum laman diterbitkan, selepas carian.py:
   * pautan dan senarai buku dimasukkan terus ke dalam HTML laman utama;
   * canonical, og:url, gambar kongsi dan data berstruktur untuk setiap buku;
   * kotak "Suka naskhah cetak?" (Shopee atau WhatsApp) pada setiap halaman buku;
+  * site/kuliah/<siri>/<id>/index.html: satu halaman bagi setiap kuliah yang ada
+    isi kandungan (data/isi.json, disalin dari Telegram oleh isi_sync.py);
   * site/tanya-syeikh/: soal jawab daripada data/tanya.json (lihat tanya_laman.py);
   * site/sitemap.xml;
   * skrip kiraan pelawat (site/kira.js) pada semua halaman.
@@ -159,13 +161,99 @@ def kumpulan(s, it):
     return r
 
 
+# --- Isi kandungan ---
+MASA = re.compile(r"\(\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*\)")
+
+
+def saat(a, b, c):
+    return int(a) * 3600 + int(b) * 60 + int(c) if c else int(a) * 60 + int(b)
+
+
+def arab(l):
+    return len(re.findall(r"[\u0600-\u06FF]", l)) > len(re.findall(r"[A-Za-z]", l))
+
+
+def isi_html(t):
+    """Teks isi kandungan -> HTML. Baris Arab (matan hadis) dipapar kanan ke kiri;
+    (04:41) menjadi butang yang melompat ke minit itu."""
+    def butang(m):
+        a, b, c = m.groups()
+        n = f"{a}:{b}" + (f":{c}" if c else "")
+        return f'<button class="ts" data-ts="{saat(a, b, c)}" aria-label="Dengar dari {n}">▶ {n}</button>'
+    blok, cur = [], None
+    for l in t.splitlines():
+        l = l.strip()
+        if not l:
+            cur = None
+            continue
+        ar = arab(l)
+        if not cur or cur[0] != ar:
+            cur = (ar, [])
+            blok.append(cur)
+        cur[1].append(l)
+    out = []
+    for ar, ls in blok:
+        if ar:
+            out.append('<p class="ar" dir="rtl" lang="ar">'
+                       + "<br>".join(re.sub(r"([\u060C\u061B\u061F])", r'<span class="pk">\1</span>', escape(l)) for l in ls) + "</p>")
+        else:
+            out.append("<p>" + MASA.sub(butang, "<br>".join(escape(l) for l in ls)) + "</p>")
+    return "\n".join(out)
+
+
+def isi_teks(t):
+    """Teks biasa tanpa masa, untuk meta description."""
+    t = "\n".join(l for l in t.splitlines() if not arab(l))
+    return re.sub(r"\s+", " ", MASA.sub("", t)).strip()
+
+
+def url_kuliah(s, x):
+    return f"{url_siri(s)}{x['id']}/"
+
+
+def halaman_kuliah(s, x, isi, jiran, templat):
+    url = ASAS + url_kuliah(s, x)
+    lb = label(s, x)
+    h1 = lb
+    if x.get("bab") and x["bab"] not in h1:
+        h1 += f" · {x['bab']}"
+    tajuk = f"{h1} · {s['n']} · {NAMA}"
+    desc = ringkas(isi_teks(isi), 155)
+    au, tg = x.get("audio") or "", x.get("tg") or ""
+    meta = [("Tarikh", tarikh(x["d"])), ("Tempat", x.get("tempat")),
+            ("Kitab", " · ".join(filter(None, [tajuk_kuliah(x), x.get("pengarang")]))),
+            ("Tempoh", f"{x['minit']} minit" if x.get("minit") else "")]
+    data = ld({"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": NAMA, "item": ASAS},
+        {"@type": "ListItem", "position": 2, "name": s["n"], "item": ASAS + url_siri(s)},
+        {"@type": "ListItem", "position": 3, "name": h1, "item": url}]},
+        buang_kosong({"@type": "AudioObject", "@id": url, "url": url, "name": h1, "description": ringkas(isi_teks(isi), 500),
+                      "contentUrl": au if au.startswith("https://") else None, "encodingFormat": "audio/mpeg",
+                      "dateCreated": x["d"], "duration": f"PT{x['minit']}M" if x.get("minit") else None,
+                      "inLanguage": "ms", "creator": {"@id": ORANG["@id"]}, "isPartOf": {"@id": ASAS + url_siri(s)}}),
+        ORANG)
+    nilai = {
+        "TITLE": escape(tajuk), "DESC": escape(desc), "URL": url, "LD": data, "H1": escape(h1),
+        "SIRI": escape(s["n"]),
+        "META": "".join(f"<dt>{k}</dt><dd>{escape(v)}</dd>" for k, v in meta if v),
+        "AUDIO": (f'<div class="dengar"><audio controls preload="none" src="{escape(au)}"></audio></div>'
+                  if au.startswith("https://") else ""),
+        "ISI": isi_html(isi),
+        "TEKAN": '<p class="m">Tekan masa untuk mendengar dari bahagian itu.</p>\n' if MASA.search(isi) else "",
+        "TG": f'<p><a href="{escape(tg)}">Buka di Telegram</a></p>' if tg.startswith("https://") else "",
+        "LAIN": "".join(f'<li><a href="../{y["id"]}/">{escape(label(s, y))}</a></li>' for y in jiran),
+    }
+    return re.sub(r"\{([A-Z0-9]+)\}", lambda m: nilai[m[1]], templat)
+
+
 # --- Halaman ---
 
 def url_siri(s):
     return f"kuliah/{s.get('url') or s['k']}/"
 
 
-def halaman_siri(s, it, siri, templat):
+def halaman_siri(s, it, siri, templat, isi=None):
+    isi = isi or {}
     url, n = ASAS + url_siri(s), s["n"]
     di = s.get("tempat") or ""
     nama = n if re.match(r"(kuliah|tafsir|tadabbur)\b", n, re.I) else f"Kuliah {n}"
@@ -181,8 +269,10 @@ def halaman_siri(s, it, siri, templat):
             minit = f" · {x['minit']} minit" if x.get("minit") else ""
             au, tg = x.get("audio") or "", x.get("tg") or ""
             isi.append(
-                f'<li{i}><h3>{escape(label(s, x))}</h3><p class="m">{tarikh(x["d"])}{minit}</p>'
+                f'<li{i}><h3>' + (f'<a href="{x["id"]}/">{escape(label(s, x))}</a>' if str(x["id"]) in isi
+                                  else escape(label(s, x))) + f'</h3><p class="m">{tarikh(x["d"])}{minit}</p>'
                 + (f'<audio controls preload="none" src="{escape(au)}"></audio>' if au.startswith("https://") else "")
+                + (f'<p class="m"><a href="{x["id"]}/">Isi kandungan ›</a></p>' if str(x["id"]) in isi else "")
                 + (f'<p class="m"><a href="{escape(tg)}">Buka di Telegram</a></p>' if tg.startswith("https://") else "")
                 + "</li>")
         isi.append("</ol>")
@@ -290,14 +380,24 @@ def main(akar):
     kuliah = sorted((x for x in baca(akar / "data/kuliah.json") if x.get("id") and x.get("d")),
                     key=lambda x: (x["d"], x["id"]))
     templat = (Path(__file__).parent / "siri_template.html").read_text(encoding="utf-8")
+    templat_k = (Path(__file__).parent / "kuliah_template.html").read_text(encoding="utf-8")
+    f_isi = akar / "data/isi.json"
+    isi = baca(f_isi) if f_isi.exists() else {}
+    isi = {k: v for k, v in isi.items() if isinstance(v, str) and v.strip()} if isinstance(isi, dict) else {}
     ikut = {s["k"]: [x for x in kuliah if x.get("s") == s["k"]] for s in siri}
     siri = [s for s in siri if ikut[s["k"]]]
     buku = [b for b in buku if b.get("st") == "terbit" and re.fullmatch(r"buku/[\w-]+/", b.get("baca") or "")
             and (akar / b["baca"] / "index.html").exists()]
 
-    tulis = {}
+    tulis, alamat_k = {}, []
     for s in siri:
-        tulis[akar / url_siri(s) / "index.html"] = halaman_siri(s, ikut[s["k"]], siri, templat)
+        tulis[akar / url_siri(s) / "index.html"] = halaman_siri(s, ikut[s["k"]], siri, templat, isi)
+        it = ikut[s["k"]]
+        for i, x in enumerate(it):
+            if str(x["id"]) in isi:
+                jiran = [y for y in it[max(0, i - 3):i + 4] if y is not x]
+                tulis[akar / url_kuliah(s, x) / "index.html"] = halaman_kuliah(s, x, isi[str(x["id"])], jiran, templat_k)
+                alamat_k.append(url_kuliah(s, x))
     for b in buku:
         f = akar / b["baca"] / "index.html"
         tulis[f] = halaman_buku(b, f.read_text(encoding="utf-8"))
@@ -317,7 +417,7 @@ def main(akar):
     tulis.update(halaman_tanya)
     tulis[akar / "index.html"] = letak_tanya(utama, bahagian_tanya)
 
-    alamat = [""] + [url_siri(s) for s in siri] + [b["baca"] for b in buku] + alamat_tanya
+    alamat = [""] + [url_siri(s) for s in siri] + alamat_k + [b["baca"] for b in buku] + alamat_tanya
     tulis[akar / "sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{ASAS}{escape(u)}</loc></url>\n" for u in alamat) + "</urlset>\n")
@@ -326,7 +426,7 @@ def main(akar):
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(t, encoding="utf-8")
     print(f"kira: skrip kiraan pada {letak_kira(akar)} halaman")
-    print(f"seo: {len(siri)} siri, {len(buku)} buku, {len(halaman_tanya)} halaman soal jawab, {len(alamat)} alamat dalam sitemap")
+    print(f"seo: {len(siri)} siri, {len(alamat_k)} halaman kuliah, {len(buku)} buku, {len(halaman_tanya)} halaman soal jawab, {len(alamat)} alamat dalam sitemap")
 
 
 if __name__ == "__main__":
