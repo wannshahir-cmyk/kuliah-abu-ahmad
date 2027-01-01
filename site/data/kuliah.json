@@ -1,5 +1,63 @@
 [
  {
+  "id": 1542,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 122-123",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-06-05",
+  "s": "baqarah",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1542/2026-06-05-surah-al-baqarah-ayat-122-123.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1542"
+ },
+ {
+  "id": 1540,
+  "bidang": "Hadis",
+  "tags": [
+   "berbuat_baik_ibu_bapa",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 9) Bab Berbuat Baik Kepada Ibu Bapa",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-06-04",
+  "s": "riyadh-khamis",
+  "minit": 47,
+  "audio": "https://archive.org/download/kuliahabuahmad-1540/2026-06-04-riyadh-as-salihin-kuliah-9-bab-berbuat-baik-kepada-ibu-bapa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1540"
+ },
+ {
+  "id": 1538,
+  "bidang": "Fiqah",
+  "tags": [
+   "bab_mawaqit",
+   "fiqah",
+   "hadis_55_ua",
+   "hadis_56_ua",
+   "kitab_solat2",
+   "kok_kelang",
+   "miskul_khitam"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 299-303",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Hakam, Kok Kelang",
+  "d": "2026-06-03",
+  "s": "umdah",
+  "minit": 52,
+  "audio": "https://archive.org/download/kuliahabuahmad-1538/2026-06-03-misk-al-khitam-syarh-umdat-al-ahkam-hal-299-303.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1538"
+ },
+ {
   "id": 1536,
   "bidang": "Tafsir",
   "tags": [
