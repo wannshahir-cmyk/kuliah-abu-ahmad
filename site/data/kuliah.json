@@ -1,5 +1,59 @@
 [
  {
+  "id": 1530,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_amar_makruf_nahi_mungkar",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 7) Bab Amar Makruf Nahi Mungkar",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2026-05-24",
+  "s": "riyadh",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1530/2026-05-24-riyadh-as-salihin-kuliah-7-bab-amar-makruf-nahi-mungkar.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1530"
+ },
+ {
+  "id": 1528,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 121",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-05-22",
+  "s": "baqarah",
+  "minit": 46,
+  "audio": "https://archive.org/download/kuliahabuahmad-1528/2026-05-22-surah-al-baqarah-ayat-121.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1528"
+ },
+ {
+  "id": 1526,
+  "bidang": "Hadis",
+  "tags": [
+   "berbuat_baik_ibu_bapa",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 8) Bab Berbuat Baik Kepada Ibu Bapa",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-05-21",
+  "s": "riyadh-khamis",
+  "minit": 44,
+  "audio": "https://archive.org/download/kuliahabuahmad-1526/2026-05-21-riyadh-as-salihin-kuliah-8-bab-berbuat-baik-kepada-ibu-bapa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1526"
+ },
+ {
   "id": 1524,
   "bidang": "Fiqah",
   "tags": [
