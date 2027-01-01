@@ -289,6 +289,7 @@ textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;border:1px solid var(--l
 .isi p.ar{font-size:1.375rem;line-height:2;text-align:right;margin:4px 0 12px}
 .ts{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--accInk);border-radius:999px;padding:1px 10px;font:600 .8125rem/1.6 Montserrat,sans-serif;min-height:30px;cursor:pointer;white-space:nowrap;vertical-align:baseline}
 .ts:hover{border-color:var(--acc)}
+.ik{display:inline-block;font-size:.6875rem;font-weight:700;letter-spacing:.02em;color:var(--accInk);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-top:6px;line-height:1.7}
 .wk a.pt,.nxt a.pt{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .wk li.on a.pt{color:#182a4b}
 .kr{gap:14px;padding-top:18px}
@@ -595,7 +596,7 @@ const bOfL=(s,x)=>{const bh=s.bahagian||[];if(!bh.length)return null;const tg=x.
 const groups=(s,it)=>{const bh=s.bahagian||[];if(!bh.length)return[{n:'',it}];
  const g=bh.map(b=>({n:b.n,it:it.filter(x=>bOfL(s,x)===b)})),r=it.filter(x=>!bOfL(s,x));if(r.length)g.push({n:'Lain-lain',it:r});return g.filter(x=>x.it.length)};
 const jdOf=s=>[s.hari,s.tempat,s.jadual].filter(Boolean).map(esc).join(' · ');
-const card=(x,latest,kitab)=>{const d=pd(x.d);return `<button class="card" data-l="${x.id}"><span class="no">${esc(noOf(x))}${x===latest?'<span class="new">Baru</span>':''}</span><span class="tt">${esc(ttOf(x))}</span><span class="dt">${kitab?esc(sOf(x.s).n)+'<br>':''}${HARI[d.getDay()]}, ${md(d)}${hij(d)?' · '+esc(hij(d)):''}</span><span class="ch" aria-hidden="true">›</span></button>`};
+const card=(x,latest,kitab)=>{const d=pd(x.d);return `<button class="card" data-l="${x.id}"><span class="no">${esc(noOf(x))}${x===latest?'<span class="new">Baru</span>':''}</span><span class="tt">${esc(ttOf(x))}</span><span class="dt">${kitab?esc(sOf(x.s).n)+'<br>':''}${HARI[d.getDay()]}, ${md(d)}${hij(d)?' · '+esc(hij(d)):''}${ik(x)?'<br>'+ik(x):''}</span><span class="ch" aria-hidden="true">›</span></button>`};
 const ser=document.getElementById('series'),baru=document.getElementById('baru'),baruR=document.getElementById('r-baru'),kLagi=document.getElementById('kLagi');
 let kSemua=false;
 const draw=q=>{
@@ -613,7 +614,8 @@ const draw=q=>{
  if(!any)ser.innerHTML='<div class="empty">Tiada kuliah sepadan. Cuba perkataan lain.</div>'};
 
 /* Isi kandungan kuliah (data/isi.json, dari balasan pada mesej audio di Telegram) */
-let ISI=null,ISIp=null;
+let ISI=null,ISIp=null,ADA=new Set;
+const ik=x=>ADA.has(x.id)?'<span class="ik">Ada isi kandungan</span>':'';
 const isiLoad=()=>ISIp||(ISIp=fetch('data/isi.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>ISI=d&&typeof d==='object'?d:{}));
 const tsS=(a,b,c)=>c?a*3600+b*60+ +c:a*60+ +b;
 const isAr=l=>{const a=(l.match(/[\u0600-\u06FF]/g)||[]).length,z=(l.match(/[A-Za-z]/g)||[]).length;return a>z};
@@ -648,7 +650,7 @@ const kumpul=(s,it)=>{const lain=[];
  nums.forEach(n=>{const l=gs[gs.length-1],ids=H.get(n).map(x=>x.id).join();if(l&&l.ids===ids&&l.ns[l.ns.length-1]===n-1&&l.k===kit.get(n))l.ns.push(n);else gs.push({ns:[n],ids,k:kit.get(n),it:H.get(n)})});
  const K=ko.map(k=>({h:k,gs:gs.filter(g=>g.k===k).map(g=>({n:'Hadis '+rng(g.ns),sub:halR(g.it),it:g.it}))})).filter(k=>k.gs.length);
  if(lain.length)K.push({h:'Lain-lain',gs:[{n:'Kuliah tanpa nombor hadis',it:lain}]});return K};
-const allRow=(x,n,lbl)=>`<li><button data-l="${x.id}"><b>${n}</b><span><span style="font-weight:600">${esc(lbl)}</span><br><span class="note">${md(pd(x.d))}</span></span><span aria-hidden="true">›</span></button></li>`;
+const allRow=(x,n,lbl)=>`<li><button data-l="${x.id}"><b>${n}</b><span><span style="font-weight:600">${esc(lbl)}</span><br><span class="note">${md(pd(x.d))}</span>${ik(x)?' '+ik(x):''}</span><span aria-hidden="true">›</span></button></li>`;
 const kuliahNo=x=>{const m=/\(\s*(kuliah\s*\d+)\s*\)/i.exec(x.hal||'');return m?m[1].replace(/^k/,'K'):noOf(x)};
 const all=k=>{const tabs=S.filter(s=>L.some(x=>x.s===s.k)).map(s=>`<button role="tab" data-tab="${esc(s.k)}" aria-selected="${s.k===k}">${esc(s.n)}</button>`).join('');
  const s=sOf(k),it=L.filter(x=>x.s===k).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id-b.id);
@@ -657,7 +659,7 @@ const all=k=>{const tabs=S.filter(s=>L.some(x=>x.s===s.k)).map(s=>`<button role=
   open('Semua kuliah',hd+`<ol class="ol">${K.map(kk=>(kk.h?`<li class="olh">${esc(kk.h)}</li>`:'')+kk.gs.map(g=>{const op=g===cur||fl.length===1;
    return `<li><details${op?' open':''}><summary><b>${esc(g.n)}</b><small>${g.it.length} kuliah${g.sub?' · '+esc(g.sub):''}</small></summary><ol>${g.it.map(x=>allRow(x,no.get(x.id),s.kumpul==='bab'?kuliahNo(x)+(babOf(x).length>1?' · '+babOf(x).length+' bab':''):noOf(x))).join('')}</ol></details></li>`}).join('')).join('')}</ol>`);return}
  const gs=groups(s,it);let n=0;
- open('Semua kuliah',hd+`<ol class="ol">${gs.map(g=>(g.n?`<li class="olh">${esc(g.n)}</li>`:'')+g.it.map(x=>`<li><button data-l="${x.id}"><b>${++n}</b><span><span style="font-weight:600">${esc(noOf(x))}</span> · ${esc(ttOf(x))}<br><span class="note">${md(pd(x.d))}</span></span><span aria-hidden="true">›</span></button></li>`).join('')).join('')}</ol>`)};
+ open('Semua kuliah',hd+`<ol class="ol">${gs.map(g=>(g.n?`<li class="olh">${esc(g.n)}</li>`:'')+g.it.map(x=>`<li><button data-l="${x.id}"><b>${++n}</b><span><span style="font-weight:600">${esc(noOf(x))}</span> · ${esc(ttOf(x))}<br><span class="note">${md(pd(x.d))}</span>${ik(x)?' '+ik(x):''}</span><span aria-hidden="true">›</span></button></li>`).join('')).join('')}</ol>`)};
 const byId=id=>L.find(x=>x.id===+id);
 /* Kad menu: satu panel terbuka pada satu masa */
 /* Telefon: hanya baris menu melekat (.top tiada kotak); komputer: seluruh kepala laman */
@@ -674,7 +676,8 @@ const keBahagian=h=>{const e=/^#[a-z][\w-]*$/.test(h)?document.getElementById(h.
  panel(p.id,true);(e===p?document.getElementById('kd-'+p.id):e).scrollIntoView();return true};
 const fromHash=()=>{const m=/^#k(\d+)$/.exec(location.hash);if(m)lec(byId(m[1]));else keBahagian(location.hash)};
 
-Promise.all(['data/siri.json','data/kuliah.json','data/buku.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]))).then(([s,l,bk])=>{
+Promise.all(['data/siri.json','data/kuliah.json','data/buku.json','data/isi-id.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]))).then(([s,l,bk,ii])=>{
+ ADA=new Set(Array.isArray(ii)?ii:[]);
  B=Array.isArray(bk)?bk:[];drawBooks();
  S=Array.isArray(s)?s:[];L=(Array.isArray(l)?l:[]).filter(x=>x&&x.id&&x.d);
  L.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.id-a.id);

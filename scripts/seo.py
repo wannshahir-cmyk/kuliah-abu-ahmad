@@ -418,6 +418,8 @@ def main(akar):
     tulis[akar / "index.html"] = letak_tanya(utama, bahagian_tanya)
 
     alamat = [""] + [url_siri(s) for s in siri] + alamat_k + [b["baca"] for b in buku] + alamat_tanya
+    # senarai id kuliah yang ada isi kandungan: laman utama tunjuk tanda "Ada isi kandungan"
+    tulis[akar / "data/isi-id.json"] = json.dumps(sorted(int(i) for i in isi if i.isdigit())) + "\n"
     tulis[akar / "sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{ASAS}{escape(u)}</loc></url>\n" for u in alamat) + "</urlset>\n")
