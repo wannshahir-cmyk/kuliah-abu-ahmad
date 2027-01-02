@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kedai buku · Kuliah Abu Ahmad</title>
+<meta name="description" content="Beli naskhah cetak buku terjemahan Abu Ahmad, terbitan Maktabah Ahmad Publisher, dan terima di rumah anda.">
+<!-- Pratonton: buang baris noindex ini apabila kedai dibuka. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kuliahabuahmad.halaqah.space/kedai/">
+<meta name="theme-color" content="#182a4b">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{const p=JSON.parse(localStorage.getItem('kaa-pref')||'{}');if(p.th)document.documentElement.dataset.theme=p.th;if(p.fs)document.documentElement.style.setProperty('--fs',p.fs)}catch(e){}</script>
+<style>
+@font-face{font-family:'KFGQPC Hafs';src:url(../fonts/hafs.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#cddbee);--ink:light-dark(#11213b,#11213b);--mut:light-dark(#566175,#44526a);--deep:#263e69;--deep2:#182a4b;--line:light-dark(#dde4ed,#a9bedb);--card:light-dark(#fff,#dfe9f6);--soft:light-dark(#f2f5f9,#c0d1e8);--acc:light-dark(#4a8de0,#2a62ad);--accInk:light-dark(#294b85,#234579);--err:#a3281c;--field:light-dark(#7a8699,#5f6f8a);--fs:16px}
+html{font-size:var(--fs)}
+header,.hero,.bar,footer,.sample{--acc:#9cc8fb}
+input,select{color-scheme:light}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.6vw,2.7rem)}h2{font-size:1.375rem}
+h1:focus{outline:none}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}
+.muted{color:var(--mut)}.note{font-size:.875rem;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;font-size:.9375rem;padding:8px 20px;text-align:center}
+.btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn.gold{background:var(--acc);border-color:var(--acc);color:light-dark(#0d1b33,#fff)}.bar .btn.gold{color:#0d1b33}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;padding:0;font-weight:600;color:var(--accInk);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+
+.sample{background:var(--acc);color:#0d1b33;font-size:.8125rem;font-weight:600;text-align:center;padding:7px 16px;line-height:1.4}
+header{position:sticky;top:0;z-index:5;background:var(--deep2);color:#fff}
+header>div{display:flex;align-items:center;gap:4px;padding:8px max(5vw,16px);max-width:calc(1040px + 10vw);margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;margin-right:auto;min-height:44px}
+.brand img{border-radius:9px;background:#fff}
+header a.n{padding:8px 10px;border-radius:8px;font-size:.875rem;font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+header a.n:hover{background:#ffffff18}
+header a.n[aria-current]{font-weight:700;box-shadow:inset 0 -2px var(--acc);border-radius:0}
+.cartb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;margin-left:6px;border-radius:999px;border:1px solid #ffffff55;text-decoration:none;font-weight:600;font-size:.875rem}
+.cartb b{background:var(--acc);color:#0d1b33;border-radius:999px;min-width:22px;text-align:center;padding:0 6px;font-size:.8125rem;line-height:22px}
+@media(max-width:600px){.brand span,header a.n.x2{display:none}}
+
+.hero{background:var(--deep);color:#fff;overflow:hidden;padding-block:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;min-height:300px}
+.hero p{color:#d9e3f2;max-width:30em;margin:12px 0 0}
+.fan{position:relative;height:300px}
+.fan img{position:absolute;width:158px;left:50%;top:44px;border-radius:4px 8px 8px 4px;box-shadow:0 14px 30px -10px #000a}
+.fan img:nth-child(1){transform:translateX(-128%) rotate(-9deg)}
+.fan img:nth-child(2){transform:translateX(28%) rotate(9deg)}
+.fan img:nth-child(3){transform:translateX(-50%) translateY(-10px)}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr;gap:0;padding-top:28px;min-height:0}.fan{height:178px}.fan img{width:118px;top:32px}}
+
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,176px),1fr));gap:30px 20px;margin-top:22px}
+.bk{display:flex;flex-direction:column;gap:4px}
+.bk .see{background:none;border:0;padding:0;text-align:left;display:grid;gap:10px;align-content:start;flex:1}
+.cv{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:4px 8px 8px 4px;box-shadow:0 1px 2px #0002,0 10px 20px -10px #0006}
+.bk .tt{font-weight:600;font-size:.9375rem;line-height:1.35}
+.bk .by{font-size:.8125rem;color:var(--mut);line-height:1.4;margin-top:-6px}
+.pr{font-weight:800;font-size:1.0625rem;margin:4px 0 6px}
+.bk .btn{padding-inline:10px;font-size:.875rem;width:100%}
+.step{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--deep);border-radius:999px;min-height:46px;background:var(--card)}
+.step button{background:none;border:0;width:46px;height:44px;font-size:1.25rem;font-weight:600;border-radius:999px}
+.step b{min-width:1.5em;text-align:center}
+.step button:disabled{opacity:.35;cursor:default}
+#order{background:var(--soft)}
+
+.bar{position:sticky;bottom:0;z-index:4;background:var(--deep2);color:#fff;padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.bar span{margin-right:auto;font-weight:600}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,48px);align-items:start;margin-top:26px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+@media(min-width:821px){.sum{position:sticky;top:84px}}
+.sum dl{margin:14px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;font-size:.9375rem}
+.sum dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sum .tot{font-weight:800;font-size:1.1875rem;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.sum .note{margin:12px 0 0}
+.li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.li:first-child{padding-top:0}
+.li .cv{grid-row:1/3}
+.li h2{font-size:1rem;line-height:1.35}
+.li .amt{font-weight:700;white-space:nowrap}
+.li .ac{grid-column:2/4;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.li .step{width:140px}
+
+fieldset{border:0;margin:0 0 34px;padding:0}
+legend{font-size:1.25rem;font-weight:700;padding:0;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g .w{grid-column:1/-1}
+@media(max-width:480px){.g{grid-template-columns:minmax(0,1fr)}}
+label.f{display:grid;gap:6px;font-weight:600;font-size:.875rem;align-content:start}
+input:not([type=radio]),select{width:100%;font:16px Montserrat,sans-serif;color:inherit;background:var(--card);border:1px solid var(--field);border-radius:12px;padding:10px 14px;min-height:48px}
+[aria-invalid=true]{border-color:var(--err)!important;border-width:2px!important}
+.er{color:var(--err);font-weight:600;font-size:.8125rem}.er:empty{display:none}
+.op{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.op:has(:checked){border-color:var(--accInk);box-shadow:inset 0 0 0 1px var(--accInk)}
+.op input{width:20px;height:20px;accent-color:var(--deep);margin:0}
+.op small{display:block;color:var(--mut);font-size:.8125rem;line-height:1.45}
+.op b{font-weight:600}.op>b{font-weight:700;white-space:nowrap}
+.alert{border:1px solid var(--err);color:var(--err);border-radius:12px;padding:12px 16px;font-weight:600;font-size:.9375rem;margin:18px 0 0}
+
+.mid{max-width:600px;margin:0 auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,30px);margin-top:22px}
+.panel .btn{margin-top:10px}
+.big{font-size:2.25rem;font-weight:800;line-height:1.2;margin:2px 0 16px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding-bottom:18px;position:relative}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--accInk);margin-top:4px;background:var(--card);z-index:1}
+.steps li.ok::before{background:var(--accInk)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:7px;top:14px;bottom:-4px;width:2px;background:var(--line)}
+.steps small{display:block;color:var(--mut);font-size:.875rem}
+
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(720px,100%);max-width:100%;max-height:90vh;border-radius:22px;overflow:auto}
+dialog::backdrop{background:#070f1dcc}
+@media(max-width:720px){dialog{margin:auto 0 0;border-radius:22px 22px 0 0}}
+.dt{padding:20px clamp(18px,4vw,30px) 28px}
+.dt .x{display:flex;justify-content:flex-end}
+.dt .x button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+.dg{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:560px){.dg{grid-template-columns:minmax(0,1fr)}.dg .cv{width:150px}}
+.ar{font-family:'KFGQPC Hafs',serif;direction:rtl;text-align:right;font-size:1.375rem;line-height:1.9;color:var(--accInk);margin:8px 0}
+.pk{font-family:Arial,sans-serif}
+.dg p{margin:10px 0}.act{display:grid;gap:10px;margin-top:16px}
+footer{background:var(--deep2);color:#d0dbec;font-size:.875rem}
+footer .wrap{display:flex;gap:4px 24px;flex-wrap:wrap;align-items:center}
+footer a{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<div class="sample">Pratonton: kedai belum dibuka. Tiada pesanan atau bayaran dibuat.</div>
+<header><div>
+  <a class="brand" href="#kedai" aria-label="Kuliah Abu Ahmad"><img src="../logo.jpg" alt="" width="38" height="38"><span>Kuliah Abu Ahmad</span></a>
+  <a class="n x2" href="../#kuliah">Kuliah</a>
+  <a class="n" href="../#terjemahan">Baca buku</a>
+  <a class="n" href="#kedai" id="navK">Kedai</a>
+  <a class="cartb" href="#troli">Troli <b id="cnt" aria-live="polite">0</b></a>
+</div></header>
+
+<main>
+<div id="v-kedai">
+  <section class="band hero"><div class="wrap">
+    <div><h1 tabindex="-1">Kedai buku</h1><p>Naskhah cetak karya terjemahan Abu Ahmad, terbitan Maktabah Ahmad Publisher. Dihantar terus ke rumah anda.</p></div>
+    <div class="fan" aria-hidden="true"><img src="../buku/bidaah/kulit.jpg" alt=""><img src="../buku/risalah-meninggalkan-solat/kulit.jpg" alt=""><img src="../buku/hukum-hakam-orang-sakit/kulit.jpg" alt=""></div>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>Ada stok</h2><div class="books" id="ada"><p class="muted" style="grid-column:1/-1">Memuatkan senarai buku…</p></div></div></section>
+  <section class="band" id="order"><div class="wrap"><h2>Cetak atas tempahan</h2><p class="muted" style="margin:8px 0 0">Stok habis buat masa ini. Tanya di WhatsApp dan kami maklumkan apabila dicetak semula.</p><div class="books" id="tiada"></div></div></section>
+</div>
+
+<div id="v-troli" hidden><section class="band"><div class="wrap">
+  <h1 tabindex="-1">Troli anda</h1>
+  <div id="kosong"><p class="muted">Belum ada buku dalam troli.</p><a class="btn pri" href="#kedai">Pilih buku</a></div>
+  <div class="two" id="isi"><div><div id="lines"></div><a class="link" href="#kedai" style="margin-top:12px">Tambah buku lain</a></div>
+    <aside class="sum"><h2>Ringkasan</h2><dl id="sum1"></dl><a class="btn pri full" href="#maklumat">Teruskan ke penghantaran</a>
+    <p class="note">Lebih selesa di Shopee? <a href="https://shopee.com.my/maktabahahmadpublisher">Buka kedai Shopee ↗</a></p></aside></div>
+</div></section></div>
+
+<div id="v-maklumat" hidden><section class="band"><div class="wrap">
+  <h1 tabindex="-1">Penghantaran dan bayaran</h1>
+  <div class="alert" id="gagal" role="alert" hidden>Bayaran tidak berjaya. Tiada wang ditolak dan troli anda masih ada. Sila cuba lagi.</div>
+  <form class="two" id="frm" novalidate>
+    <div>
+      <button type="button" class="btn" id="auto" style="margin-bottom:26px">Isi dengan maklumat contoh</button>
+      <fieldset><legend>Cara terima buku</legend>
+        <label class="op"><input type="radio" name="hantar" id="h-pos" value="pos" checked><span><b>Pos ke alamat</b><small>Melalui EasyParcel, dengan nombor penjejakan</small></span><b id="posP"></b></label>
+        <label class="op"><input type="radio" name="hantar" id="h-ambil" value="ambil"><span><b>Ambil di tempat kuliah</b><small>Di masjid atau surau sekitar Perlis, ikut jadual kuliah</small></span><b>Percuma</b></label>
+      </fieldset>
+      <fieldset><legend>Maklumat anda</legend><div class="g">
+        <label class="f w">Nama penuh<input id="nama" autocomplete="name"><span class="er" id="nama-e"></span></label>
+        <label class="f">Nombor telefon<input id="tel" type="tel" autocomplete="tel" placeholder="012-345 6789"><span class="er" id="tel-e"></span></label>
+        <label class="f">E-mel untuk resit<input id="emel" type="email" autocomplete="email"><span class="er" id="emel-e"></span></label>
+        <label class="f w">Catatan (tidak wajib)<input id="nota" maxlength="200"></label>
+      </div></fieldset>
+      <fieldset id="fAl"><legend>Alamat</legend><div class="g">
+        <label class="f w">Alamat rumah<input id="alamat" autocomplete="street-address"><span class="er" id="alamat-e"></span></label>
+        <label class="f">Poskod<input id="poskod" inputmode="numeric" maxlength="5" autocomplete="postal-code"><span class="er" id="poskod-e"></span></label>
+        <label class="f">Bandar<input id="bandar" autocomplete="address-level2"><span class="er" id="bandar-e"></span></label>
+        <label class="f w">Negeri<select id="negeri" autocomplete="address-level1"></select><span class="er" id="negeri-e"></span></label>
+      </div></fieldset>
+      <fieldset style="margin-bottom:0"><legend>Cara bayar</legend>
+        <label class="op"><input type="radio" name="bayar" id="b-fpx" value="Perbankan internet (FPX)" checked><span><b>Perbankan internet (FPX)</b><small>Maybank2u, CIMB, Bank Islam dan bank lain</small></span></label>
+        <label class="op"><input type="radio" name="bayar" id="b-qr" value="DuitNow QR"><span><b>DuitNow QR</b><small>Imbas dengan aplikasi bank atau e-dompet</small></span></label>
+        <label class="op"><input type="radio" name="bayar" id="b-kad" value="Kad debit atau kredit"><span><b>Kad debit atau kredit</b><small>Visa dan Mastercard</small></span></label>
+      </fieldset>
+    </div>
+    <aside class="sum"><h2>Pesanan anda</h2><dl id="sum2"></dl><div class="alert" id="berat" role="status" style="margin:0 0 14px" hidden>Pesanan ini terlalu berat untuk kos pos biasa. <a href="https://wa.me/60194790952">Tanya kami di WhatsApp</a>, atau kurangkan buku.</div><button class="btn pri full" id="payb"></button><p class="note">Anda akan dibawa ke halaman bayaran yang selamat. Maklumat bank tidak disimpan di laman ini.</p></aside>
+  </form>
+</div></section></div>
+
+<div id="v-bayaran" hidden><section class="band"><div class="wrap mid">
+  <h1 tabindex="-1">Halaman bayaran</h1>
+  <p class="muted">Di laman sebenar, pembeli berada di halaman syarikat bayaran pada langkah ini. Pilih satu keputusan untuk melihat apa yang berlaku seterusnya.</p>
+  <div class="panel"><div class="muted">Jumlah untuk Maktabah Ahmad Publisher</div><div class="big" id="pTot"></div><div>Cara bayar: <b id="pCara"></b></div>
+  <button class="btn gold full" id="jaya" style="margin-top:22px">Anggap bayaran berjaya</button><button class="btn full" id="takjaya">Anggap bayaran gagal</button></div>
+</div></section></div>
+
+<div id="v-selesai" hidden><section class="band"><div class="wrap mid">
+  <h1 tabindex="-1">Jazakumullahu khairan, pesanan diterima</h1>
+  <p class="muted" id="sTeks"></p>
+  <div class="panel"><h2 style="margin-bottom:18px">Pesanan contoh 0001</h2><ol class="steps" id="sSteps"></ol></div>
+  <div class="panel"><h2>Buku dipesan</h2><div class="sum" style="border:0;padding:0;position:static;background:none"><dl id="sum3" style="margin-bottom:0"></dl></div></div>
+  <a class="btn pri" href="#kedai" style="margin-top:22px">Kembali ke kedai</a>
+</div></section></div>
+</main>
+
+<div class="bar" id="bar" hidden><div class="wrap"><span id="barT"></span><a class="btn gold" href="#troli">Lihat troli</a></div></div>
+<footer class="band" style="padding-block:20px"><div class="wrap"><a href="../">Laman utama</a><a href="https://shopee.com.my/maktabahahmadpublisher">Kedai Shopee ↗</a><a href="https://wa.me/60194790952">WhatsApp 019-479 0952</a></div></footer>
+<dialog id="dlg" aria-labelledby="dT"><div class="dt"><div class="x"><button id="tutup" aria-label="Tutup">✕</button></div><div id="dB"></div></div></dialog>
+
+<script>
+{
+/* PERINGKAT 1: pratonton. Harga buku datang daripada data/buku.json (medan harga).
+   Peringkat 2: ganti simulasi pada #jaya dan #takjaya dengan sistem pembayaran.
+   Harga dan kos pos mesti dikira semula di pelayan bayaran, bukan dipercayai dari sini. */
+/* Kos pos: [berat maksimum kg, RM]. Kadar ahli EasyParcel dari Perlis pada 30 Dis 2026 (J&T; Pos MELPlus untuk
+   2 kg ke Borneo) + cukai 6%, dibundarkan naik dengan sekitar RM1.50 hingga RM2 untuk pembungkusan. */
+const POS={semenanjung:[[3,8],[5,11]],borneo:[[1,17],[2,23],[3,42]]};
+const BERAT=.25, BUNGKUS=.1;   /* kg. Medan berat dalam buku.json ialah anggaran ikut muka surat dan saiz; BERAT untuk buku yang tiada medan itu */
+const WA='60194790952', A='../';
+let BUKU=[];
+const NEGERI=['Johor','Kedah','Kelantan','Melaka','Negeri Sembilan','Pahang','Perak','Perlis','Pulau Pinang','Selangor','Terengganu','Kuala Lumpur','Putrajaya','Sabah','Sarawak','Labuan'];
+const BORNEO=['Sabah','Sarawak','Labuan'], FIELDS=['nama','tel','emel','alamat','poskod','bandar','negeri'];
+const SIMPAN=[...FIELDS,'nota'], BORANG='kaa-kedai-borang';
+const VIEWS=['kedai','troli','maklumat','bayaran','selesai'], MAX=10, KEY='kaa-kedai-troli';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm=n=>'RM'+n.toFixed(2), byK=k=>BUKU.find(b=>b.k===k);
+let cart={}, last=null, open=null;
+const clean=c=>Object.fromEntries(Object.entries(c||{}).filter(([k,n])=>byK(k)&&ada(byK(k))&&n>0).map(([k,n])=>[k,Math.min(MAX,n|0)]));
+/* stok:true/false mengatasi peraturan biasa (ada pautan Shopee = ada stok). */
+const ada=b=>b.harga>0&&(b.stok===true||(!!shop(b)&&b.stok!==false));
+const shop=b=>/^https:\/\/shopee\.com\.my\//.test(b.shopee||'')?b.shopee:'';
+const items=c=>Object.entries(c).map(([k,n])=>({b:byK(k),n}));
+const count=c=>Object.values(c).reduce((a,n)=>a+n,0);
+const sub=c=>items(c).reduce((a,{b,n})=>a+n*b.harga,0);
+const radio=n=>document.querySelector(`[name=${n}]:checked`).value;
+const berat=c=>items(c).reduce((a,{b,n})=>a+n*(b.berat||BERAT),BUNGKUS);
+/* null = terlalu berat untuk dikira di sini */
+const kadar=()=>POS[BORNEO.includes($('negeri').value)?'borneo':'semenanjung'].find(([k])=>berat(cart)<=k+1e-9)?.[1]??null;
+const post=()=>radio('hantar')==='ambil'?0:kadar();
+const total=()=>sub(cart)+post();
+
+const step=k=>cart[k]?`<div class="step"><button data-q="-1" data-k="${k}" aria-label="Kurangkan">−</button><b>${cart[k]}</b><button data-q="1" data-k="${k}" aria-label="Tambah" ${cart[k]>=MAX?'disabled':''}>+</button></div>`:`<button class="btn pri" data-q="1" data-k="${k}">Masukkan ke troli</button>`;
+const wa=b=>`<a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent(`Assalamu'alaikum, saya berminat dengan naskhah cetak buku "${b.t}". Boleh saya tempah?`)}">Tanya di WhatsApp</a>`;
+const kad=b=>`<div class="bk"><button class="see" data-see="${b.k}"><img class="cv" src="${A+esc(b.kulit)}" alt="" loading="lazy"><span class="tt">${esc(b.t)}</span><span class="by">${esc(b.pengarang)}</span></button>${b.harga>0?`<div class="pr">${rm(b.harga)}</div>`:''}${ada(b)?step(b.k):wa(b)}</div>`;
+const rows=(c,p,ambil)=>items(c).map(({b,n})=>`<dt>${esc(b.t)}${n>1?` × ${n}`:''}</dt><dd>${rm(n*b.harga)}</dd>`).join('')+`<dt>${ambil?'Ambil di tempat kuliah':'Kos pos'}</dt><dd>${p===null?'Tanya kami':p?rm(p):'Percuma'}</dd><dt class="tot">Jumlah</dt><dd class="tot">${rm(sub(c)+p)}</dd>`;
+
+const detail=()=>{const b=byK(open);if(!b)return;
+ $('dB').innerHTML=`<div class="dg"><img class="cv" src="${A+esc(b.kulit)}" alt="Kulit buku ${esc(b.t)}"><div><h2 id="dT">${esc(b.t)}</h2>${b.asal?`<div class="ar" lang="ar">${esc(b.asal).replace(/[،:]/g,'<span class="pk">$&</span>')}</div>`:''}<div class="note">${esc(b.pengarang)}${b.tahun?`<br>${esc(b.tahun)}`:''}</div><p>${esc(b.sinopsis)}</p>${b.harga>0?`<div class="pr" style="font-size:1.5rem">${rm(b.harga)}</div>`:''}${ada(b)?'':'<b>Tiada stok buat masa ini</b>'}<div class="act">${ada(b)?step(b.k)+(cart[b.k]?'<a class="btn gold" href="#troli">Lihat troli</a>':'')+(shop(b)?`<a class="btn" href="${esc(shop(b))}">Beli di Shopee ↗</a>`:''):wa(b)}<a class="link" href="${A+esc(b.baca)}">Baca percuma dalam talian</a></div></div></div>`};
+
+const draw=()=>{const n=count(cart),v=view();
+ $('ada').innerHTML=BUKU.filter(ada).map(kad).join('');
+ $('cnt').textContent=n;
+ $('bar').hidden=!(v==='kedai'&&n);$('barT').textContent=`${n} buku, ${rm(sub(cart))}`;
+ $('kosong').hidden=!!n;$('isi').hidden=!n;
+ $('lines').innerHTML=items(cart).map(({b,n})=>`<div class="li"><img class="cv" src="${A+esc(b.kulit)}" alt=""><h2>${esc(b.t)}</h2><div class="amt">${rm(n*b.harga)}</div><div class="ac">${step(b.k)}<button class="link" data-del="${b.k}" aria-label="Buang ${esc(b.t)}">Buang</button></div></div>`).join('');
+ $('sum1').innerHTML=`<dt>${n} buku</dt><dd>${rm(sub(cart))}</dd><dt>Kos pos</dt><dd>Ikut negeri dan berat</dd>`;
+ ship();if(open)detail()};
+const ship=()=>{const am=radio('hantar')==='ambil',p=post();
+ $('fAl').hidden=am;$('posP').textContent=kadar()===null?'':rm(kadar());$('berat').hidden=p!==null;$('payb').disabled=p===null;
+ $('sum2').innerHTML=rows(cart,p,am);$('payb').textContent=p===null?'Bayar':'Bayar '+rm(total());
+ $('pTot').textContent=rm(total());$('pCara').textContent=radio('bayar')};
+const setQ=(k,n)=>{if(n>0)cart[k]=Math.min(MAX,n);else delete cart[k];try{localStorage.setItem(KEY,JSON.stringify(cart))}catch{}draw()};
+
+const thanks=()=>{if(!last)return;
+ $('sTeks').textContent=`Resit dihantar ke ${last.emel}.`;
+ $('sSteps').innerHTML=[['Bayaran diterima',`${rm(sub(last.cart)+last.p)}, ${last.cara}`,1],...(last.am?[['Buku disediakan','Kami hubungi anda melalui WhatsApp'],['Ambil di tempat kuliah','Selepas kuliah, ikut hari yang dipersetujui']]:[['Buku dibungkus','Label pos disediakan melalui EasyParcel'],['Dalam penghantaran','Nombor penjejakan dihantar melalui e-mel'],['Sampai ke rumah',`${last.bandar}, ${last.negeri}`]])].map(([a,b,ok])=>`<li class="${ok?'ok':''}"><div><b>${esc(a)}</b><small>${esc(b)}</small></div></li>`).join('');
+ $('sum3').innerHTML=rows(last.cart,last.p,last.am)};
+
+const view=()=>{let v=location.hash.slice(1);if(!VIEWS.includes(v))v='kedai';
+ if((v==='maklumat'||v==='bayaran')&&!count(cart))v='troli';
+ if(v==='bayaran'&&(post()===null||check(false).length))v='maklumat';
+ if(v==='selesai'&&!last)v='kedai';return v};
+const show=focus=>{const v=view();VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
+ if(v==='kedai')$('navK').setAttribute('aria-current','page');else $('navK').removeAttribute('aria-current');
+ if($('dlg').open)$('dlg').close();draw();thanks();
+ if(focus){scrollTo(0,0);$('v-'+v).querySelector('h1').focus({preventScroll:true})}};
+/* Borang kekal dalam tab ini sahaja, supaya tidak hilang jika bayaran gagal atau halaman dimuat semula. */
+const simpan=()=>{try{sessionStorage.setItem(BORANG,JSON.stringify({last,f:Object.fromEntries(SIMPAN.map(f=>[f,$(f).value])),r:[...document.querySelectorAll('[type=radio]:checked')].map(x=>x.id)}))}catch{}};
+const go=v=>{if(location.hash==='#'+v)show(true);else location.hash=v};
+
+const RULE={nama:v=>v.trim()?'':'Tulis nama penuh.',tel:v=>/^(\+?6)?0\d{8,10}$/.test(v.replace(/[\s-]/g,''))?'':'Tulis nombor telefon, contohnya 012-345 6789.',emel:v=>/^\S+@\S+\.\S+$/.test(v.trim())?'':'Tulis alamat e-mel yang lengkap.',alamat:v=>v.trim()?'':'Tulis alamat rumah.',poskod:v=>!/^\d{5}$/.test(v.trim())?'Poskod mesti 5 angka.':$('negeri').value&&(v.trim()>='87000'&&v.trim()<='98999')!==BORNEO.includes($('negeri').value)?'Poskod ini tidak sepadan dengan negeri yang dipilih.':'',bandar:v=>v.trim()?'':'Tulis nama bandar.',negeri:v=>v?'':'Pilih negeri.'};
+const mark=(f,m)=>{$(f+'-e').textContent=m;$(f).setAttribute('aria-invalid',!!m);$(f).setAttribute('aria-describedby',f+'-e')};
+const check=paint=>FIELDS.slice(0,radio('hantar')==='ambil'?3:7).filter(f=>{const m=RULE[f]($(f).value);if(paint)mark(f,m);return m});
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-q],[data-see],[data-del]');if(!t)return;
+ const d=t.dataset;
+ if(d.see){open=d.see;detail();$('dlg').showModal();$('dlg').scrollTop=0}
+ else if(d.del)setQ(d.del,0);
+ else{const box=t.closest('#dB,#lines,#ada');setQ(d.k,(cart[d.k]||0)+ +d.q);
+  (box?.querySelector(`[data-k="${d.k}"][data-q="${d.q}"]:not(:disabled)`)||box?.querySelector(`[data-k="${d.k}"]`))?.focus({preventScroll:true})}});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('a[href="#troli"]'))$('dlg').close()});
+$('dlg').addEventListener('close',()=>open=null);
+$('tutup').addEventListener('click',()=>$('dlg').close());
+$('frm').addEventListener('input',e=>{ship();simpan();[e.target.id,e.target.id==='negeri'?'poskod':''].forEach(f=>{if(f&&$(f).getAttribute('aria-invalid')==='true')mark(f,RULE[f]($(f).value))})});
+$('frm').addEventListener('submit',e=>{e.preventDefault();if(post()===null)return;const bad=check(true);if(bad.length)$(bad[0]).focus();else{$('gagal').hidden=true;go('bayaran')}});
+$('auto').addEventListener('click',()=>{Object.entries({nama:'Pembeli Contoh',tel:'012-345 6789',emel:'pembeli@example.com',alamat:'No. 1, Jalan Contoh',poskod:'01000',bandar:'Kangar',negeri:'Perlis'}).forEach(([k,v])=>{$(k).value=v;mark(k,'')});simpan();ship()});
+$('takjaya').addEventListener('click',()=>{$('gagal').hidden=false;go('maklumat')});
+$('jaya').addEventListener('click',()=>{last={cart:{...cart},p:post(),am:radio('hantar')==='ambil',cara:radio('bayar'),emel:$('emel').value,bandar:$('bandar').value,negeri:$('negeri').value};cart={};SIMPAN.forEach(f=>$(f).value='');simpan();try{localStorage.removeItem(KEY)}catch{}go('selesai')});
+
+$('negeri').innerHTML='<option value="">Pilih negeri</option>'+NEGERI.map(n=>`<option>${n}</option>`).join('');
+const mula=()=>{let c={},d={};
+ try{c=JSON.parse(localStorage.getItem(KEY))}catch{}
+ try{d=JSON.parse(sessionStorage.getItem(BORANG))||{}}catch{}
+ cart=clean(c);last=d.last||null;
+ SIMPAN.forEach(f=>{if(d.f?.[f])$(f).value=d.f[f]});(d.r||[]).forEach(i=>{if($(i))$(i).checked=true});
+ $('tiada').innerHTML=BUKU.filter(b=>!ada(b)).map(kad).join('');$('order').hidden=BUKU.every(ada);
+ addEventListener('hashchange',()=>show(true));show(false)};
+fetch(A+'data/buku.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(l=>{BUKU=l.filter(b=>b.st==='terbit');mula()})
+ .catch(()=>{$('ada').innerHTML='<p style="grid-column:1/-1">Senarai buku tidak dapat dimuatkan. Cuba muat semula halaman, atau <a href="https://shopee.com.my/maktabahahmadpublisher">beli di Shopee ↗</a>.</p>';$('order').hidden=true});
+}
+</script>
+</body>
+</html>
