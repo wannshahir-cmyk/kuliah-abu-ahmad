@@ -1,5 +1,24 @@
 [
  {
+  "id": 1632,
+  "bidang": "Hadis",
+  "tags": [
+   "berbuat_baik_ibu_bapa",
+   "hadis2",
+   "riyadh_assalihin2",
+   "tok_kayaman2"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 14) Bab Berbuat Baik Kepada Ibu Bapa",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-07-30",
+  "s": "riyadh-khamis",
+  "minit": 45,
+  "audio": "https://archive.org/download/kuliahabuahmad-1632/2026-07-30-riyadh-as-salihin-kuliah-14-bab-berbuat-baik-kepada-ibu-bapa.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1632"
+ },
+ {
   "id": 1630,
   "bidang": "Fiqah",
   "tags": [
