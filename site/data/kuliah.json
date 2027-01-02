@@ -1,5 +1,62 @@
 [
  {
+  "id": 1593,
+  "bidang": "Fiqah",
+  "tags": [
+   "fiqah2",
+   "hadis_106_ua",
+   "kitab_solat",
+   "miskul_khitam2",
+   "panggas",
+   "sujud_sahwi"
+  ],
+  "tajuk": "Misk al-Khitam, Syarh ‘Umdat al-Ahkam",
+  "hal": "Hal. 505-506",
+  "bab": "Kitab Solat",
+  "pengarang": "Syeikh Zayid bin Hasan al-Wusabi",
+  "tempat": "Masjid Al-Ridza, Panggas",
+  "d": "2026-07-06",
+  "s": "umdah-isnin",
+  "minit": 49,
+  "audio": "https://archive.org/download/kuliahabuahmad-1593/2026-07-06-misk-al-khitam-syarh-umdat-al-ahkam-hal-505-506.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1593"
+ },
+ {
+  "id": 1591,
+  "bidang": "Hadis",
+  "tags": [
+   "bab_amar_makruf_nahi_mungkar",
+   "hadis",
+   "riyadh_assalihin",
+   "tasoh"
+  ],
+  "tajuk": "Riyadh as-Salihin",
+  "hal": "(Kuliah 12) Bab Amar Makruf Nahi Mungkar",
+  "pengarang": "Imam Yahya bin Syaraf an-Nawawi",
+  "tempat": "Masjid Al-Mubarak, Tasoh",
+  "d": "2026-07-05",
+  "s": "riyadh",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-1591/2026-07-05-riyadh-as-salihin-kuliah-12-bab-amar-makruf-nahi-mungkar.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1591"
+ },
+ {
+  "id": 1589,
+  "bidang": "Tadabbur al-Quran",
+  "tags": [
+   "surah_albaqarah",
+   "tadabbur_quran",
+   "tok_kayaman"
+  ],
+  "tajuk": "Surah al-Baqarah, Ayat 125-127",
+  "tempat": "Masjid Ali bin Abi Talib, Tok Kayaman",
+  "d": "2026-07-03",
+  "s": "baqarah",
+  "minit": 48,
+  "audio": "https://archive.org/download/kuliahabuahmad-1589/2026-07-03-surah-al-baqarah-ayat-125-127.mp3",
+  "tg": "https://t.me/kuliahabuahmad/1589"
+ },
+ {
   "id": 1587,
   "bidang": "Hadis",
   "tags": [
